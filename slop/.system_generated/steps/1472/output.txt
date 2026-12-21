@@ -1,0 +1,7 @@
+Command exited with code 1.
+
+Command output:
+  File "<string>", line 6
+    '''        " Gaming\:
+    ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 6)

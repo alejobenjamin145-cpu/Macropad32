@@ -1,0 +1,4 @@
+Command exited with code 0.
+
+Command output:
+C:\Users\alejo\AppData\Local\Microsoft\WindowsApps;C:\Users\alejo\AppData\Local\Programs\Microsoft VS Code\bin;C:\msys64\ucrt64\bin;C:\Users\alejo\AppData\Roaming\npm;C:\Program Files\Microchip\xc8\v2.41\bin\xc8-cc;C:\Program Files\Microchip\xc8\v2.41\pic-as\bin\pic-as;C:\Users\alejo\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;;C:\Users\alejo\AppData\Local\Programs\DockerDesktop\resources\bin;C:\Users\alejo\AppData\Local\Microsoft\WinGet\Links;;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\windows\system32;C:\windows;C:\windows\System32\Wbem;C:\windows\System32\WindowsPowerShell\v1.0\;C:\windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\WSL\

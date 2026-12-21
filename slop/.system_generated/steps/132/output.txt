@@ -1,0 +1,55 @@
+
+The command exited with code 0.
+Output:
+
+
+    Directorio: C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\USB\src
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        10/11/2026   5:36 PM                keyboardLayout                                                       
+-a----        10/11/2026   5:36 PM          33110 USBAudioCard.cpp                                                     
+-a----        10/11/2026   5:36 PM           8733 USBAudioCard.h                                                       
+-a----        10/11/2026   5:36 PM          53083 USBAudioCardDescriptors.h                                            
+-a----        10/11/2026   5:36 PM          14968 USBHID.cpp                                                           
+-a----        10/11/2026   5:36 PM           2453 USBHID.h                                                             
+-a----        10/11/2026   5:36 PM           1643 USBHIDConsumerControl.cpp                                            
+-a----        10/11/2026   5:36 PM           3282 USBHIDConsumerControl.h                                              
+-a----        10/11/2026   5:36 PM           2662 USBHIDGamepad.cpp                                                    
+-a----        10/11/2026   5:36 PM           2888 USBHIDGamepad.h                                                      
+-a----        10/11/2026   5:36 PM           7645 USBHIDKeyboard.cpp                                                   
+-a----        10/11/2026   5:36 PM           5724 USBHIDKeyboard.h                                                     
+-a----        10/11/2026   5:36 PM           3317 USBHIDMouse.cpp                                                      
+-a----        10/11/2026   5:36 PM           2875 USBHIDMouse.h                                                        
+-a----        10/11/2026   5:36 PM          15947 USBHIDReportMapParse.c                                               
+-a----        10/11/2026   5:36 PM           3443 USBHIDReportMapParse.h                                               
+-a----        10/11/2026   5:36 PM           1658 USBHIDSystemControl.cpp                                              
+-a----        10/11/2026   5:36 PM           1247 USBHIDSystemControl.h                                                
+-a----        10/11/2026   5:36 PM           7486 USBHIDVendor.cpp                                                     
+-a----        10/11/2026   5:36 PM           2601 USBHIDVendor.h                                                       
+-a----        10/11/2026   5:36 PM          16750 USBHostHID.cpp                                                       
+-a----        10/11/2026   5:36 PM           8068 USBHostHID.h                                                         
+-a----        10/11/2026   5:36 PM           9611 USBHostHIDGamepad.cpp                                                
+-a----        10/11/2026   5:36 PM           3256 USBHostHIDGamepad.h                                                  
+-a----        10/11/2026   5:36 PM          10813 USBHostHIDKeyboard.cpp                                               
+-a----        10/11/2026   5:36 PM           6968 USBHostHIDKeyboard.h                                                 
+-a----        10/11/2026   5:36 PM           4015 USBHostHIDKeyboardDecode.cpp                                         
+-a----        10/11/2026   5:36 PM           5484 USBHostHIDKeyboardDecode.h                                           
+-a----        10/11/2026   5:36 PM           9971 USBHostHIDMouse.cpp                                                  
+-a----        10/11/2026   5:36 PM           3246 USBHostHIDMouse.h                                                    
+-a----        10/11/2026   5:36 PM           1164 USBHostHIDReportMapDump.cpp                                          
+-a----        10/11/2026   5:36 PM           2117 USBHostHIDReportMapDump.h                                            
+-a----        10/11/2026   5:36 PM          16954 USBHostMSC.cpp                                                       
+-a----        10/11/2026   5:36 PM           2379 USBHostMSC.h                                                         
+-a----        10/11/2026   5:36 PM           8129 USBHostSerial.cpp                                                    
+-a----        10/11/2026   5:36 PM           3846 USBHostSerial.h                                                      
+-a----        10/11/2026   5:36 PM           6981 USBMIDI.cpp                                                          
+-a----        10/11/2026   5:36 PM           2761 USBMIDI.h                                                            
+-a----        10/11/2026   5:36 PM          19404 USBMSCFS.cpp                                                         
+-a----        10/11/2026   5:36 PM           2101 USBMSCFS.h                                                           
+-a----        10/11/2026   5:36 PM           6304 USBVendor.cpp                                                        
+-a----        10/11/2026   5:36 PM           3168 USBVendor.h                                                          
+
+
+

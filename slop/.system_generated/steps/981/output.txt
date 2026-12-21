@@ -1,0 +1,10 @@
+
+The command exited with code 0.
+Output:
+
+FriendlyName   InstanceId                                      Status
+------------   ----------                                      ------
+MacroPad32-BLE BTHLE\DEV_A4CB8FDAE931\8&98C8F08&2&A4CB8FDAE931 OK    
+
+
+

@@ -1,0 +1,21 @@
+The following changes were made by the replace_file_content tool to: c:\Users\alejo\Desktop\App\comm.py. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -292,9 +292,12 @@
+                     continue
+ 
+                 # Suscribirse a notificaciones TX
+-                await self.ble_tx_char.write_client_characteristic_configuration_descriptor_async(
+-                    gatt.GattClientCharacteristicConfigurationDescriptorValue.NOTIFY
+-                )
++                try:
++                    await self.ble_tx_char.write_client_characteristic_configuration_descriptor_async(
++                        gatt.GattClientCharacteristicConfigurationDescriptorValue.NOTIFY
++                    )
++                except Exception:
++                    pass
+ 
+                 def on_tx_notify(sender, args):
+                     reader = streams.DataReader.from_buffer(args.characteristic_value)
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

@@ -1,0 +1,6 @@
+Selector BLE oficial: System.Devices.DevObjectType:=5 AND System.Devices.Aep.ProtocolId:="{BB7BB05E-5972-42B5-94FC-76EAA7084D49}" AND (System.Devices.Aep.IsPaired:=System.StructuredQueryType.Boolean#True OR System.Devices.Aep.Bluetooth.IssueInquiry:=System.StructuredQueryType.Boolean#False)
+Dispositivos encontrados con selector BLE: 2
+ -> Nombre: 'MacroPad32-BLE', ID: 'BluetoothLE#BluetoothLEdc:4b:a1:60:88:71-a4:cb:8f:da:e9:31'
+Intentando BleakClient con ID: BluetoothLE#BluetoothLEdc:4b:a1:60:88:71-a4:cb:8f:da:e9:31...
+Error conectando a MacroPad32-BLE: Device with address BluetoothLE#BluetoothLEdc:4b:a1:60:88:71-a4:cb:8f:da:e9:31 was not found.
+ -> Nombre: 'Xbox Wireless Controller', ID: 'BluetoothLE#BluetoothLEdc:4b:a1:60:88:71-0c:35:26:eb:94:5a'

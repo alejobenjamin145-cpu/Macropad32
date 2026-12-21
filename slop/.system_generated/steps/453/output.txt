@@ -1,0 +1,14 @@
+
+The command exited with code 0.
+Output:
+
+  libraries\LovyanGFX\examples\Advanced\LVGL_PlatformIO\src\lv_conf.h:28:
+  libraries\LovyanGFX\examples\Advanced\LVGL_PlatformIO\src\lv_conf.h:29:/*Swap the 2 bytes of RGB565 color. Useful if 
+the display has an 8-bit interface (e.g. SPI)*/
+> libraries\LovyanGFX\examples\Advanced\LVGL_PlatformIO\src\lv_conf.h:30:#define LV_COLOR_16_SWAP 1
+  libraries\LovyanGFX\examples\Advanced\LVGL_PlatformIO\src\lv_conf.h:31:
+  libraries\LovyanGFX\examples\Advanced\LVGL_PlatformIO\src\lv_conf.h:32:/*Enable more complex drawing routines to 
+manage screens transparency.
+
+
+

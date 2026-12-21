@@ -1,0 +1,14 @@
+The following changes were made by the replace_file_content tool to: C:\Users\alejo\Desktop\App\app_restyled.py. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -213,6 +213,8 @@
+         self.editando_nombre = False
+ 
+         self.crear_widgets()
++        self.comm.on_profile_changed = self._al_cambiar_perfil_desde_esp32
++        self.after(600, self.sincronizar_todo_con_esp32)
+         self.actualizar_metricas()
+ 
+     def cargar_configuracion(self):
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

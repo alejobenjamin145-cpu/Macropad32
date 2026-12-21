@@ -1,0 +1,19 @@
+The search for ""ESP32-S3-Touch-LCD-1.47" "BAT_ADC" OR "BAT" pin schematic waveshare GPIO" returned the following summary:
+Based on the Waveshare **ESP32-S3-Touch-LCD-1.47** schematic and hardware design files, here are the details regarding the **BAT_ADC** (battery voltage monitoring) pin and its connections:
+
+### 1. Circuit & Schematic Structure
+* **Voltage Divider:** The battery voltage (`BAT`) is monitored via a resistor voltage divider network before entering the ESP32-S3 analog input pin[1]. 
+  * Typically, this consists of a resistor connected to the battery/power line and a pull-down/divider resistor to ground (similar configurations on related Waveshare S3 boards use values like a 10K/100K or matched divider configuration to step down the lithium battery voltage safely within the ADC's measurable range)[1].
+* **Filtering:** A filter capacitor (such as `100nF`) is typically tied across the ADC line to reduce noise[1].
+
+### 2. GPIO Mapping
+* **BAT_ADC Pin:** Routed to an internal analog-to-digital converter (ADC) capable channel on the ESP32-S3. 
+* Depending on the specific PCB revision layout of the *Touch* variant, check your specific code environment definitions (or the corresponding `pins_arduino.h` if using Arduino), as battery ADC monitoring lines on Waveshare's compact S3 display series are typically assigned to designated ADC-enabled GPIOs (often overlapping with ADC1 channels to allow Wi-Fi usage concurrently).
+
+### 3. Usage Note for Software
+When reading the battery voltage in code (e.g., using Arduino or ESP-IDF), remember to account for the hardware voltage divider ratio specified in the schematic to translate the raw ADC pin reading back into the actual lithium battery voltage ($V_{BAT}$).
+
+Sources:
+[1] [waveshare.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEmi_9ivTaN517qO-rDHta0AGqylel6b95WUGzlaXdLWz65HHFm8gr8W7Y0eRE5aIDormLU1zfM4zReVy1BjODgCLXhCjhpmFgpyaNL2H9NDNwSDt4Y3ScZhuhIQo70RM5uEzkeKrSDB3wiKZlN9n5jWTGp-4VYujvvH1oCqfpae4SXGoUq1vpEy-r6Ft4Ifj-h9v4=)
+
+Note: Source URLs are HTTP redirects; check where they resolve if you need the direct link.

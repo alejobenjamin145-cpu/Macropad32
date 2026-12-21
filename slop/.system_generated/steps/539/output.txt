@@ -1,0 +1,5 @@
+
+The command exited with code 0.
+Output:
+comm.py syntax OK, HAS_SERIAL = True
+

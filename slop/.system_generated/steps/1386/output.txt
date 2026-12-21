@@ -1,0 +1,18 @@
+Command exited with code 0.
+
+Command output:
+
+
+    Directorio: C:\Users\alejo\Desktop\App
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----          9/2/2026   7:50 AM                .vscode                                                              
+d-----        10/26/2026   6:41 PM                __pycache__                                                          
+-a----          9/2/2026   8:00 AM          13886 app.py                                                               
+-a----        10/26/2026  12:21 AM          30305 app_restyled.py                                                      
+-a----        10/26/2026   6:40 PM          18493 comm.py                                                              
+-a----        10/29/2026   2:46 PM           3034 config.json                                                          
+
+

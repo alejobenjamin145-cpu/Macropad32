@@ -1,0 +1,6 @@
+
+The command exited with code 0.
+Output:
+Current volume: 1.0
+Set to 50% OK
+

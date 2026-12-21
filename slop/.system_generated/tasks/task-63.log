@@ -1,0 +1,15 @@
+
+
+    Directorio: C:\Users\alejo\Desktop\App
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----          9/2/2026   7:50 AM                .vscode                                                              
+d-----          9/2/2026   8:00 AM                __pycache__                                                          
+-a----          9/2/2026   8:00 AM          13886 app.py                                                               
+-a----          9/2/2026   8:42 AM          21639 app_restyled.py                                                      
+-a----          9/2/2026   8:00 AM           1401 comm.py                                                              
+-a----         9/12/2026  12:05 PM           2414 config.json                                                          
+
+

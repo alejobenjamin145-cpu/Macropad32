@@ -1,0 +1,27 @@
+
+The command exited with code 0.
+Output:
+
+  app_restyled.py:197:
+  app_restyled.py:198:        self.comm = ESP32Communicator()
+> app_restyled.py:199:        self.comm.conectar()
+  app_restyled.py:200:
+  app_restyled.py:201:        self.title("Control Center - ESP32 Liquid MacroPad")
+  app_restyled.py:707:
+  app_restyled.py:708:        # 4. Transmitir Perfil, URLs y Etiquetas al ESP32
+> app_restyled.py:709:        self.comm.enviar_perfil(key_activa, self.config_data["perfiles"][key_activa]["botones"], 
+nombre_perfil)
+> app_restyled.py:710:        self.comm.enviar_web_buttons(lista_web)
+  app_restyled.py:711:
+  app_restyled.py:712:    def actualizar_metricas(self):
+  app_restyled.py:720:        self.card_batt.lbl_val.configure(text=f"{batt_per}%")
+  app_restyled.py:721:
+> app_restyled.py:722:        self.comm.enviar_metricas(cpu_usage, ram_usage, batt_per)
+  app_restyled.py:723:        
+  app_restyled.py:724:        hora_actual = datetime.now().strftime("%H:%M")
+> app_restyled.py:725:        self.comm.enviar_hora(hora_actual)
+  app_restyled.py:726:
+  app_restyled.py:727:        self.after(1000, self.actualizar_metricas)
+
+
+

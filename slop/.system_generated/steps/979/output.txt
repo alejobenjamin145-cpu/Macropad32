@@ -1,0 +1,5 @@
+
+The command exited with code 0.
+Output:
+Escaneando dispositivos BLE por 4 segundos...
+

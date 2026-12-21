@@ -1,0 +1,3 @@
+A1: (Recommended) Sí, aparece el mensaje de Deep Sleep e inmediatamente arranca de nuevo
+A2: Ambos métodos fallan igual
+A3: Probe de todas las maneras, ademas, en el monitor serie decia una tension que cuando medi la bateria con tester era incorrecta

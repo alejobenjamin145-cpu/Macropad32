@@ -1,0 +1,1693 @@
+Title: Live Content
+
+Description: Fetched live
+
+Source: https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.47
+
+---
+
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<title>ESP32-S3-Touch-LCD-1.47 - Waveshare Wiki</title>
+<script>document.documentElement.className="client-js";RLCONF={"wgBreakFrames":!1,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"2a7e8afde72883d71239f2a1","wgCSPNonce":!1,"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":!1,"wgNamespaceNumber":0,"wgPageName":"ESP32-S3-Touch-LCD-1.47","wgTitle":"ESP32-S3-Touch-LCD-1.47","wgCurRevisionId":110728,"wgRevisionId":110728,"wgArticleId":23452,"wgIsArticle":!0,"wgIsRedirect":!1,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["SPI interface","I2C interface","Pages using duplicate arguments in template calls"],"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"ESP32-S3-Touch-LCD-1.47","wgRelevantArticleId":23452,"wgIsProbablyEditable":!1,"wgRelevantPageIsProbablyEditable":!1,
+"wgRestrictionEdit":[],"wgRestrictionMove":[]};RLSTATE={"ext.gadget.tabber":"ready","site.styles":"ready","noscript":"ready","user.styles":"ready","user":"ready","user.options":"loading","jquery.makeCollapsible.styles":"ready","mediawiki.toc.styles":"ready","skins.tweeki.styles":"ready","skins.tweeki.bootstraptheme.styles":"ready","skins.tweeki.externallinks.styles":"ready","skins.tweeki.awesome.styles":"ready"};RLPAGEMODULES=["site","mediawiki.page.startup","mediawiki.page.ready","jquery.makeCollapsible","mediawiki.toc","ext.FancyBoxThumbs","ext.HighlightjsIntegration","skins.tweeki.messages","skins.tweeki.scripts"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.implement("user.options@1hzgi",function($,jQuery,require,module){/*@nomin*/mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});
+});});</script>
+<link rel="stylesheet" href="/w/Uy8Yw0y/aAdkk0o.php?lang=en&amp;modules=jquery.makeCollapsible.styles%7Cmediawiki.toc.styles%7Cskins.tweeki.awesome.styles%7Cskins.tweeki.bootstraptheme.styles%7Cskins.tweeki.externallinks.styles%7Cskins.tweeki.styles&amp;only=styles&amp;skin=tweeki"/>
+<script async="" src="/w/Uy8Yw0y/aAdkk0o.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;skin=tweeki"></script>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/Uy8Yw0y/aAdkk0o.php?lang=en&amp;modules=ext.gadget.tabber&amp;only=styles&amp;skin=tweeki"/>
+<link rel="stylesheet" href="/w/Uy8Yw0y/aAdkk0o.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=tweeki"/>
+<meta name="generator" content="MediaWiki 1.35.5"/>
+<meta property="og:image" content="https://www.waveshare.com/w/upload/f/f0/ESP32-S3-Touch-LCD-1.47-details-3-1.jpg"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="shortcut icon" href="/w/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="Waveshare Wiki (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://www.waveshare.com/w/api.php?action=rsd"/>
+<link rel="alternate" type="application/atom+xml" title="Waveshare Wiki Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<!--[if lt IE 9]><script src="/w/resources/lib/html5shiv/html5shiv.js"></script><![endif]-->
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-ESP32-S3-Touch-LCD-1_47 rootpage-ESP32-S3-Touch-LCD-1_47 skin-tweeki action-view tweeki-animateLayout tweeki-non-advanced tweeki-user-anon">			<!-- navbar -->
+			<div id="mw-navigation" class="navbar navbar-default navbar-fixed-top navbar-expand-lg fixed-top navbar-light bg-light" role="navigation">
+				<h2>Navigation menu</h2>
+				<div id="mw-head" class="navbar-inner">
+					<div class="container">
+
+						<div class="navbar-header">
+							<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+								<span class="sr-only">Toggle navigation</span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+							</button>
+
+							<a href="/wiki/Main_Page" class="navbar-brand"><img src="https://www.waveshare.com/w/upload/a/a7/Ws-watermark-en.svg" alt="Waveshare Wiki" /></a>
+						</div>
+
+						<div id="navbar" class="navbar-collapse collapse">
+													<ul class="nav navbar-nav">
+							<li class="nav"><a href="#" id="n-raspberry-pi" class="dropdown-toggle" data-toggle="dropdown">Raspberry Pi <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523rpi-boards"><a href="/wiki/Main_Page#RPi-Boards" tabindex="-1">Boards/Kits</a></li><li id="n-main_page.2523rpi-displays"><a href="/wiki/Main_Page#RPi-Displays" tabindex="-1">Displays</a></li><li id="n-main_page.2523rpi-cameras"><a href="/wiki/Main_Page#RPi-Cameras" tabindex="-1">Cameras</a></li><li id="n-main_page.2523rpi-expansions"><a href="/wiki/Main_Page#RPi-Expansions" tabindex="-1">Expansions</a></li><li id="n-main_page.2523rpi-laptops"><a href="/wiki/Main_Page#RPi-Laptops" tabindex="-1">All-in-one</a></li><li id="n-main_page.2523rpi-robots"><a href="/wiki/Main_Page#RPi-Robots" tabindex="-1">Robots</a></li><li id="n-main_page.2523rpi-games"><a href="/wiki/Main_Page#RPi-Games" tabindex="-1">Portable Gaming</a></li><li id="n-main_page.2523rpi-acces"><a href="/wiki/Main_Page#RPi-Acces" tabindex="-1">Accessories</a></li><li id="n-main_page.2523android-linux-boards"><a href="/wiki/Main_Page#Android-Linux-Boards" tabindex="-1">Other Android/Linux Boards</a></li></ul></li><li class="nav"><a href="#" id="n-ai" class="dropdown-toggle" data-toggle="dropdown">AI <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523jetson-ai-boards"><a href="/wiki/Main_Page#Jetson-AI-Boards" tabindex="-1">Boards/Kits</a></li><li id="n-main_page.2523jetson-ai-displays"><a href="/wiki/Main_Page#Jetson-AI-Displays" tabindex="-1">Displays</a></li><li id="n-main_page.2523jetson-ai-cameras"><a href="/wiki/Main_Page#Jetson-AI-Cameras" tabindex="-1">Cameras</a></li><li id="n-main_page.2523jetson-ai-hat"><a href="/wiki/Main_Page#Jetson-AI-HAT" tabindex="-1">Expansions</a></li><li id="n-main_page.2523jetson-ai-robots"><a href="/wiki/Main_Page#Jetson-AI-Robots" tabindex="-1">Robots</a></li></ul></li><li class="nav"><a href="#" id="n-displays" class="dropdown-toggle" data-toggle="dropdown">Displays <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523display-lcd-oleds"><a href="/wiki/Main_Page#Display-LCD-OLEDs" tabindex="-1">LCD/OLED</a></li><li id="n-main_page.2523display-e-paper"><a href="/wiki/Main_Page#Display-e-Paper" tabindex="-1">e-Paper</a></li></ul></li><li class="nav"><a href="#" id="n-iot" class="dropdown-toggle" data-toggle="dropdown">IoT <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523long-range-wireless-comm"><a href="/wiki/Main_Page#Long-range-wireless-comm" tabindex="-1">Long Range Wireless</a></li><li id="n-main_page.2523short-range-wireless-comm"><a href="/wiki/Main_Page#Short-range-wireless-comm" tabindex="-1">Short Range Wireless</a></li><li id="n-main_page.2523wired-communication"><a href="/wiki/Main_Page#Wired-communication" tabindex="-1">Wired Comm / Converter</a></li><li id="n-main_page.2523misc-cameras-av"><a href="/wiki/Main_Page#Misc-cameras-av" tabindex="-1">Cameras / Audio / Video</a></li><li id="n-main_page.2523misc-sensor-modules"><a href="/wiki/Main_Page#Misc-sensor-modules" tabindex="-1">Sensors</a></li><li id="n-main_page.2523misc-servos-motors"><a href="/wiki/Main_Page#Misc-servos-motors" tabindex="-1">Motors / Servos</a></li><li id="n-main_page.2523misc-other-modules"><a href="/wiki/Main_Page#Misc-other-modules" tabindex="-1">others</a></li></ul></li><li class="nav"><a href="#" id="n-robotics" class="dropdown-toggle" data-toggle="dropdown">Robotics <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523robotics-cars"><a href="/wiki/Main_Page#Robotics-cars" tabindex="-1">Mobile Robots</a></li><li id="n-main_page.2523dog-like-robots"><a href="/wiki/Main_Page#Dog-like-Robots" tabindex="-1">Dog-like Robots</a></li><li id="n-main_page.2523robotics-drivers-sensors"><a href="/wiki/Main_Page#Robotics-drivers-sensors" tabindex="-1">Drivers / Sensors</a></li><li id="n-main_page.2523robotics-robot-arms"><a href="/wiki/Main_Page#Robotics-robot-arms" tabindex="-1">Robot Arm / Control</a></li></ul></li><li class="nav"><a href="#" id="n-mcu.252Ffpga" class="dropdown-toggle" data-toggle="dropdown">MCU/FPGA <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523arduino-main-boards"><a href="/wiki/Main_Page#Arduino-main-boards" tabindex="-1">Arduino</a></li><li id="n-main_page.2523micro.253Abit"><a href="/wiki/Main_Page#micro:bit" tabindex="-1">micro:bit</a></li><li id="n-main_page.2523mcu.2farm" class="LPC"><a href="/wiki/Main_Page#MCU.2FARM" tabindex="-1">STM32</a></li><li id="n-main_page.2523fpga"><a href="/wiki/Main_Page#FPGA" tabindex="-1">FPGA</a></li></ul></li><li class="nav"><a href="https://service.waveshare.com" id="n-https.253A.252F.252Fservice.waveshare.com" rel="nofollow" target="_blank">Support</a></li>							</ul>
+						
+													<ul class="nav navbar-nav navbar-right">
+							</ul>
+				<form class="navbar-form navbar-right" action="/w/index.php" id="searchform">
+					<div class="form-group"><input type="search" name="search" placeholder="Product name search" title="Search Waveshare Wiki [f]" accesskey="f" id="searchInput" class="search-query form-control"/><input type="submit" name="go" value="Go" title="Go to a page with this exact name if it exists" id="mw-searchButton" class="searchButton btn hidden"/>
+					</div>
+				</form><ul class="nav navbar-nav navbar-right">							</ul>
+						</div>
+						
+					</div>
+				</div>
+			</div>
+			<!-- /navbar -->
+					<div id="mw-page-base"></div>
+			<div id="mw-head-base"></div>
+			<a id="top"></a>
+
+			<!-- content -->
+			<div id="contentwrapper" class="user-loggedout not-editable container with-navbar with-navbar-fixed">
+
+				
+				<div class="row">
+					<div class="col-md-offset-2 col-md-10" role="main">
+								<div class="mw-body" id="content">
+			<div id="mw-js-message" style="display:none;"></div>
+									<h1 id="firstHeading" class="firstHeading page-header" lang="en"><span dir="auto">ESP32-S3-Touch-LCD-1.47</span></h1>
+									<!-- bodyContent -->
+			<div id="bodyContent">
+								<div id="siteSub">From Waveshare Wiki</div>
+								<div id="contentSub"></div>
+												<div id="jump-to-nav" class="mw-jump">
+					Jump to:					<a href="#mw-navigation">navigation</a>, 					<a href="#p-search">search</a>
+				</div>
+				<div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><div class="mw-parser-output"><p> 
+<meta http-equiv="refresh" content="0; url=https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.47" />
+
+</p>
+<div class="wiki-pages jet-green-color">
+<table id="infotable" class="a-r at-c roundy bgd-green bl-white" style="margin-left: 5px; margin-bottom: 5px; width: 30%;">
+
+<tbody><tr>
+<td>
+<table class="at-c roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>ESP32-S3-Touch-LCD-1.47</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><a href="https://www.waveshare.com/esp32-s3-touch-lcd-1.47.htm" title="ESP32-S3-Touch-LCD-1.47" target="_blank" rel="nofollow noreferrer noopener"><img alt="ESP32-S3-Touch-LCD-1.47" src="/w/upload/f/f0/ESP32-S3-Touch-LCD-1.47-details-3-1.jpg" decoding="async" loading="lazy" width="420" height="338" /></a><br /><br /><small>172×320, I2C / SPI</small>
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name2}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name3}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name4}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name5}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name6}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr>
+<td>
+<table class="roundy" style="display:none;">
+<tbody><tr>
+<td style="width:2%;">
+</td>
+<td style="width:3%;">
+</td>
+<th colspan="2" width="90%" class="at-c roundytop bgl-white">Primary Attribute
+</th>
+<td style="width:3%;">
+</td>
+<td style="width:2%;">
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-c roundytl roundytr bgwhite b-green" style="border-width: 0 0 1px 0;"><b>Category:</b>
+</td></tr>
+<tr style="display:none;">
+<th colspan="3" width="90px" class="at-r bgwhite b-green" style="border-width: 0 0 1px 0;">{{{userDefinedInfo}}}:
+</th>
+<td colspan="3" class="at-l b-green bgwhite" style="border-width: 0 0 1px 0;">{{{userdefinedvalue}}}
+</td></tr>
+<tr style="display:none;">
+<td colspan="6" width="90px" class="at-c roundybl roundybr bgwhite"><b>Brand:</b> Waveshare
+</td></tr></tbody></table>
+</td></tr>
+<tr>
+<td>
+<table class="a-r roundy" style="display:none;">
+<tbody><tr>
+<td style="width:2%;">
+</td>
+<td style="width:3%;">
+</td>
+<th colspan="2" width="90%" class="at-c roundytop bgl-white">Website
+</th>
+<td style="width:3%;">
+</td>
+<td style="width:2%;">
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-c roundytl roundytr bgwhite b-green" style="border-width: 0 0 1px 0;"><b>International:</b> {{{website_en}}}
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-c roundybl roundybr bgwhite"><b>Chinese:</b> {{{website_cn}}}
+</td></tr></tbody></table>
+</td></tr>
+<tr>
+<td>
+<table class="a-r roundy" style="background: transparent; border-collapse:collapse;width:100%;display:none;">
+<tbody><tr>
+<td style="width:2%;">
+</td>
+<td style="width:3%;">
+</td>
+<th colspan="2" width="90%" class="at-c roundytop bgl-white">Onboard Interfaces
+</th>
+<td style="width:3%;">
+</td>
+<td style="width:2%;">
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-l roundy bgwhite b-green" style="border-width: 0 0 1px 0;">
+<table class="roundy bgwhite fulltable" style="text-align:center;">
+
+<tbody><tr>
+<td class="roundy bl-gray bw-1" style="width:25%;;"><small><b><a href="/wiki/Category:SPI_interface" title="Category:SPI interface">SPI</a></b></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;;"><small><b><a href="/wiki/Category:I2C_interface" title="Category:I2C interface">I2C</a></b></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr>
+<tr>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr>
+<tr>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr>
+<tr>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr>
+<tr>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="a-r roundy" style="background: transparent; border-collapse:collapse;width:100%;;display:none;">
+<tbody><tr>
+<td style="width:2%;">
+</td>
+<td style="width:3%;">
+</td>
+<th colspan="2" width="90%" class="at-c roundytop bgl-white">Related Products
+</th>
+<td style="width:3%;">
+</td>
+<td style="width:2%;">
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-l roundy bgwhite b-green" style="border-width: 0 0 1px 0;">
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+<div class="toccolours mw-collapsible mw-collapsed">
+<div id="toc" class="toc" role="navigation" aria-labelledby="mw-toc-heading"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2 id="mw-toc-heading">Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Overview"><span class="tocnumber">1</span> <span class="toctext">Overview</span></a>
+<ul>
+<li class="toclevel-2 tocsection-2"><a href="#Introduction"><span class="tocnumber">1.1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#Features"><span class="tocnumber">1.2</span> <span class="toctext">Features</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Specifications"><span class="tocnumber">1.3</span> <span class="toctext">Specifications</span></a></li>
+<li class="toclevel-2 tocsection-5"><a href="#Interfaces"><span class="tocnumber">1.4</span> <span class="toctext">Interfaces</span></a></li>
+<li class="toclevel-2 tocsection-6"><a href="#Dimensions"><span class="tocnumber">1.5</span> <span class="toctext">Dimensions</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-7"><a href="#Usage_Instructions"><span class="tocnumber">2</span> <span class="toctext">Usage Instructions</span></a>
+<ul>
+<li class="toclevel-2 tocsection-8"><a href="#Development_Tools"><span class="tocnumber">2.1</span> <span class="toctext">Development Tools</span></a>
+<ul>
+<li class="toclevel-3 tocsection-9"><a href="#Arduino_IDE"><span class="tocnumber">2.1.1</span> <span class="toctext">Arduino IDE</span></a></li>
+<li class="toclevel-3 tocsection-10"><a href="#ESP-IDF"><span class="tocnumber">2.1.2</span> <span class="toctext">ESP-IDF</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-11"><a href="#Components_Preparation"><span class="tocnumber">2.2</span> <span class="toctext">Components Preparation</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-12"><a href="#Working_with_Arduino"><span class="tocnumber">3</span> <span class="toctext">Working with Arduino</span></a>
+<ul>
+<li class="toclevel-2 tocsection-13"><a href="#Environment_Setup"><span class="tocnumber">3.1</span> <span class="toctext">Environment Setup</span></a>
+<ul>
+<li class="toclevel-3 tocsection-14"><a href="#Download_and_Install_Arduino_IDE"><span class="tocnumber">3.1.1</span> <span class="toctext">Download and Install Arduino IDE</span></a></li>
+<li class="toclevel-3 tocsection-15"><a href="#Install_ESP32_Development_Board"><span class="tocnumber">3.1.2</span> <span class="toctext">Install ESP32 Development Board</span></a></li>
+<li class="toclevel-3 tocsection-16"><a href="#Install_Library"><span class="tocnumber">3.1.3</span> <span class="toctext">Install Library</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Run_the_First_Arduino_Demo"><span class="tocnumber">3.2</span> <span class="toctext">Run the First Arduino Demo</span></a>
+<ul>
+<li class="toclevel-3"><a href="#New_Project"><span class="tocnumber">3.2.1</span> <span class="toctext">New Project</span></a></li>
+<li class="toclevel-3"><a href="#Compile_and_Flash_Demos"><span class="tocnumber">3.2.2</span> <span class="toctext">Compile and Flash Demos</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-17"><a href="#Demo"><span class="tocnumber">3.3</span> <span class="toctext">Demo</span></a>
+<ul>
+<li class="toclevel-3 tocsection-18"><a href="#Arduino_Project_Parameter_Setting"><span class="tocnumber">3.3.1</span> <span class="toctext">Arduino Project Parameter Setting</span></a></li>
+<li class="toclevel-3 tocsection-19"><a href="#01_gfx_helloworld"><span class="tocnumber">3.3.2</span> <span class="toctext">01_gfx_helloworld</span></a></li>
+<li class="toclevel-3 tocsection-20"><a href="#02_sd_card_test"><span class="tocnumber">3.3.3</span> <span class="toctext">02_sd_card_test</span></a></li>
+<li class="toclevel-3 tocsection-21"><a href="#03_lvgl_arduino_v8"><span class="tocnumber">3.3.4</span> <span class="toctext">03_lvgl_arduino_v8</span></a></li>
+<li class="toclevel-3 tocsection-22"><a href="#04_lvgl_battery"><span class="tocnumber">3.3.5</span> <span class="toctext">04_lvgl_battery</span></a></li>
+<li class="toclevel-3 tocsection-23"><a href="#05_lvgl_brightness"><span class="tocnumber">3.3.6</span> <span class="toctext">05_lvgl_brightness</span></a></li>
+<li class="toclevel-3 tocsection-24"><a href="#06_lvgl_image"><span class="tocnumber">3.3.7</span> <span class="toctext">06_lvgl_image</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-25"><a href="#Working_with_ESP-IDF"><span class="tocnumber">4</span> <span class="toctext">Working with ESP-IDF</span></a>
+<ul>
+<li class="toclevel-2 tocsection-26"><a href="#Environment_Setup_2"><span class="tocnumber">4.1</span> <span class="toctext">Environment Setup</span></a>
+<ul>
+<li class="toclevel-3 tocsection-27"><a href="#Download_and_Install_Visual_Studio"><span class="tocnumber">4.1.1</span> <span class="toctext">Download and Install Visual Studio</span></a></li>
+<li class="toclevel-3 tocsection-28"><a href="#Install_Espressif_IDF_Plugin"><span class="tocnumber">4.1.2</span> <span class="toctext">Install Espressif IDF Plugin</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Run_the_First_ESP-IDF_Demo"><span class="tocnumber">4.2</span> <span class="toctext">Run the First ESP-IDF Demo</span></a>
+<ul>
+<li class="toclevel-3"><a href="#New_Project_2"><span class="tocnumber">4.2.1</span> <span class="toctext">New Project</span></a></li>
+<li class="toclevel-3"><a href="#Create_Demo"><span class="tocnumber">4.2.2</span> <span class="toctext">Create Demo</span></a></li>
+<li class="toclevel-3"><a href="#Modify_COM_Port"><span class="tocnumber">4.2.3</span> <span class="toctext">Modify COM Port</span></a></li>
+<li class="toclevel-3"><a href="#Modify_Driver_Object"><span class="tocnumber">4.2.4</span> <span class="toctext">Modify Driver Object</span></a></li>
+<li class="toclevel-3"><a href="#Other_Status_Bar_Functions"><span class="tocnumber">4.2.5</span> <span class="toctext">Other Status Bar Functions</span></a></li>
+<li class="toclevel-3"><a href="#Compile.2C_Flash_and_Serial_Port_Monitor"><span class="tocnumber">4.2.6</span> <span class="toctext">Compile, Flash and Serial Port Monitor</span></a></li>
+<li class="toclevel-3"><a href="#Use_the_IDF_Demos"><span class="tocnumber">4.2.7</span> <span class="toctext">Use the IDF Demos</span></a>
+<ul>
+<li class="toclevel-4"><a href="#Open_In_the_Software"><span class="tocnumber">4.2.7.1</span> <span class="toctext">Open In the Software</span></a></li>
+<li class="toclevel-4"><a href="#Open_from_Outside_the_Software"><span class="tocnumber">4.2.7.2</span> <span class="toctext">Open from Outside the Software</span></a></li>
+<li class="toclevel-4"><a href="#ESP-IDF_Project_Details"><span class="tocnumber">4.2.7.3</span> <span class="toctext">ESP-IDF Project Details</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-29"><a href="#Demo_2"><span class="tocnumber">4.3</span> <span class="toctext">Demo</span></a>
+<ul>
+<li class="toclevel-3 tocsection-30"><a href="#01_factory"><span class="tocnumber">4.3.1</span> <span class="toctext">01_factory</span></a></li>
+<li class="toclevel-3 tocsection-31"><a href="#02_sd_card_test_2"><span class="tocnumber">4.3.2</span> <span class="toctext">02_sd_card_test</span></a></li>
+<li class="toclevel-3 tocsection-32"><a href="#03_lvgl_example"><span class="tocnumber">4.3.3</span> <span class="toctext">03_lvgl_example</span></a></li>
+<li class="toclevel-3 tocsection-33"><a href="#04_lvgl_image"><span class="tocnumber">4.3.4</span> <span class="toctext">04_lvgl_image</span></a></li>
+<li class="toclevel-3 tocsection-34"><a href="#05_lvgl_sd_image"><span class="tocnumber">4.3.5</span> <span class="toctext">05_lvgl_sd_image</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-35"><a href="#Flash_Firmware_Flashing_and_Erasing"><span class="tocnumber">5</span> <span class="toctext">Flash Firmware Flashing and Erasing</span></a></li>
+<li class="toclevel-1 tocsection-36"><a href="#Resources"><span class="tocnumber">6</span> <span class="toctext">Resources</span></a>
+<ul>
+<li class="toclevel-2 tocsection-37"><a href="#Schematic_Diagram"><span class="tocnumber">6.1</span> <span class="toctext">Schematic Diagram</span></a></li>
+<li class="toclevel-2 tocsection-38"><a href="#Demo_3"><span class="tocnumber">6.2</span> <span class="toctext">Demo</span></a></li>
+<li class="toclevel-2 tocsection-39"><a href="#Project_Document"><span class="tocnumber">6.3</span> <span class="toctext">Project Document</span></a></li>
+<li class="toclevel-2 tocsection-40"><a href="#Datasheets"><span class="tocnumber">6.4</span> <span class="toctext">Datasheets</span></a>
+<ul>
+<li class="toclevel-3 tocsection-41"><a href="#ESP32-S3"><span class="tocnumber">6.4.1</span> <span class="toctext">ESP32-S3</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-42"><a href="#Software_Tools"><span class="tocnumber">6.5</span> <span class="toctext">Software Tools</span></a>
+<ul>
+<li class="toclevel-3 tocsection-43"><a href="#Arduino"><span class="tocnumber">6.5.1</span> <span class="toctext">Arduino</span></a></li>
+<li class="toclevel-3 tocsection-44"><a href="#VScode"><span class="tocnumber">6.5.2</span> <span class="toctext">VScode</span></a></li>
+<li class="toclevel-3 tocsection-45"><a href="#Firmware_Flashing_Tool"><span class="tocnumber">6.5.3</span> <span class="toctext">Firmware Flashing Tool</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-46"><a href="#Other_Resource_Links"><span class="tocnumber">6.6</span> <span class="toctext">Other Resource Links</span></a></li>
+<li class="toclevel-2 tocsection-47"><a href="#Project_Resources"><span class="tocnumber">6.7</span> <span class="toctext">Project Resources</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-48"><a href="#FAQ"><span class="tocnumber">7</span> <span class="toctext">FAQ</span></a></li>
+<li class="toclevel-1 tocsection-49"><a href="#Support"><span class="tocnumber">8</span> <span class="toctext">Support</span></a></li>
+</ul>
+</div>
+
+<h1><span class="mw-headline" id="Overview">Overview</span></h1>
+<div class="mw-collapsible-content">
+<h2><span class="mw-headline" id="Introduction">Introduction</span></h2>
+<p>This product uses the ESP32-S3R8 chip, supports 2.4GHz Wi-Fi and BLE 5 Bluetooth functions, and has built-in large capacity Flash and PSRAM. Equipped with a 1.47inch HD IPS display, it can smoothly run GUI programs such as LVGL.
+</p>
+<h2><span class="mw-headline" id="Features">Features</span></h2>
+<ul><li>Equipped with high-performance Xtensa 32-bit LX7 dual-core processor, up to 240MHz main frequency</li>
+<li>Supports 2.4 GHz Wi-Fi (802.11 b/g/n) and Bluetooth 5 (BLE) wireless communication protocols, with onboard antenna</li>
+<li>Built in 512 KB SRAM and 384 KB ROM, with onboard 8 MB PSRAM and 16 MB Flash</li>
+<li>Onboard 1.47inch capacitive touch LCD display, 172×320 resolution, 262K color</li>
+<li>Adapting most GPIOs, integrates full-speed USB serial port</li>
+<li>Onboard TF card slot, supporting external TF card storage for pictures or files</li>
+<li>Supports accurate control such as flexible clock and multiple power modes to realize low power consumption in different scenarios</li></ul>
+<h2><span class="mw-headline" id="Specifications">Specifications</span></h2>
+<table border="1;" style="width:800px;" align="auto">
+
+<tbody><tr>
+<td style="background:#7eb128; color:black;text-align:center;">Parameter name
+</td>
+<td style="background:#7eb128; color:black;text-align:center;">Parameter
+</td></tr>
+<tr>
+<td style="text-align:center;">Interface
+</td>
+<td style="text-align:center;">USB Type-C
+</td></tr>
+<tr>
+<td style="text-align:center;">Controller chip
+</td>
+<td style="text-align:center;">ESP32-S3
+</td></tr>
+<tr>
+<td style="text-align:center;">LCD type
+</td>
+<td style="text-align:center;">ISP
+</td></tr>
+<tr>
+<td style="text-align:center;">Screen resolution
+</td>
+<td style="text-align:center;">172 × 320
+</td></tr>
+<tr>
+<td style="text-align:center;" rowspan="1">Display chip
+</td>
+<td style="text-align:center;">JD9853
+</td></tr>
+<tr>
+<td style="text-align:center;" rowspan="1">Touch chip
+</td>
+<td style="text-align:center;">AXS5106L
+</td></tr></tbody></table>
+<h2><span class="mw-headline" id="Interfaces">Interfaces</span></h2>
+<p><a href="/wiki/File:ESP32-S3-Touch-LCD-1.47-details-inter.jpg" class="image"><img alt="ESP32-S3-Touch-LCD-1.47-details-inter.jpg" src="/w/upload/3/3f/ESP32-S3-Touch-LCD-1.47-details-inter.jpg" decoding="async" loading="lazy" width="960" height="1051" /></a>
+</p>
+<h2><span class="mw-headline" id="Dimensions">Dimensions</span></h2>
+<p><a href="/wiki/File:ESP32-S3-Touch-LCD-1.47-details-size.jpg" class="image"><img alt="ESP32-S3-Touch-LCD-1.47-details-size.jpg" src="/w/upload/0/05/ESP32-S3-Touch-LCD-1.47-details-size.jpg" decoding="async" loading="lazy" width="960" height="544" /></a>
+</p>
+</div></div>
+<h1><span class="mw-headline" id="Usage_Instructions">Usage Instructions</span></h1>
+<p>ESP32-S3-Touch-LCD-1.47 currently provides two development tools and frameworks, <b>Arduino IDE</b> and <b>ESP-IDF</b>, providing flexible development options, you can choose the right development tool according to your project needs and personal habits.
+</p>
+<h2><span class="mw-headline" id="Development_Tools">Development Tools</span></h2>
+<table>
+
+<tbody><tr>
+<th style="width: 180px;">
+</th>
+<th>
+</th></tr>
+<tr>
+<td><a href="/wiki/File:270px-Arduino-IDE-logo.jpg" class="image"><img alt="270px-Arduino-IDE-logo.jpg" src="/w/upload/thumb/a/a4/270px-Arduino-IDE-logo.jpg/180px-270px-Arduino-IDE-logo.jpg" decoding="async" loading="lazy" width="180" height="163" srcset="/w/upload/a/a4/270px-Arduino-IDE-logo.jpg 1.5x" /></a></td>
+<td>
+<h3><span class="mw-headline" id="Arduino_IDE">Arduino IDE</span></h3>
+<p>Arduino IDE is an open source electronic prototyping platform, convenient and flexible, easy to get started. After a simple learning, you can start to develop quickly. At the same time, Arduino has a large global user community, providing an abundance of open source code, project examples and tutorials, as well as rich library resources, encapsulating complex functions, allowing developers to quickly implement various functions.
+</p>
+</td></tr>
+
+<tr>
+<td><a href="/wiki/File:270px-ESP-IDF-logo.jpg" class="image"><img alt="270px-ESP-IDF-logo.jpg" src="/w/upload/thumb/a/a2/270px-ESP-IDF-logo.jpg/180px-270px-ESP-IDF-logo.jpg" decoding="async" loading="lazy" width="180" height="163" srcset="/w/upload/a/a2/270px-ESP-IDF-logo.jpg 1.5x" /></a></td>
+<td>
+<h3><span class="mw-headline" id="ESP-IDF">ESP-IDF</span></h3>
+<p>ESP-IDF, or full name Espressif IDE, is a professional development framework introduced by Espressif Technology for the ESP series chips. It is developed using the C language, including a compiler, debugger, and flashing tool, etc., and can be developed via the command lines or through an integrated development environment (such as Visual Studio Code with the Espressif IDF plugin). The plugin offers features such as code navigation, project management, and debugging, etc.
+</p>
+</td></tr></tbody></table>
+<p><br />
+Each of these two development approaches has its own advantages, and developers can choose according to their needs and skill levels. Arduino are suitable for beginners and non-professionals because they are easy to learn and quick to get started. ESP-IDF is a better choice for developers with a professional background or high performance requirements, as it provides more advanced development tools and greater control capabilities for the development of complex projects.
+</p>
+<h2><span class="mw-headline" id="Components_Preparation">Components Preparation</span></h2>
+<ul><li>ESP32-S3-Touch-LCD-1.47 x1</li>
+<li>TF card x 1 (32GB and below)</li>
+<li>Card reader x1</li></ul>
+<div role="note" class="note note-warn">Before operating, it is recommended to browse the table of contents to quickly understand the document structure. For smooth operation, please read the <a href="#FAQ">FAQ</a> carefully to understand possible problems in advance. All resources in the document are provided with hyperlinks for easy download. </div>
+<h1><span class="mw-headline" id="Working_with_Arduino">Working with Arduino</span></h1>
+<p>This chapter introduces setting up the Arduino environment, including the Arduino IDE, management of ESP32 boards, installation of related libraries, program compilation and downloading, as well as testing demos. It aims to help users master the development board and facilitate secondary development.
+</p>
+<h2><span class="mw-headline" id="Environment_Setup">Environment Setup</span></h2>
+<h3><span class="mw-headline" id="Download_and_Install_Arduino_IDE">Download and Install Arduino IDE</span></h3>
+<ul><li>Click to visit the <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.arduino.cc/en/software">Arduino official website</a>, select the corresponding system and system bit to download <br /><a href="/wiki/File:ESP32-S3-AMOLED-1.91-Ar-software-01.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-Ar-software-01.png" src="/w/upload/7/73/ESP32-S3-AMOLED-1.91-Ar-software-01.png" decoding="async" loading="lazy" width="902" height="458" /></a></li>
+<li>Run the installer and install all by default</li></ul>
+<h3><span class="mw-headline" id="Install_ESP32_Development_Board">Install ESP32 Development Board</span></h3>
+<ul><li>Before using ESP32-related motherboards with the Arduino IDE, you must first install the software package for the <b>esp32 by Espressif Systems</b> development board</li>
+<li>According to <font color="red"><b> board installation requirement</b></font>, it is generally recommended to use <b>Install Online</b>. If online installation fails, use <b>Install Offline</b>.</li>
+<li>For the installation tutorial, please refer to <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.waveshare.com/wiki/Arduino_Board_Managers_Tutorial">Arduino board manager tutorial</a></li></ul>
+<table class="wikitable table table-bordered" style="width:80%">
+<caption>
+<ul><li>ESP32-S3-Touch-LCD-1.47 required development board installation description</li></ul>
+</caption>
+<tbody><tr>
+<th>Board name</th>
+<th>Board installation requirement</th>
+<th>Version number requirement
+</th></tr>
+<tr style="text-align:center;">
+<td>esp32 by Espressif Systems</td>
+<td>"Install Offline" / "Install Online"</td>
+<td>≥3.0.0
+</td></tr>
+</tbody></table>
+<h3><span class="mw-headline" id="Install_Library">Install Library</span></h3>
+<ul><li>When installing Arduino libraries, there are usually two ways to choose from: <b>Install online</b> and <b>Install offline</b>.<b> <font color="red"> If the library installation requires offline installation, you must use the provided library file</font></b><br /> For most libraries, users can easily search and install them through the online library manager of the Arduino software. However, some open-source libraries or custom libraries are not synchronized to the Arduino Library Manager, so they cannot be acquired through online searches. In this case, users can only manually install these libraries offline.</li>
+<li>For library installation tutorial, please refer to <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.waveshare.com/wiki/Arduino_Library_Manager_Tutorial">Arduino library manager tutorial</a></li>
+<li><b>ESP32-S3-Touch-LCD-1.47 library file path: </b><pre>..\ESP32-S3-Touch-LCD-1.47-Demo\Arduino\libraries</pre></li></ul>
+<table class="wikitable table table-bordered" style="width:80%">
+<caption>
+<ul><li>ESP32-S3-Touch-LCD-1.47 Library file installation instructions</li></ul>
+</caption>
+<tbody><tr>
+<th>Library Name</th>
+<th>Description</th>
+<th>Version</th>
+<th>Library Installation Requirement
+</th></tr>
+<tr style="text-align:center;">
+<td>lvgl</td>
+<td>Graphical library</td>
+<td>v8.4.0</td>
+<td>"Install Online" (requires copying the demos folder to src)
+</td></tr>
+
+<tr style="text-align:center;">
+<td>GFX_Library_for_Arduino</td>
+<td>LCD driver library</td>
+<td>v1.5.9</td>
+<td>"Install Online"
+</td></tr>
+
+<tr style="text-align:center;">
+<td>esp_lcd_touch_axs5106l</td>
+<td>Touch driver library</td>
+<td>--</td>
+<td>"Install Offline"
+</td></tr>
+</tbody></table>
+<h2><span class="mw-headline" id="Run_the_First_Arduino_Demo">Run the First Arduino Demo</span></h2>
+<div class="toccolours mw-collapsible mw-collapsed">
+<div role="note" class="note note-reminder">If you are just getting started with ESP32 and Arduino, and you don't know how to create, compile, flash, and run Arduino ESP32 programs, then please expand and take a look. Hope it can help you! </div>
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<div style="margin-bottom: 10px;">
+<h3><span class="mw-headline" id="New_Project">New Project</span></h3>
+<ul><li>Run the Arduino IDE and select <code><b>File</b></code> -&gt; <code><b>New Sketch</b></code> <br /> <a href="/wiki/File:ESP32-S3-AMOLED-1.91-Ar-study-01.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-Ar-study-01.png" src="/w/upload/c/c6/ESP32-S3-AMOLED-1.91-Ar-study-01.png" decoding="async" loading="lazy" width="800" height="584" /></a></li>
+<li>Enter the code:</li></ul>
+<pre class="code2highlight lang-c">void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(115200);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  Serial.println(&quot;Hello, World!&quot;);
+  delay(2000);
+}</pre>
+<ul><li>Save the project and select <code><b>File</b></code> -&gt; <code><b>Save As...</b></code>. In the pop-up menu, select the path to save the project, and enter a project name, such as <b>Hello_World</b>, click <code><b>Save</b></code></li></ul>
+<pre><br /><a href="/wiki/File:ESP32-S3-AMOLED-1.91-Ar-study-02.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-Ar-study-02.png" src="/w/upload/4/4c/ESP32-S3-AMOLED-1.91-Ar-study-02.png" decoding="async" loading="lazy" width="800" height="584" /></a>
+</pre>
+</div>
+<div style="margin-bottom: 10px;">
+<h3><span class="mw-headline" id="Compile_and_Flash_Demos">Compile and Flash Demos</span></h3>
+<ul><li>Select the corresponding development board, take the ESP32S3 motherboard as an example:<br /></li></ul>
+<p><font color="red">①. </font>Click to select the dropdown menu option <b>Select Other Board and Port</b>; <br />
+<font color="red">②. </font>Search for the required development board model <b>esp32s3 dev module</b> and select; <br />
+<font color="red">③. </font>Select <b>COM Port</b>; <br />
+<font color="red">④. </font><b>Save</b> the selection. <br />
+<a href="/wiki/File:ESP32-S3-AMOLED-1.91-Ar-study-03.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-Ar-study-03.png" src="/w/upload/d/d9/ESP32-S3-AMOLED-1.91-Ar-study-03.png" decoding="async" loading="lazy" width="800" height="584" /></a>
+</p>
+<ul><li>If the ESP32S3 mainboard only has a USB port, you need to enable <b>USB CDC</b>, as shown in the following diagram: <br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-Ar-study-04.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-Ar-study-04.png" src="/w/upload/3/33/ESP32-S3-AMOLED-1.91-Ar-study-04.png" decoding="async" loading="lazy" width="798" height="580" /></a>
+</p>
+<ul><li>Compile and upload the program: <br /></li></ul>
+<p><font color="red">①. </font>Compile the program; <font color="red">②. </font>Compile and download the program; <font color="red">③. </font>Download successful. <br />
+<a href="/wiki/File:ESP32-S3-AMOLED-1.91-Ar-study-05.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-Ar-study-05.png" src="/w/upload/d/dc/ESP32-S3-AMOLED-1.91-Ar-study-05.png" decoding="async" loading="lazy" width="800" height="583" /></a>
+</p>
+<ul><li>Open the <b>Serial Monitor</b> window, and the demo will print "Hello World!" every 2 seconds, and the operation is as follows:<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-Ar-study-06.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-Ar-study-06.png" src="/w/upload/6/66/ESP32-S3-AMOLED-1.91-Ar-study-06.png" decoding="async" loading="lazy" width="798" height="580" /></a>
+</p>
+</div>
+</div>
+</div>
+<h2><span class="mw-headline" id="Demo">Demo</span></h2>
+<table class="wikitable table table-striped table-bordered" style="width:80%;background: white;">
+<caption>
+<ul><li>ESP32-S3-Touch-LCD-1.47 Demo</li></ul>
+</caption>
+<tbody><tr>
+<th>Demo</th>
+<th>Basic Description</th>
+<th>Dependency Library
+</th></tr>
+<tr style="text-align:center;">
+<td>01_gfx_helloworld</td>
+<td>HelloWorld is displayed on the screen</td>
+<td>GFX_Library_for_Arduino
+</td></tr>
+<tr style="text-align:center;">
+<td>02_sd_card_test</td>
+<td>Test TF card</td>
+<td>--
+</td></tr>
+<tr style="text-align:center;">
+<td>03_lvgl_arduino_v8</td>
+<td>lvgl demos</td>
+<td>lvgl, GFX_Library_for_Arduino, esp_lcd_touch_axs5106l
+</td></tr>
+<tr style="text-align:center;">
+<td>04_lvgl_battery</td>
+<td>Use the LVGL library to display the battery voltage</td>
+<td>lvgl, GFX_Library_for_Arduino, esp_lcd_touch_axs5106l
+</td></tr>
+<tr style="text-align:center;">
+<td>05_lvgl_brightness</td>
+<td>Use the LVGL library to control and display screen brightness</td>
+<td>lvgl, GFX_Library_for_Arduino, esp_lcd_touch_axs5106l
+</td></tr>
+<tr style="text-align:center;">
+<td>06_lvgl_image</td>
+<td>Use the LVGL library to display images</td>
+<td>lvgl, GFX_Library_for_Arduino, esp_lcd_touch_axs5106l
+</td></tr></tbody></table>
+<h3><span class="mw-headline" id="Arduino_Project_Parameter_Setting">Arduino Project Parameter Setting</span></h3>
+<ul><li>Each demo must be configured with parameters before flashing</li></ul>
+<p><a href="/wiki/File:ESP32-S3-Touch-LCD-1.47-Demo-02.png" class="image"><img alt="ESP32-S3-Touch-LCD-1.47-Demo-02.png" src="/w/upload/5/5d/ESP32-S3-Touch-LCD-1.47-Demo-02.png" decoding="async" loading="lazy" width="800" height="844" /></a>
+</p>
+<h3><span class="mw-headline" id="01_gfx_helloworld">01_gfx_helloworld</span></h3>
+<div class="toccolours mw-collapsible" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<p><b>【Demo description】</b> 
+</p>
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<hr />
+<div style="margin-bottom: 20px;">
+<p>This demo demonstrates that ESP32-S3-Touch-LCD-1.47 uses the GFX_Library_for_Arduino library to drive the screen and display HelloWorld on the screen
+</p>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Hardware connection】</b> 
+</p>
+<hr />
+<ul><li>Connect the board to the computer</li></ul>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Code analysis】</b> 
+</p>
+<hr />
+<ul><li>Create an object bus of the Arduino_ESP32SPI class to configure the SPI bus GPIO, and create an object gfx of the Arduino_ST7789 class to drive the ST7789 display</li></ul>
+<pre>Arduino_DataBus *bus = new Arduino_ESP32SPI(45 /* DC */, 21 /* CS */, 38 /* SCK */, 39 /* MOSI */);
+
+Arduino_GFX *gfx = new Arduino_ST7789(
+  bus, 47 /* RST */, 0 /* rotation */, false /* IPS */,
+  172 /* width */, 320 /* height */,
+  34 /*col_offset1*/, 0 /*uint8_t row_offset1*/,
+  34 /*col_offset2*/, 0 /*row_offset2*/);
+</pre>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Result demonstration】</b> 
+</p>
+<hr />
+<ul><li>HelloWorld is displayed on the screen.</li></ul>
+<p><a href="/wiki/File:600px-ESP32-S3-Touch-LCD-1.47-Demo-03.jpg" class="image"><img alt="600px-ESP32-S3-Touch-LCD-1.47-Demo-03.jpg" src="/w/upload/thumb/8/8b/600px-ESP32-S3-Touch-LCD-1.47-Demo-03.jpg/400px-600px-ESP32-S3-Touch-LCD-1.47-Demo-03.jpg" decoding="async" loading="lazy" width="400" height="533" srcset="/w/upload/8/8b/600px-ESP32-S3-Touch-LCD-1.47-Demo-03.jpg 1.5x" /></a>
+</p>
+</div>
+<p><br />
+</p>
+</div>
+</div>
+<div class="sep0px"></div>
+<h3><span class="mw-headline" id="02_sd_card_test">02_sd_card_test</span></h3>
+<div class="toccolours mw-collapsible" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<p><b>【Demo description】</b> 
+</p>
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<hr />
+<div style="margin-bottom: 20px;">
+<p>This demo demonstrates that ESP32-S3-Touch-LCD-1.47 tests the read and write functions of the TF card
+</p>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Hardware connection】</b> 
+</p>
+<hr />
+<ul><li>Connect the board to the computer</li>
+<li>Insert the TF card into the card slot<font color="red"><b> (TF card needs to be formatted as FAT32)</b></font></li></ul>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Code analysis】</b> 
+</p>
+<hr />
+<ul><li>TF card initialization</li></ul>
+<pre>  if(! SD_MMC.setPins(clk, cmd, d0, d1, d2, d3)){
+    Serial.println("Pin change failed!");
+    return;
+  }
+  if (!SD_MMC.begin()) {
+    Serial.println("Card Mount Failed");
+    return;
+  }
+</pre>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Result demonstration】</b> 
+</p>
+<hr />
+<ul><li>Insert the TF card into the computer, and you can find two more files: test.txt and foo.test. The content of the foo.txt is Hello World!, and the content of the test.txt is empty</li></ul>
+<p><a href="/wiki/File:ESP32-S3-Touch-LCD-1.47-Demo-04.png" class="image"><img alt="ESP32-S3-Touch-LCD-1.47-Demo-04.png" src="/w/upload/1/1c/ESP32-S3-Touch-LCD-1.47-Demo-04.png" decoding="async" loading="lazy" width="300" height="108" /></a>
+</p>
+</div>
+<p><br />
+</p>
+</div>
+</div>
+<div class="sep0px"></div>
+<h3><span class="mw-headline" id="03_lvgl_arduino_v8">03_lvgl_arduino_v8</span></h3>
+<div class="toccolours mw-collapsible" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<p><b>【Demo description】</b> 
+</p>
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<hr />
+<div style="margin-bottom: 20px;">
+<p>This demo demonstrates that ESP32-S3-Touch-LCD-1.47 runs the lvgl demos
+</p>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Hardware connection】</b> 
+</p>
+<hr />
+<ul><li>Connect the board to the computer</li></ul>
+<p><b><font color="red"></font></b><font color="red">
+</font></p><font color="red">
+</font></div><font color="red">
+</font><div style="margin-bottom: 20px;"><font color="red">
+<p><b>【Precautions】</b> 
+</p>
+<hr />
+</font><p><font color="red"></font><b></b>
+</p>
+<ul><li>If the lvgl library is installed online, you need to copy the demos folder to src</li></ul>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Code analysis】</b> 
+</p>
+<hr />
+<ul><li>Select the lvgl demos to run</li></ul>
+<pre>lv_demo_widgets();
+// lv_demo_benchmark();
+// lv_demo_keypad_encoder();
+// lv_demo_music();
+// lv_demo_stress();
+</pre>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Result demonstration】</b> 
+</p>
+<hr />
+<ul><li>It can be operated by touch</li></ul>
+<p><a href="/wiki/File:600px-ESP32-S3-Touch-LCD-1.47-Demo-05.jpg" class="image"><img alt="600px-ESP32-S3-Touch-LCD-1.47-Demo-05.jpg" src="/w/upload/thumb/4/4e/600px-ESP32-S3-Touch-LCD-1.47-Demo-05.jpg/400px-600px-ESP32-S3-Touch-LCD-1.47-Demo-05.jpg" decoding="async" loading="lazy" width="400" height="533" srcset="/w/upload/4/4e/600px-ESP32-S3-Touch-LCD-1.47-Demo-05.jpg 1.5x" /></a>
+</p>
+</div>
+</div>
+</div>
+<div class="sep0px"></div>
+<h3><span class="mw-headline" id="04_lvgl_battery">04_lvgl_battery</span></h3>
+<div class="toccolours mw-collapsible" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<p><b>【Demo description】</b> 
+</p>
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<hr />
+<div style="margin-bottom: 20px;">
+<p>This demo demonstrates that ESP32-S3-Touch-LCD-1.47 displays battery voltage and ADC values on the screen using the lvgl library
+</p>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Hardware connection】</b> 
+</p>
+<hr />
+<ul><li>Connect the board to the computer</li></ul>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Code analysis】</b> 
+</p>
+<hr />
+<ul><li>Initialize the UI and create a 1000ms timer to obtain the data of the adc and convert the data into a voltage</li></ul>
+<pre>lvgl_battery_ui_init(lv_scr_act());
+</pre>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Result demonstration】</b> 
+</p>
+<hr />
+<p><a href="/wiki/File:600px-ESP32-S3-Touch-LCD-1.47-Demo-06.jpg" class="image"><img alt="600px-ESP32-S3-Touch-LCD-1.47-Demo-06.jpg" src="/w/upload/thumb/a/ac/600px-ESP32-S3-Touch-LCD-1.47-Demo-06.jpg/400px-600px-ESP32-S3-Touch-LCD-1.47-Demo-06.jpg" decoding="async" loading="lazy" width="400" height="533" srcset="/w/upload/a/ac/600px-ESP32-S3-Touch-LCD-1.47-Demo-06.jpg 1.5x" /></a>
+</p>
+</div>
+<p><br />
+</p>
+</div>
+</div>
+<div class="sep0px"></div>
+<h3><span class="mw-headline" id="05_lvgl_brightness">05_lvgl_brightness</span></h3>
+<div class="toccolours mw-collapsible" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<p><b>【Demo description】</b> 
+</p>
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<hr />
+<div style="margin-bottom: 20px;">
+<p>This demo demonstrates that ESP32-S3-Touch-LCD-1.47 displays the screen brightness on the screen using the lvgl library, and controls the screen brightness through the slider
+</p>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Hardware connection】</b> 
+</p>
+<hr />
+<ul><li>Connect the board to the computer</li></ul>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Code analysis】</b> 
+</p>
+<hr />
+<ul><li>Initialize the UI, and create a slider value change callback, when the value of the slider changes, modify the screen brightness</li></ul>
+<pre>lvgl_brightness_ui_init(lv_scr_act());
+</pre>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Result demonstration】</b> 
+</p>
+<hr />
+<p><a href="/wiki/File:600px-ESP32-S3-Touch-LCD-1.47-Demo-07.jpg" class="image"><img alt="600px-ESP32-S3-Touch-LCD-1.47-Demo-07.jpg" src="/w/upload/thumb/7/74/600px-ESP32-S3-Touch-LCD-1.47-Demo-07.jpg/400px-600px-ESP32-S3-Touch-LCD-1.47-Demo-07.jpg" decoding="async" loading="lazy" width="400" height="533" srcset="/w/upload/7/74/600px-ESP32-S3-Touch-LCD-1.47-Demo-07.jpg 1.5x" /></a>
+</p>
+</div>
+<p><br />
+</p>
+</div>
+</div>
+<div class="sep0px"></div>
+<h3><span class="mw-headline" id="06_lvgl_image">06_lvgl_image</span></h3>
+<div class="toccolours mw-collapsible" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<p><b>【Demo description】</b> 
+</p>
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<hr />
+<div style="margin-bottom: 20px;">
+<p>This demo demonstrates that ESP32-S3-Touch-LCD-1.47 runs the lvgl to display images.
+</p>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Hardware connection】</b> 
+</p>
+<hr />
+<ul><li>Connect the board to the computer</li></ul>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Preparation】</b> 
+</p>
+<hr />
+<ul><li>Open <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://lvgl.io/tools/imageconverter">lvgl Image Converter website</a></li>
+<li>Import the image images/image_1.jpg and convert it, the image_1.c file will be generated</li></ul>
+<p><a href="/wiki/File:900px-ESP32-S3-Touch-LCD-1.47-Demo-01.png" class="image"><img alt="900px-ESP32-S3-Touch-LCD-1.47-Demo-01.png" src="/w/upload/thumb/b/bb/900px-ESP32-S3-Touch-LCD-1.47-Demo-01.png/600px-900px-ESP32-S3-Touch-LCD-1.47-Demo-01.png" decoding="async" loading="lazy" width="600" height="314" srcset="/w/upload/b/bb/900px-ESP32-S3-Touch-LCD-1.47-Demo-01.png 1.5x" /></a>
+</p>
+<ul><li>Copy image_1.c to the project folder</li>
+<li>Add the following code to 06_lvgl_image.ino to declare the image</li></ul>
+<pre>LV_IMG_DECLARE(image_1);
+</pre>
+<ul><li>Set the image to be displayed</li></ul>
+<pre>lv_img_set_src(img, &amp;image_1);
+</pre>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Result demonstration】</b> 
+</p>
+<hr />
+<p><a href="/wiki/File:600px-ESP32-S3-Touch-LCD-1.47-Demo-08.jpg" class="image"><img alt="600px-ESP32-S3-Touch-LCD-1.47-Demo-08.jpg" src="/w/upload/thumb/e/ef/600px-ESP32-S3-Touch-LCD-1.47-Demo-08.jpg/400px-600px-ESP32-S3-Touch-LCD-1.47-Demo-08.jpg" decoding="async" loading="lazy" width="400" height="533" srcset="/w/upload/e/ef/600px-ESP32-S3-Touch-LCD-1.47-Demo-08.jpg 1.5x" /></a>
+</p>
+</div>
+<p><br />
+</p>
+</div>
+</div>
+<div class="sep0px"></div>
+<h1><span class="mw-headline" id="Working_with_ESP-IDF">Working with ESP-IDF</span></h1>
+<p>This chapter introduces setting up the ESP-IDF environment setup, including the installation of Visual Studio and the Espressif IDF plugin, program compilation, downloading, and testing of demos, to assist users in mastering the development board and facilitating secondary development.
+</p>
+<h2><span class="mw-headline" id="Environment_Setup_2">Environment Setup</span></h2>
+<h3><span class="mw-headline" id="Download_and_Install_Visual_Studio">Download and Install Visual Studio</span></h3>
+<ul><li>Open the download page of <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://code.visualstudio.com/download">VScode official website</a>, choose the corresponding system and system bit to download<br /><a href="/wiki/File:ESP32-S3-AMOLED-1.91-VScode-01.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-VScode-01.png" src="/w/upload/9/96/ESP32-S3-AMOLED-1.91-VScode-01.png" decoding="async" loading="lazy" width="803" height="513" /></a></li>
+<li>After running the installation package, the rest can be installed by default, but here for the subsequent experience, it is recommended to check boxes 1, 2, and 3<br /> <a href="/wiki/File:ESP32-S3-AMOLED-1.91-VScode-02.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-VScode-02.png" src="/w/upload/1/19/ESP32-S3-AMOLED-1.91-VScode-02.png" decoding="async" loading="lazy" width="598" height="464" /></a>
+<ul><li>After the first two items are enabled, you can open VSCode directly by right-clicking files or directories, which can improve the subsequent user experience</li>
+<li>After the third item is enabled, you can select VSCode directly when you choose how to open it</li></ul></li></ul>
+<div role="note" class="note note-info">The environment setup is carried out on the Windows 10 system, Linux and Mac users can access <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://docs.espressif.com/projects/esp-idf/en/v5.1.4/esp32s3/get-started/windows-setup.html">ESP-IDF environment setup</a> for reference</div>
+<h3><span class="mw-headline" id="Install_Espressif_IDF_Plugin">Install Espressif IDF Plugin</span></h3>
+<ul><li>It is generally recommended to use <b>Install Online</b>. If online installation fails due to network factor, use <b>Install Offline</b></li>
+<li>For more information about how to install the Espressif IDF plugin, see <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.waveshare.com/wiki/Install_Espressif_IDF_Plugin_Tutorial">Install Espressif IDF Plugin</a></li></ul>
+<h2><span class="mw-headline" id="Run_the_First_ESP-IDF_Demo">Run the First ESP-IDF Demo</span></h2>
+<div class="toccolours mw-collapsible mw-collapsed">
+<div role="note" class="note note-reminder">If you are just getting started with ESP32 and ESP-IDF, and you don't know how to create, compile, flash, and run ESP-IDF ESP32 programs, then please expand and take a look. Hope it can help you! </div>
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<div style="margin-bottom: 10px;">
+<h3><span class="mw-headline" id="New_Project_2">New Project</span></h3>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-01.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-01.png" src="/w/upload/9/95/ESP32-S3-AMOLED-1.91-study-01.png" decoding="async" loading="lazy" width="998" height="720" /></a><br /><br />
+<a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-02.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-02.png" src="/w/upload/2/2d/ESP32-S3-AMOLED-1.91-study-02.png" decoding="async" loading="lazy" width="999" height="721" /></a>
+</p>
+<h3><span class="mw-headline" id="Create_Demo">Create Demo</span></h3>
+<ul><li>Using the shortcut F1, enter esp-idf:show examples projects<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-03.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-03.png" src="/w/upload/f/fa/ESP32-S3-AMOLED-1.91-study-03.png" decoding="async" loading="lazy" width="999" height="697" /></a>
+</p>
+<ul><li>Select your current IDF version<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-04.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-04.png" src="/w/upload/d/da/ESP32-S3-AMOLED-1.91-study-04.png" decoding="async" loading="lazy" width="999" height="698" /></a>
+</p>
+<ul><li>Take the Hello world demo as an example</li></ul>
+<p>①Select the corresponding demo<br />
+②Its readme will state what chip the demo applies to (how to use the demo and the file structure are described below, omitted here)<br />
+③Click to create the demo<br />
+<a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-05.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-05.png" src="/w/upload/b/bc/ESP32-S3-AMOLED-1.91-study-05.png" decoding="async" loading="lazy" width="1000" height="707" /></a>
+</p>
+<ul><li>Select the path to save the demo, and require that the demos cannot use folders with the same name<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-06.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-06.png" src="/w/upload/0/00/ESP32-S3-AMOLED-1.91-study-06.png" decoding="async" loading="lazy" width="999" height="698" /></a>
+</p>
+<h3><span class="mw-headline" id="Modify_COM_Port">Modify COM Port</span></h3>
+<ul><li>The corresponding COM ports are shown here, click to modify them<br /></li>
+<li>Please select the COM ports according to your device (You can view it from the device manager)<br /></li>
+<li>In case of a download failure, please press the Reset button for more than 1 second or enter download mode, and wait for the PC to recognize the device again before downloading once more<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-07.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-07.png" src="/w/upload/0/0d/ESP32-S3-AMOLED-1.91-study-07.png" decoding="async" loading="lazy" width="999" height="698" /></a>
+</p>
+<h3><span class="mw-headline" id="Modify_Driver_Object">Modify Driver Object</span></h3>
+<ul><li>Select the object we need to drive, which is our main chip ESP32S3<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-08.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-08.png" src="/w/upload/b/b2/ESP32-S3-AMOLED-1.91-study-08.png" decoding="async" loading="lazy" width="999" height="698" /></a>
+</p>
+<ul><li>Choose the openocd path, it doesn't affect us here, so let's just choose one<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-09.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-09.png" src="/w/upload/1/18/ESP32-S3-AMOLED-1.91-study-09.png" decoding="async" loading="lazy" width="999" height="698" /></a>
+</p>
+<h3><span class="mw-headline" id="Other_Status_Bar_Functions">Other Status Bar Functions</span></h3>
+<p>①.ESP-IDF Development Environment Version Manager, when our project requires differentiation of development environment versions, it can be managed by installing different versions of ESP-IDF. When the project uses a specific version, it can be switched to by utilizing it<br />
+②.Device flashing COM port, select to flash the compiled program into the chip<br />
+③.Select set-target chip model, select the corresponding chip model, for example, ESP32-P4-NANO needs to choose esp32p4 as the target chip<br />
+④.menuconfig, click it to modify sdkconfig configuration file, please refer to <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/kconfig.html">project configuration details</a><br />
+⑤.fullclean button, when the project compilation error or other operations pollute the compiled content, you can clean up all the compiled content by clicking it<br />
+⑥.Build project, when a project satisfies the build, click this button to compile<br />
+⑦.Current download mode, the default is UART<br />
+⑧.flash button, when a project build is completed, select the COM port of the corresponding development board, and click this button to flash the compiled firmware to the chip<br />
+⑨.monitor enable flashing port monitoring, when a project passes through Build --&gt; Flash, click this button to view the log of output from flashing port and debugging port, so as to observe whether the application works normally<br />
+⑩.Debug<br />
+⑪.Build Flash Monitor one-click button, which is used to continuously execute Build --&gt; Flash --&gt; Monitor, often referred to as "little flame"<br /><br />
+<a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-10.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-10.png" src="/w/upload/e/ed/ESP32-S3-AMOLED-1.91-study-10.png" decoding="async" loading="lazy" width="999" height="698" /></a>
+</p>
+<h3><span id="Compile,_Flash_and_Serial_Port_Monitor"></span><span class="mw-headline" id="Compile.2C_Flash_and_Serial_Port_Monitor">Compile, Flash and Serial Port Monitor</span></h3>
+<ul><li>Click on the all-in-one button we described before to compile, flash and open the serial port monitor<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-11.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-11.png" src="/w/upload/2/27/ESP32-S3-AMOLED-1.91-study-11.png" decoding="async" loading="lazy" width="999" height="698" /></a>
+</p>
+<ul><li>It may take a long time to compile especially for the first time<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-12.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-12.png" src="/w/upload/7/73/ESP32-S3-AMOLED-1.91-study-12.png" decoding="async" loading="lazy" width="999" height="698" /></a>
+</p>
+<ul><li>During this process, the ESP-IDF may take up a lot of CPU resources, so it may cause the system to lag<b><br /></b></li>
+<li>If it is the first time to flash the program for a new project, you will need to select the download method, and select UART<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-13.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-13.png" src="/w/upload/4/47/ESP32-S3-AMOLED-1.91-study-13.png" decoding="async" loading="lazy" width="999" height="698" /></a>
+</p>
+<ul><li>This can also be changed later in the Download methods section (click on it to pop up the options)<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-14.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-14.png" src="/w/upload/7/71/ESP32-S3-AMOLED-1.91-study-14.png" decoding="async" loading="lazy" width="999" height="697" /></a>
+</p>
+<ul><li>As it comes with the onboard automatic download circuit, it can be downloaded automatically without manual operation</li>
+<li>After successful download, it will automatically enter the serial monitor, you can see the chip output the corresponding information and be prompted to restart after 10S<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-15.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-15.png" src="/w/upload/2/29/ESP32-S3-AMOLED-1.91-study-15.png" decoding="async" loading="lazy" width="998" height="697" /></a>
+</p>
+<h3><span class="mw-headline" id="Use_the_IDF_Demos">Use the IDF Demos</span></h3>
+<div role="note" class="note note-reminder">The following takes <b>ESP32-S3-LCD-1.47-Demo</b> as an example to introduce the two opening methods of the project and the general steps of use, and the detailed explanation of the ESP-IDF project. If you use other projects, the operation steps can be applied similarly. </div>
+<h4><span class="mw-headline" id="Open_In_the_Software">Open In the Software</span></h4>
+<ul><li>Open VScode software and select the folder to open the demo<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-16.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-16.png" src="/w/upload/6/6b/ESP32-S3-AMOLED-1.91-study-16.png" decoding="async" loading="lazy" width="999" height="698" /></a>
+</p>
+<ul><li>Select the provided ESP-IDF example and click to select the file (located in the /Demo/ESP-IDF path under demo)<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-17.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-17.png" src="/w/upload/d/dc/ESP32-S3-AMOLED-1.91-study-17.png" decoding="async" loading="lazy" width="999" height="698" /></a>
+</p>
+<h4><span class="mw-headline" id="Open_from_Outside_the_Software">Open from Outside the Software</span></h4>
+<ul><li>Select the project directory correctly and open the project, otherwise it will affect the compilation and flashing of subsequent programs<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-18.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-18.png" src="/w/upload/7/7c/ESP32-S3-AMOLED-1.91-study-18.png" decoding="async" loading="lazy" width="1000" height="280" /></a>
+</p>
+<ul><li>After connecting the device, select the COM port and model, click below to compile and flash to achieve program control<br /></li></ul>
+<p><a href="/wiki/File:ESP32-S3-AMOLED-1.91-study-19.png" class="image"><img alt="ESP32-S3-AMOLED-1.91-study-19.png" src="/w/upload/9/9e/ESP32-S3-AMOLED-1.91-study-19.png" decoding="async" loading="lazy" width="999" height="698" /></a>
+</p>
+<h4><span class="mw-headline" id="ESP-IDF_Project_Details">ESP-IDF Project Details</span></h4>
+<ul><li>Component: The components in ESP-IDF are the basic modules for building applications, each component is usually a relatively independent code base or library, which can implement specific functions or services, and can be reused by applications or other components, similar to the definition of libraries in Python development.
+<ul><li>Component reference: The import of libraries in the Python development environment only requires to "import library name or path", while ESP-IDF is based on the C language, and the importing of libraries is configured and defined through <code>CMakeLists.txt</code>.</li>
+<li>The purpose of CmakeLists.txt: When compiling ESP-IDF, the build tool <code>CMake</code> first reads the content of the top-level <code>CMakeLists.txt</code> in the project directory to read the build rules and identify the content to be compiled. When the required components and demos are imported into the <code>CMakeLists.txt</code>, the compilation tool <code>CMake</code> will import each content that needs to be compiled according to the index. The compilation process is as follows:</li></ul></li></ul>
+<p><a href="/wiki/File:ESP32-P4_VSCode_ESP-IDF_GettingStart_240906_02.png" class="image"><img alt="ESP32-P4 VSCode ESP-IDF GettingStart 240906 02.png" src="/w/upload/f/f7/ESP32-P4_VSCode_ESP-IDF_GettingStart_240906_02.png" decoding="async" loading="lazy" width="898" height="890" /></a>
+</p>
+</div>
+</div>
+<p><br />
+</p>
+<h2><span class="mw-headline" id="Demo_2">Demo</span></h2>
+<table class="wikitable table table-striped table-bordered" style="width:80%;background: white;">
+<caption>
+<ul><li>ESP32-S3-Touch-LCD-1.47 Demo</li></ul>
+</caption>
+<tbody><tr>
+<th>Demo</th>
+<th>Basic Description
+</th></tr>
+<tr style="text-align:center;">
+<td>01_factory</td>
+<td>Comprehensive test demo
+</td></tr>
+<tr style="text-align:center;">
+<td>02_sd_card_test</td>
+<td>Test the read and write of the TF card
+</td></tr>
+<tr style="text-align:center;">
+<td>03_lvgl_example</td>
+<td>lvgl demos
+</td></tr>
+<tr style="text-align:center;">
+<td>04_lvgl_image</td>
+<td>Use lvgl library to display images
+</td></tr>
+<tr style="text-align:center;">
+<td>05_lvgl_sd_image</td>
+<td>Use lvgl library to display TF card images
+</td></tr></tbody></table>
+<p><br />
+</p>
+<h3><span class="mw-headline" id="01_factory">01_factory</span></h3>
+<div class="toccolours mw-collapsible" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<p><b>【Demo description】</b> 
+</p>
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<hr />
+<div style="margin-bottom: 20px;">
+<p>This demo tests the functionality of the ESP32-S3-Touch-LCD-1.47 onboard modules, the information of each module will be displayed on the screen, and the user can swipe left and right through the touch screen to switch between pages
+</p>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Hardware connection】</b> 
+</p>
+<hr />
+<ul><li>Connect the board to the computer</li>
+<li>Insert the TF card into the card slot</li></ul>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Code analysis】</b> 
+</p>
+<hr />
+<ul><li>Peripheral initialization</li></ul>
+<pre>    i2c_bus_handle = bsp_i2c_init();
+    bsp_battery_init();
+    bsp_wifi_init("WSTEST", "waveshare0755");
+    bsp_display_init(&amp;io_handle, &amp;panel_handle, EXAMPLE_LCD_H_RES * EXAMPLE_LCD_DRAW_BUFF_HEIGHT);
+    bsp_touch_init(&amp;touch_handle, i2c_bus_handle, EXAMPLE_LCD_H_RES, EXAMPLE_LCD_V_RES, EXAMPLE_DISPLAY_ROTATION);
+    bsp_sdcard_init();
+    ESP_ERROR_CHECK(app_lvgl_init());
+    lv_fs_fatfs_init();
+
+
+    bsp_display_brightness_init();
+    bsp_display_set_brightness(100);
+</pre>
+<ul><li>LVGL graphics library configuration</li></ul>
+<pre>if (lvgl_port_lock(0))
+{
+    lvgl_ui_init();
+    lvgl_port_unlock();
+}
+</pre>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Result demonstration】</b> 
+</p>
+<hr />
+<p><a href="/wiki/File:300px-ESP32-S3-Touch-LCD-1.47-Demo-11.jpg" class="image"><img alt="300px-ESP32-S3-Touch-LCD-1.47-Demo-11.jpg" src="/w/upload/thumb/f/fa/300px-ESP32-S3-Touch-LCD-1.47-Demo-11.jpg/200px-300px-ESP32-S3-Touch-LCD-1.47-Demo-11.jpg" decoding="async" loading="lazy" width="200" height="267" srcset="/w/upload/f/fa/300px-ESP32-S3-Touch-LCD-1.47-Demo-11.jpg 1.5x" /></a>
+<a href="/wiki/File:300px-ESP32-S3-Touch-LCD-1.47-Demo-12.jpg" class="image"><img alt="300px-ESP32-S3-Touch-LCD-1.47-Demo-12.jpg" src="/w/upload/thumb/7/71/300px-ESP32-S3-Touch-LCD-1.47-Demo-12.jpg/200px-300px-ESP32-S3-Touch-LCD-1.47-Demo-12.jpg" decoding="async" loading="lazy" width="200" height="267" srcset="/w/upload/7/71/300px-ESP32-S3-Touch-LCD-1.47-Demo-12.jpg 1.5x" /></a>
+<a href="/wiki/File:300px-ESP32-S3-Touch-LCD-1.47-Demo-13.jpg" class="image"><img alt="300px-ESP32-S3-Touch-LCD-1.47-Demo-13.jpg" src="/w/upload/thumb/d/d4/300px-ESP32-S3-Touch-LCD-1.47-Demo-13.jpg/200px-300px-ESP32-S3-Touch-LCD-1.47-Demo-13.jpg" decoding="async" loading="lazy" width="200" height="267" srcset="/w/upload/d/d4/300px-ESP32-S3-Touch-LCD-1.47-Demo-13.jpg 1.5x" /></a>
+<a href="/wiki/File:300px-ESP32-S3-Touch-LCD-1.47-Demo-14.jpg" class="image"><img alt="300px-ESP32-S3-Touch-LCD-1.47-Demo-14.jpg" src="/w/upload/thumb/f/f4/300px-ESP32-S3-Touch-LCD-1.47-Demo-14.jpg/200px-300px-ESP32-S3-Touch-LCD-1.47-Demo-14.jpg" decoding="async" loading="lazy" width="200" height="267" srcset="/w/upload/f/f4/300px-ESP32-S3-Touch-LCD-1.47-Demo-14.jpg 1.5x" /></a>
+</p>
+</div>
+<p><br />
+</p>
+</div>
+</div>
+<div class="sep0px"></div>
+<h3><span class="mw-headline" id="02_sd_card_test_2">02_sd_card_test</span></h3>
+<div class="toccolours mw-collapsible" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<p><b>【Demo description】</b> 
+</p>
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<hr />
+<div style="margin-bottom: 20px;">
+<p>This demo demonstrates that ESP32-S3-Touch-LCD-1.47 tests the read and write functions of the TF card
+</p>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Hardware connection】</b> 
+</p>
+<hr />
+<ul><li>Connect the board to the computer</li>
+<li>Insert the TF card into the card slot<font color="red"><b> (TF card needs to be formatted as FAT32)</b></font></li></ul>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Code analysis】</b> 
+</p>
+<hr />
+<ul><li>TF card initialization and mounting</li></ul>
+<pre>    sdmmc_slot_config_t slot_config = SDMMC_SLOT_CONFIG_DEFAULT();
+#if EXAMPLE_IS_UHS1
+    slot_config.flags |= SDMMC_SLOT_FLAG_UHS1;
+#endif
+
+    // Set bus width to use:
+#ifdef CONFIG_EXAMPLE_SDMMC_BUS_WIDTH_4
+    slot_config.width = 4;
+#else
+    slot_config.width = 1;
+#endif
+
+    // On chips where the GPIOs used for SD card can be configured, set them in
+    // the slot_config structure:
+#ifdef CONFIG_SOC_SDMMC_USE_GPIO_MATRIX
+    slot_config.clk = CONFIG_EXAMPLE_PIN_CLK;
+    slot_config.cmd = CONFIG_EXAMPLE_PIN_CMD;
+    slot_config.d0 = CONFIG_EXAMPLE_PIN_D0;
+#ifdef CONFIG_EXAMPLE_SDMMC_BUS_WIDTH_4
+    slot_config.d1 = CONFIG_EXAMPLE_PIN_D1;
+    slot_config.d2 = CONFIG_EXAMPLE_PIN_D2;
+    slot_config.d3 = CONFIG_EXAMPLE_PIN_D3;
+#endif  // CONFIG_EXAMPLE_SDMMC_BUS_WIDTH_4
+#endif  // CONFIG_SOC_SDMMC_USE_GPIO_MATRIX
+
+    // Enable internal pullups on enabled pins. The internal pullups
+    // are insufficient however, please make sure 10k external pullups are
+    // connected on the bus. This is for debug / example purpose only.
+    slot_config.flags |= SDMMC_SLOT_FLAG_INTERNAL_PULLUP;
+
+    ESP_LOGI(TAG, "Mounting filesystem");
+    ret = esp_vfs_fat_sdmmc_mount(mount_point, &amp;host, &amp;slot_config, &amp;mount_config, &amp;card);
+</pre>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Result demonstration】</b> 
+</p>
+<hr />
+<ul><li>Insert the TF card into the computer, and you can find three more files: test.txt, FOO.TXT and NIHAO.TXT. Among them,  the content of the FOO.TXT is Hello SD!, the content of the NIHAO.TXT is Hello SD!, and the content of the test.txt is empty</li></ul>
+<p><a href="/wiki/File:ESP32-S3-Touch-LCD-1.47-Demo-09.png" class="image"><img alt="ESP32-S3-Touch-LCD-1.47-Demo-09.png" src="/w/upload/9/93/ESP32-S3-Touch-LCD-1.47-Demo-09.png" decoding="async" loading="lazy" width="300" height="129" /></a>
+</p>
+</div>
+<p><br />
+</p>
+</div>
+</div>
+<div class="sep0px"></div>
+<div>
+<h3><span class="mw-headline" id="03_lvgl_example">03_lvgl_example</span></h3>
+<div class="toccolours mw-collapsible" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<p><b>【Demo description】</b> 
+</p>
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<hr />
+<div style="margin-bottom: 20px;">
+<p>This demo demonstrates that ESP32-S3-Touch-LCD-1.47 runs the lvgl demos
+</p>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Hardware connection】</b> 
+</p>
+<hr />
+<ul><li>Connect the board to the computer</li></ul>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Code analysis】</b> 
+</p>
+<hr />
+<ul><li>Select the lvgl demos to run</li></ul>
+<pre>        // lv_demo_benchmark();
+        // lv_demo_music();
+        lv_demo_widgets();
+        lvgl_port_unlock();
+</pre>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Result demonstration】</b> 
+</p>
+<hr />
+<ul><li>It can be operated by touch</li></ul>
+<p><a href="/wiki/File:600px-ESP32-S3-Touch-LCD-1.47-Demo-05.jpg" class="image"><img alt="600px-ESP32-S3-Touch-LCD-1.47-Demo-05.jpg" src="/w/upload/thumb/4/4e/600px-ESP32-S3-Touch-LCD-1.47-Demo-05.jpg/400px-600px-ESP32-S3-Touch-LCD-1.47-Demo-05.jpg" decoding="async" loading="lazy" width="400" height="533" srcset="/w/upload/4/4e/600px-ESP32-S3-Touch-LCD-1.47-Demo-05.jpg 1.5x" /></a>
+</p>
+</div>
+<p><br />
+</p>
+</div>
+</div>
+<div class="sep0px"></div>
+<h3><span class="mw-headline" id="04_lvgl_image">04_lvgl_image</span></h3>
+<div class="toccolours mw-collapsible" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<p><b>【Demo description】</b> 
+</p>
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<hr />
+<div style="margin-bottom: 20px;">
+<p>This demo demonstrates that ESP32-S3-Touch-LCD-1.47 runs the lvgl to display images.
+</p>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Hardware connection】</b> 
+</p>
+<hr />
+<ul><li>Connect the board to the computer</li></ul>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Preparation】</b> 
+</p>
+<hr />
+<ul><li>Open <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://lvgl.io/tools/imageconverter">lvgl Image Converter website</a></li>
+<li>Import the image images/image_1.jpg and convert it, the image_1.c file will be generated</li></ul>
+<p><a href="/wiki/File:900px-ESP32-S3-Touch-LCD-1.47-Demo-01.png" class="image"><img alt="900px-ESP32-S3-Touch-LCD-1.47-Demo-01.png" src="/w/upload/thumb/b/bb/900px-ESP32-S3-Touch-LCD-1.47-Demo-01.png/600px-900px-ESP32-S3-Touch-LCD-1.47-Demo-01.png" decoding="async" loading="lazy" width="600" height="314" srcset="/w/upload/b/bb/900px-ESP32-S3-Touch-LCD-1.47-Demo-01.png 1.5x" /></a>
+</p>
+<ul><li>Copy image_1.c to the main folder</li>
+<li>Add "image_1.c" to the CMakeLists.txt in the main folder</li></ul>
+<pre>idf_component_register(SRCS "main.c" "image_1.c"
+                    INCLUDE_DIRS ".")
+</pre>
+<ul><li>Add the following code to main.c to declare the image</li></ul>
+<pre>LV_IMG_DECLARE(image_1);
+</pre>
+<ul><li>Set the image to be displayed</li></ul>
+<pre>lv_img_set_src(img, &amp;image_1);
+</pre>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Result demonstration】</b> 
+</p>
+<hr />
+<p><a href="/wiki/File:600px-ESP32-S3-Touch-LCD-1.47-Demo-08.jpg" class="image"><img alt="600px-ESP32-S3-Touch-LCD-1.47-Demo-08.jpg" src="/w/upload/thumb/e/ef/600px-ESP32-S3-Touch-LCD-1.47-Demo-08.jpg/400px-600px-ESP32-S3-Touch-LCD-1.47-Demo-08.jpg" decoding="async" loading="lazy" width="400" height="533" srcset="/w/upload/e/ef/600px-ESP32-S3-Touch-LCD-1.47-Demo-08.jpg 1.5x" /></a>
+</p>
+</div>
+<p><br />
+</p>
+</div>
+</div>
+<div class="sep0px"></div>
+<h3><span class="mw-headline" id="05_lvgl_sd_image">05_lvgl_sd_image</span></h3>
+<div class="toccolours mw-collapsible" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<p><b>【Demo description】</b> 
+</p>
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+<hr />
+<div style="margin-bottom: 20px;">
+<p>This demo demonstrates how ESP32-S3-Touch-LCD-1.47 uses lvgl to display images from a TF card, supporting formats such as jpg, bmp, png, bin, etc.
+</p>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Hardware connection】</b> 
+</p>
+<hr />
+<ul><li>Connect the board to the computer</li>
+<li>Insert the TF card into the card slot</li></ul>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Preparation】</b> 
+</p>
+<hr />
+<ul><li>Insert the TF card into the computer</li>
+<li>Copy the images folder of this project to the root directory of the TF card</li>
+<li>Insert the TF card into ESP32-S3-Touch-LCD-1.47</li></ul>
+</div>
+<div style="margin-bottom: 20px;">
+<p><b>【Result demonstration】</b> 
+</p>
+<hr />
+<p><a href="/wiki/File:600px-ESP32-S3-Touch-LCD-1.47-Demo-10.jpg" class="image"><img alt="600px-ESP32-S3-Touch-LCD-1.47-Demo-10.jpg" src="/w/upload/thumb/2/27/600px-ESP32-S3-Touch-LCD-1.47-Demo-10.jpg/400px-600px-ESP32-S3-Touch-LCD-1.47-Demo-10.jpg" decoding="async" loading="lazy" width="400" height="533" srcset="/w/upload/2/27/600px-ESP32-S3-Touch-LCD-1.47-Demo-10.jpg 1.5x" /></a>
+</p>
+</div>
+<p><br />
+</p>
+</div>
+</div>
+<div class="sep0px"></div>
+<h1><span class="mw-headline" id="Flash_Firmware_Flashing_and_Erasing">Flash Firmware Flashing and Erasing</span></h1>
+<hr />
+<div class="mw-collapsible-content" style="padding: 10px; background-color: #f9f9f9; border-radius: 10px;">
+    <div style="margin-bottom: 20px;">
+<ul><li><b>The current demo provides test firmware, which can be used to test whether the onboard device functions properly by directly flashing the test firmware</b></li>
+<li><b>bin file path: </b><pre>..\ESP32-S3-Touch-LCD-1.47-Demo\Firmware</pre></li></ul>
+<div role="note" class="note note-info"><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.waveshare.com/wiki/Flash_Firmware_Flashing_and_Erasing">Flash firmware flashing and erasing </a> for reference </div>
+</div>
+</div>
+</div>
+<h1><span class="mw-headline" id="Resources">Resources</span></h1>
+<h2><span class="mw-headline" id="Schematic_Diagram">Schematic Diagram</span></h2>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.47/ESP32-S3-Touch-LCD-1.47-Schematic.pdf">ESP32-S3-Touch-LCD-1.47 Schematic diagram</a></li></ul>
+<h2><span class="mw-headline" id="Demo_3">Demo</span></h2>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.47/ESP32-S3-Touch-LCD-1.47-Demo.zip">ESP32-S3-Touch-LCD-1.47 Demo</a></li></ul>
+<h2><span class="mw-headline" id="Project_Document">Project Document</span></h2>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.47/ESP32-S3-Touch-LCD-1.47-2D3D.zip">ESP32-S3-Touch-LCD-1.47 2D/3D file</a></li></ul>
+<h2><span class="mw-headline" id="Datasheets">Datasheets</span></h2>
+<h3><span class="mw-headline" id="ESP32-S3">ESP32-S3</span></h3>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/wiki/common/Esp32-s3_technical_reference_manual_en.pdf">ESP32-S3 Technical Reference Manual</a></li>
+<li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/wiki/common/Esp32-s3_datasheet_en.pdf">ESP32-S3 Series Datasheet</a></li></ul>
+<h2><span class="mw-headline" id="Software_Tools">Software Tools</span></h2>
+<h3><span class="mw-headline" id="Arduino">Arduino</span></h3>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.arduino.cc/en/software/">Arduino IDE Official download link</a></li>
+<li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://docs.espressif.com/projects/arduino-esp32/en/latest/index.html">ESP32-Arduino official documentation</a></li>
+<li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://drive.google.com/drive/folders/1Pcs_A4FKWvdSHnz9lEBYqOpr-noTMbIv?usp=sharing">Arduino-ESP32 offline component package</a></li></ul>
+<h3><span class="mw-headline" id="VScode">VScode</span></h3>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://code.visualstudio.com/download">VScode official website</a></li></ul>
+<h3><span class="mw-headline" id="Firmware_Flashing_Tool">Firmware Flashing Tool</span></h3>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://dl.espressif.com/public/flash_download_tool.zip">Flash_download_tool</a></li></ul>
+<h2><span class="mw-headline" id="Other_Resource_Links">Other Resource Links</span></h2>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://docs.espressif.com/projects/arduino-esp32/en/latest/index.html">ESP32-Arduino official documentation</a></li>
+<li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://docs.lvgl.io/master/intro/introduction/index.html">LVGL official documentation</a></li></ul>
+<h2><span class="mw-headline" id="Project_Resources">Project Resources</span></h2>
+<p>This section features third - party project resources. We merely provide links and bear no responsibility for content updates or maintenance. Thank you for your understanding.<br />
+</p><p><b>Volos Projects-Is This the Cheapest ESP32 Touchscreen Board?… Here's What I Built!</b><br />
+<iframe width="400" height="315" src="//www.youtube.com/embed/fVVWXJ9sgbM" frameborder="0" allowfullscreen=""></iframe>
+</p>
+<ul><li>Youtube&#160;: <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.youtube.com/watch?v=fVVWXJ9sgbM">https://www.youtube.com/watch?v=fVVWXJ9sgbM</a></li>
+<li>Github&#160;: <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://github.com/VolosR/Waveshare147Touch">https://github.com/VolosR/Waveshare147Touch</a></li></ul>
+<p><br />
+<b>Volos Projects-Blink Sketch on Steroids 2.0 — Now With Touch Control!</b><br />
+<iframe width="400" height="315" src="//www.youtube.com/embed/GevrPdXXQZY" frameborder="0" allowfullscreen=""></iframe>
+</p>
+<ul><li>Youtube&#160;: <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.youtube.com/watch?v=GevrPdXXQZY">https://www.youtube.com/watch?v=GevrPdXXQZY</a></li>
+<li>Github&#160;: <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://github.com/VolosR/Wave147moreExamples">https://github.com/VolosR/Wave147moreExamples</a></li></ul>
+<p><br />
+<b>Sayed Ahmadreza Razian, PhD-TinyCryptoFlow</b><br />
+</p>
+<ul><li>Github: <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://github.com/ahmadrezarazian/Waveshare-ESP32-S3-LCD1.47-TinyCryptoFlow">https://github.com/ahmadrezarazian/Waveshare-ESP32-S3-LCD1.47-TinyCryptoFlow</a></li></ul>
+<p><br />
+<b>Volos Projects-This ESP32 Does EVERYTHING (Radio + Visualizer + EQ)</b><br />
+<iframe width="400" height="315" src="//www.youtube.com/embed/k2NKqTbxRPc" frameborder="0" allowfullscreen=""></iframe>
+</p>
+<ul><li>Youtube&#160;: <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.youtube.com/watch?v=k2NKqTbxRPc">https://www.youtube.com/watch?v=k2NKqTbxRPc</a></li>
+<li>Github&#160;: <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://github.com/VolosR/audioWaveForm">https://github.com/VolosR/audioWaveForm</a></li></ul>
+<h1><span class="mw-headline" id="FAQ">FAQ</span></h1>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion1">
+								Question:  What should I do if the Arduino demo does not show up after downloading? 
+							</a>
+						</h4>
+					</div>
+					<div id="accordion1" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.47#Arduino_Project_Parameter_Setting">Set Arduino Project Parameters</a> .</li></ul>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;"></font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion2">
+								Question:  After the module downloads the demo and re-downloads it, why sometimes it can't connect to the serial port or the flashing fails? 
+							</a>
+						</h4>
+					</div>
+					<div id="accordion2" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<ul><li>Long press the BOOT button, plug in the USB at the same time, then release the BOOT button, at this time the module can enter the download mode, which can solve most of the problems that can not be downloaded.</li></ul>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;"></font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion3">
+								Question:  Why does the module keep resetting and flicker when viewed the recognition status from the device manager? 
+							</a>
+						</h4>
+					</div>
+					<div id="accordion3" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<ul><li>It may be due to Flash blank and the USB port is not stable, you can long-press the BOOT button, press RESET at the same time, and then release RESET, and then release the BOOT button, at this time the module can enter the download mode to flash the firmware (demo) to solve the situation.</li></ul>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;"></font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion4">
+								Question:  How to deal with the first compilation of the program being extremely slow?
+							</a>
+						</h4>
+					</div>
+					<div id="accordion4" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<ul><li>It's normal for the first compilation to be slow, just be patient<br /></li></ul>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;"></font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion5">
+								Question:  How to handle the display "waiting for download..." on the serial port after successfully ESP-IDF flashing? 
+							</a>
+						</h4>
+					</div>
+					<div id="accordion5" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<ul><li>If there is a reset button on the development board, press the reset button; if there is no reset button, please power it on again<br /></li></ul>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;"></font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion6">
+								Question:  What should I do if I can't find the AppData folder? 
+							</a>
+						</h4>
+					</div>
+					<div id="accordion6" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<ul><li>Some AppData folders are hidden by default and can be set to show.</li>
+<li>English system: Explorer-&gt;View-&gt;Check "Hidden items"</li>
+<li>Chinese system: File Explorer -&gt; View -&gt; Display -&gt; Check "Hidden Items"<br /></li></ul>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;"></font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion7">
+								Question:  How do I check the COM port I use? 
+							</a>
+						</h4>
+					</div>
+					<div id="accordion7" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<ul><li>Windows system:</li></ul>
+<p>①View through Device Manager: Press the Windows + R keys to open the "Run" dialog box; input devmgmt.msc and press Enter to open the Device Manager; expand the "Ports (COM and LPT)" section, where all COM ports and their current statuses will be listed. <br />
+②Use the command prompt to view: Open the Command Prompt (CMD), enter the "mode" command, which will display status information for all COM ports. <br />
+③Check hardware connections: If you have already connected external devices to the COM port, the device usually occupies a port number, which can be determined by checking the connected hardware.
+</p>
+<ul><li>Linux system:</li></ul>
+<p>①Use the dmesg command to view: Open the terminal. <br />
+①Use the ls command to view: Enter ls /dev/ttyS* or ls /dev/ttyUSB* to list all serial port devices. <br />
+③Use the setserial command to view: Enter setserial -g /dev/ttyS* to view the configuration information of all serial port devices. <br />
+</p>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;"></font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion8">
+								Question:  Why does the program flashing fail when using a MAC device? 
+							</a>
+						</h4>
+					</div>
+					<div id="accordion8" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<ul><li>Install <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/wiki/common/CH34XSER_MAC.7z">MAC Driver</a> and flash again.</li></ul>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;"></font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion9">
+								Question:  How to use SquareLine Studio to design interfaces?
+							</a>
+						</h4>
+					</div>
+					<div id="accordion9" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<ul><li>Please refer to <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.waveshare.com/wiki/Waveshare_SquareLine_Studio">SquareLine Studio tutorial</a></li></ul>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;"></font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion10">
+								Question:  What is the maximum brightness of this product?
+							</a>
+						</h4>
+					</div>
+					<div id="accordion10" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<ul><li>Measured around 530 cd/m².</li></ul>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;"></font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<h1><span class="mw-headline" id="Support">Support</span></h1>
+<p><br /><br />
+<br />
+</p>
+<div style="background:linear-gradient(to bottom right,#91C942,#7DB036); border-radius:15px; width:100%;min-width:750px;">
+<div style="display:flex;flex-direction: row;align-items: flex-start;">
+<div style="flex:l; font-size:15px; width:70%; margin-top:20px; margin-bottom:20px; margin-right:40px;padding-left:40px;">
+<p style="font-size:20px; font-weight:bold;">
+Technical Support
+</p>
+<p>
+If you need technical support or have any feedback/review, please click the <b>Submit Now</b> button to submit a ticket, Our support team will check and reply to you within 1 to 2 working days. Please be patient as we make every effort to help you to resolve the issue. 
+<br /> 
+Working Time: 9 AM - 6 PM GMT+8 (Monday to Friday)
+</p>
+</div>
+<div style="margin-top:94px;">
+<div id="service" style="display:flex; flex:r; background-color:#393939; color:white; text-align:center; font-size:20px; border-radius:20px;">
+<p><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://service.waveshare.com/">Submit Now</a>
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 
+NewPP limit report
+Cached time: 20261011213812
+Cache expiry: 0
+Dynamic content: true
+Complications: []
+CPU time usage: 0.295 seconds
+Real time usage: 0.488 seconds
+Preprocessor visited node count: 1697/1000000
+Post‐expand include size: 39404/2097152 bytes
+Template argument size: 16023/2097152 bytes
+Highest expansion depth: 6/40
+Expensive parser function count: 0/100
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 12327/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%  146.088      1 -total
+ 20.97%   30.629     10 Template:FAQ
+ 15.17%   22.160      1 Template:Infobox_item
+ 14.35%   20.970      1 Template:Servicebox1
+ 13.22%   19.318     11 Template:Demo
+ 11.82%   17.263      1 Template:Run_the_first_ESP-IDF_demo
+ 10.57%   15.443      1 Template:Run_the_first_Arduino_demo
+ 10.47%   15.298      6 Template:Note
+-->
+</div></div>								<div class="printfooter">
+				Retrieved from "<a dir="ltr" href="https://www.waveshare.com/w/index.php?title=ESP32-S3-Touch-LCD-1.47&amp;oldid=110728">https://www.waveshare.com/w/index.php?title=ESP32-S3-Touch-LCD-1.47&amp;oldid=110728</a>"				</div>
+												<div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/w/index.php?title=Category:Pages_using_duplicate_arguments_in_template_calls&amp;action=edit&amp;redlink=1" class="new" title="Category:Pages using duplicate arguments in template calls (page does not exist)">Pages using duplicate arguments in template calls</a></li></ul></div><div id="mw-hidden-catlinks" class="mw-hidden-catlinks mw-hidden-cats-hidden">Hidden categories: <ul><li><a href="/wiki/Category:SPI_interface" title="Category:SPI interface">SPI interface</a></li><li><a href="/wiki/Category:I2C_interface" title="Category:I2C interface">I2C interface</a></li></ul></div></div>												<div class="visualClear"></div>
+							</div>
+			<!-- /bodyContent -->
+		</div>
+						</div>
+				</div>
+			</div>
+			<!-- /content -->
+
+			<!-- sidebar-left -->
+			<div class="sidebar-wrapper sidebar-left-wrapper">
+				<div class="sidebar-container container">
+					<div class="row">
+						<div id="sidebar-left" class="col-md-2 col-md-offset-0">
+							<div id="tweekiTOC"></div>						</div>
+					</div>
+				</div>
+			</div>
+			<!-- /sidebar-left -->
+					<!-- footer -->
+			<div id="footer" role="contentinfo" class="footer container footer-sticky bg-light">
+			<ul id="footer-custom"><li class="dropup"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=ESP32-S3-Touch-LCD-1.47" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Login / Create Account</a></li></ul><div style="clear:both"></div>			</div>
+			<!-- /footer -->
+		
+<script>
+var fbtFancyBoxOptions = {};
+</script>
+
+<script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgPageParseReport":{"limitreport":{"cputime":"0.295","walltime":"0.488","ppvisitednodes":{"value":1697,"limit":1000000},"postexpandincludesize":{"value":39404,"limit":2097152},"templateargumentsize":{"value":16023,"limit":2097152},"expansiondepth":{"value":6,"limit":40},"expensivefunctioncount":{"value":0,"limit":100},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":12327,"limit":5000000},"timingprofile":["100.00%  146.088      1 -total"," 20.97%   30.629     10 Template:FAQ"," 15.17%   22.160      1 Template:Infobox_item"," 14.35%   20.970      1 Template:Servicebox1"," 13.22%   19.318     11 Template:Demo"," 11.82%   17.263      1 Template:Run_the_first_ESP-IDF_demo"," 10.57%   15.443      1 Template:Run_the_first_Arduino_demo"," 10.47%   15.298      6 Template:Note"]},"cachereport":{"timestamp":"20261011213812","ttl":0,"transientcontent":true}}});mw.config.set({"wgBackendResponseTime":985});});</script>	<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a49102a4ad9ef08e',t:'MTc5MTc1NDY5MQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+

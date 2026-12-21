@@ -1,0 +1,12 @@
+Command exited with code 1.
+
+Command output:
+python : El término 'python' no se reconoce como nombre de un cmdlet, función, archivo de script o programa 
+ejecutable. Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso, compruebe que dicha ruta 
+es correcta e inténtelo de nuevo.
+En línea: 1 Carácter: 300
++ ... Console]::OutputEncoding = $OutputEncoding } catch {}; python -c "imp ...
++                                                            ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (python:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 

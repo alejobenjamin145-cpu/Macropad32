@@ -1,0 +1,53 @@
+The following changes were made by the replace_file_content tool to: C:\Users\alejo\Documents\Arduino\MacroPad32\MacroPad32.ino. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -413,7 +413,9 @@
+     prefs.putInt("perfil_idx", perfilActualIdx);
+     prefs.end();
+ 
+-    Serial.printf("CMD:PROFILE_CHANGED:%d:%s\n", perfilActualIdx + 1, listaPerfiles[perfilActualIdx].nombre);
++    char buf[64];
++    snprintf(buf, sizeof(buf), "CMD:PROFILE_CHANGED:%d:%s", perfilActualIdx + 1, listaPerfiles[perfilActualIdx].nombre);
++    enviarTramaPC(String(buf));
+ }
+ 
+ extern "C" void ajustarBrilloPad(int valor) {
+@@ -423,7 +423,9 @@
+ }
+ 
+ extern "C" void enviarComandoPC(const char* comando, int valor) {
+-    Serial.printf("%s:%d\n", comando, valor);
++    char buf[64];
++    snprintf(buf, sizeof(buf), "%s:%d", comando, valor);
++    enviarTramaPC(String(buf));
+ }
+ 
+ extern "C" void ejecutarAccionMedia(const char* comando) {
+@@ -430,4 +430,6 @@
+-    Serial.printf("CMD:MEDIA:%s\n", comando);
++    char buf[64];
++    snprintf(buf, sizeof(buf), "CMD:MEDIA:%s", comando);
++    enviarTramaPC(String(buf));
+ }
+ 
+ extern "C" void ejecutarAccionWeb(int index) {
+@@ -434,4 +434,16 @@
+-        Serial.printf("CMD:OPEN_URL:%s\n", urlsWeb[index]);
++        char buf[128];
++        snprintf(buf, sizeof(buf), "CMD:OPEN_URL:%s", urlsWeb[index]);
++        enviarTramaPC(String(buf));
++    }
++}
++
++extern "C" void iniciarSincronizacionBLE() {
++    Serial.println("[BLE] Sincronización Bluetooth presionada.");
++    NimBLEAdvertising* pAdvertising = NimBLEDevice::getAdvertising();
++    if (pAdvertising) {
++        pAdvertising->stop();
++        pAdvertising->start();
++        Serial.println("[BLE] Publicidad reiniciada: MacroPad32-BLE visible para emparejar.");
+     }
+ }
+ 
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

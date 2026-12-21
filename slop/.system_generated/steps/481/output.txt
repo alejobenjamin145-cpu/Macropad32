@@ -1,0 +1,14 @@
+The following changes were made by the replace_file_content tool to: C:\Users\alejo\Documents\Arduino\libraries\lv_conf.h. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -27,7 +27,7 @@
+ #define LV_COLOR_DEPTH 16
+ 
+ /*Swap the 2 bytes of RGB565 color. Useful if the display has an 8-bit interface (e.g. SPI)*/
+-#define LV_COLOR_16_SWAP 1
++#define LV_COLOR_16_SWAP 0
+ 
+ /*Enable features to draw on transparent background.
+  *It's required if opa, and transform_* style properties are used.
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

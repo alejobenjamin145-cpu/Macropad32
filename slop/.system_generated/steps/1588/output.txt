@@ -1,0 +1,7 @@
+Command exited with code 0.
+
+Command output:
+OUT: 
+ERR: No es posible abrir el sketch: main file missing from sketch: C:\Users\alejo\AppData\Local\Temp\tmpnrc500ju\tmpnrc500ju.ino
+
+RET: 1

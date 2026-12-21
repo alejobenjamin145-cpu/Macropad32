@@ -1,0 +1,25 @@
+The following changes were made by the replace_file_content tool to: C:\Users\alejo\Documents\Arduino\MacroPad32\MacroPad32.ino. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -45,7 +45,7 @@
+ //    Placa: Waveshare ESP32-S3-Touch-LCD-1.47
+ // =============================================================================
+ class LGFX : public lgfx::LGFX_Device {
+-    lgfx::Panel_LCD _panel_instance;
++    lgfx::Panel_ST7789 _panel_instance;
+     lgfx::Bus_SPI _bus_instance;
+     lgfx::Light_PWM _light_instance;
+ 
+@@ -71,8 +71,9 @@
+             cfg.pin_rst = 40;          // LCD_RST
+             cfg.panel_width = 172;
+             cfg.panel_height = 320;
+-            cfg.offset_x = 0;
++            cfg.offset_x = 34;         // Offset para 172x320 en panel de 240
+             cfg.offset_y = 0;
++            cfg.invert = true;          // Panel IPS
+             cfg.bus_shared = false;
+             _panel_instance.config(cfg);
+         }
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

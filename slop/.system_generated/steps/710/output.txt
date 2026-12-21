@@ -1,0 +1,73 @@
+
+The command exited with code 0.
+Output:
+
+
+    Directorio: C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        10/11/2026   5:36 PM           2682 BLE2901.cpp                                                          
+-a----        10/11/2026   5:36 PM           2253 BLE2901.h                                                            
+-a----        10/11/2026   5:36 PM           8052 BLE2902.cpp                                                          
+-a----        10/11/2026   5:36 PM           4726 BLE2902.h                                                            
+-a----        10/11/2026   5:36 PM           3504 BLE2904.cpp                                                          
+-a----        10/11/2026   5:36 PM           4954 BLE2904.h                                                            
+-a----        10/11/2026   5:36 PM           7542 BLEAddress.cpp                                                       
+-a----        10/11/2026   5:36 PM           4863 BLEAddress.h                                                         
+-a----        10/11/2026   5:36 PM          26563 BLEAdvertisedDevice.cpp                                              
+-a----        10/11/2026   5:36 PM           9332 BLEAdvertisedDevice.h                                                
+-a----        10/11/2026   5:36 PM          60354 BLEAdvertising.cpp                                                   
+-a----        10/11/2026   5:36 PM          11106 BLEAdvertising.h                                                     
+-a----        10/11/2026   5:36 PM           3725 BLEBeacon.cpp                                                        
+-a----        10/11/2026   5:36 PM           2969 BLEBeacon.h                                                          
+-a----        10/11/2026   5:36 PM          47552 BLECharacteristic.cpp                                                
+-a----        10/11/2026   5:36 PM          15546 BLECharacteristic.h                                                  
+-a----        10/11/2026   5:36 PM           6725 BLECharacteristicMap.cpp                                             
+-a----        10/11/2026   5:36 PM          54424 BLEClient.cpp                                                        
+-a----        10/11/2026   5:36 PM          10082 BLEClient.h                                                          
+-a----        10/11/2026   5:36 PM           3187 BLEConnInfo.h                                                        
+-a----        10/11/2026   5:36 PM          15073 BLEDescriptor.cpp                                                    
+-a----        10/11/2026   5:36 PM           8653 BLEDescriptor.h                                                      
+-a----        10/11/2026   5:36 PM           7437 BLEDescriptorMap.cpp                                                 
+-a----        10/11/2026   5:36 PM          52235 BLEDevice.cpp                                                        
+-a----        10/11/2026   5:36 PM          13206 BLEDevice.h                                                          
+-a----        10/11/2026   5:36 PM           6853 BLEEddystoneTLM.cpp                                                  
+-a----        10/11/2026   5:36 PM           2833 BLEEddystoneTLM.h                                                    
+-a----        10/11/2026   5:36 PM          10998 BLEEddystoneURL.cpp                                                  
+-a----        10/11/2026   5:36 PM           2644 BLEEddystoneURL.h                                                    
+-a----        10/11/2026   5:36 PM            967 BLEExceptions.cpp                                                    
+-a----        10/11/2026   5:36 PM           1521 BLEExceptions.h                                                      
+-a----        10/11/2026   5:36 PM          13544 BLEHIDDevice.cpp                                                     
+-a----        10/11/2026   5:36 PM           3405 BLEHIDDevice.h                                                       
+-a----        10/11/2026   5:36 PM          38013 BLERemoteCharacteristic.cpp                                          
+-a----        10/11/2026   5:36 PM           9068 BLERemoteCharacteristic.h                                            
+-a----        10/11/2026   5:36 PM          18129 BLERemoteDescriptor.cpp                                              
+-a----        10/11/2026   5:36 PM           5363 BLERemoteDescriptor.h                                                
+-a----        10/11/2026   5:36 PM          16867 BLERemoteService.cpp                                                 
+-a----        10/11/2026   5:36 PM           6874 BLERemoteService.h                                                   
+-a----        10/11/2026   5:36 PM          30038 BLEScan.cpp                                                          
+-a----        10/11/2026   5:36 PM          10439 BLEScan.h                                                            
+-a----        10/11/2026   5:36 PM          19578 BLESecurity.cpp                                                      
+-a----        10/11/2026   5:36 PM          10743 BLESecurity.h                                                        
+-a----        10/11/2026   5:36 PM          43683 BLEServer.cpp                                                        
+-a----        10/11/2026   5:36 PM          13343 BLEServer.h                                                          
+-a----        10/11/2026   5:36 PM          22916 BLEService.cpp                                                       
+-a----        10/11/2026   5:36 PM           8987 BLEService.h                                                         
+-a----        10/11/2026   5:36 PM           5237 BLEServiceMap.cpp                                                    
+-a----        10/11/2026   5:36 PM         101183 BLEUtils.cpp                                                         
+-a----        10/11/2026   5:36 PM           7521 BLEUtils.h                                                           
+-a----        10/11/2026   5:36 PM          10908 BLEUUID.cpp                                                          
+-a----        10/11/2026   5:36 PM           5592 BLEUUID.h                                                            
+-a----        10/11/2026   5:36 PM           4521 BLEValue.cpp                                                         
+-a----        10/11/2026   5:36 PM           2614 BLEValue.h                                                           
+-a----        10/11/2026   5:36 PM           8921 FreeRTOS.cpp                                                         
+-a----        10/11/2026   5:36 PM          16164 GeneralUtils.cpp                                                     
+-a----        10/11/2026   5:36 PM           1617 GeneralUtils.h                                                       
+-a----        10/11/2026   5:36 PM          12034 HIDKeyboardTypes.h                                                   
+-a----        10/11/2026   5:36 PM           3433 HIDTypes.h                                                           
+-a----        10/11/2026   5:36 PM           2699 RTOS.h                                                               
+
+
+

@@ -1,0 +1,15 @@
+
+The command exited with code 0.
+Output:
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\libraries\esp_lcd_touch_axs5106l
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----          5/9/2025   2:36 PM           3631 esp_lcd_touch_axs5106l.cpp                                           
+-a----          5/9/2025   1:54 PM            688 esp_lcd_touch_axs5106l.h                                             
+
+
+

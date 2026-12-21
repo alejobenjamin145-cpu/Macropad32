@@ -1,0 +1,14 @@
+
+The command exited with code 0.
+Output:
+
+
+    Directorio: C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        10/11/2026   5:37 PM                3.3.12                                                               
+
+
+

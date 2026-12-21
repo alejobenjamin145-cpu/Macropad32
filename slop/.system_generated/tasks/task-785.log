@@ -1,0 +1,66 @@
+C:\Users\alejo\Documents\Arduino\libraries\ESP32-BLE-Keyboard\BleKeyboard.cpp: In member function 'void BleKeyboard::begin()':
+C:\Users\alejo\Documents\Arduino\libraries\ESP32-BLE-Keyboard\BleKeyboard.cpp:106:19: error: cannot convert 'std::string' {aka 'std::__cxx11::basic_string<char>'} to 'String'
+  106 |   BLEDevice::init(deviceName);
+      |                   ^~~~~~~~~~
+      |                   |
+      |                   std::string {aka std::__cxx11::basic_string<char>}
+In file included from C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLEServer.h:46,
+                 from C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLEService.h:44,
+                 from C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLEHIDDevice.h:40,
+                 from C:\Users\alejo\Documents\Arduino\libraries\ESP32-BLE-Keyboard\BleKeyboard.h:24,
+                 from C:\Users\alejo\Documents\Arduino\libraries\ESP32-BLE-Keyboard\BleKeyboard.cpp:1:
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLEDevice.h:203:27: note:   initializing argument 1 of 'static bool BLEDevice::init(String)'
+  203 |   static bool init(String deviceName = "");
+      |                    ~~~~~~~^~~~~~~~~~~~~~~
+C:\Users\alejo\Documents\Arduino\libraries\ESP32-BLE-Keyboard\BleKeyboard.cpp:117:32: error: no matching function for call to 'BLECharacteristic::setValue(std::string&)'
+  117 |   hid->manufacturer()->setValue(deviceManufacturer);
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+In file included from C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLEHIDDevice.h:39:
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:214:8: note: candidate: 'void BLECharacteristic::setValue(const uint8_t*, size_t)'
+  214 |   void setValue(const uint8_t *data, size_t size);
+      |        ^~~~~~~~
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:214:8: note:   candidate expects 2 arguments, 1 provided
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:215:8: note: candidate: 'void BLECharacteristic::setValue(const String&)'
+  215 |   void setValue(const String &value);
+      |        ^~~~~~~~
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:215:31: note:   no known conversion for argument 1 from 'std::string' {aka 'std::__cxx11::basic_string<char>'} to 'const String&'
+  215 |   void setValue(const String &value);
+      |                 ~~~~~~~~~~~~~~^~~~~
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:216:8: note: candidate: 'void BLECharacteristic::setValue(uint16_t)'
+  216 |   void setValue(uint16_t data16);
+      |        ^~~~~~~~
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:216:26: note:   no known conversion for argument 1 from 'std::string' {aka 'std::__cxx11::basic_string<char>'} to 'uint16_t' {aka 'short unsigned int'}
+  216 |   void setValue(uint16_t data16);
+      |                 ~~~~~~~~~^~~~~~
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:217:8: note: candidate: 'void BLECharacteristic::setValue(uint32_t)'
+  217 |   void setValue(uint32_t data32);
+      |        ^~~~~~~~
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:217:26: note:   no known conversion for argument 1 from 'std::string' {aka 'std::__cxx11::basic_string<char>'} to 'uint32_t' {aka 'long unsigned int'}
+  217 |   void setValue(uint32_t data32);
+      |                 ~~~~~~~~~^~~~~~
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:218:8: note: candidate: 'void BLECharacteristic::setValue(int)'
+  218 |   void setValue(int data32);
+      |        ^~~~~~~~
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:218:21: note:   no known conversion for argument 1 from 'std::string' {aka 'std::__cxx11::basic_string<char>'} to 'int'
+  218 |   void setValue(int data32);
+      |                 ~~~~^~~~~~
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:219:8: note: candidate: 'void BLECharacteristic::setValue(float)'
+  219 |   void setValue(float data32);
+      |        ^~~~~~~~
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:219:23: note:   no known conversion for argument 1 from 'std::string' {aka 'std::__cxx11::basic_string<char>'} to 'float'
+  219 |   void setValue(float data32);
+      |                 ~~~~~~^~~~~~
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:220:8: note: candidate: 'void BLECharacteristic::setValue(double)'
+  220 |   void setValue(double data64);
+      |        ^~~~~~~~
+C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE\src/BLECharacteristic.h:220:24: note:   no known conversion for argument 1 from 'std::string' {aka 'std::__cxx11::basic_string<char>'} to 'double'
+  220 |   void setValue(double data64);
+      |                 ~~~~~~~^~~~~~
+
+Used library       Version Path
+ESP32 BLE Keyboard 0.3.2   C:\Users\alejo\Documents\Arduino\libraries\ESP32-BLE-Keyboard
+BLE                3.3.12  C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\libraries\BLE
+
+Used platform Version Path
+esp32:esp32   3.3.12  C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12
+Error during build: exit status 1

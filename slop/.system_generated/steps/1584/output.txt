@@ -1,0 +1,7 @@
+Command exited with code 1.
+
+Command output:
+  File "<string>", line 3
+    code = '#include <Arduino.h>\n#include " esp_sleep.h\\nvoid
+           ^
+SyntaxError: unterminated string literal (detected at line 3)

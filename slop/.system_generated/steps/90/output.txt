@@ -1,0 +1,44 @@
+The following changes were made by the replace_file_content tool to: C:\Users\alejo\Documents\Arduino\MacroPad32\MacroPad32.ino. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -444,7 +444,22 @@
+             lv_label_set_text(ui_Label6, hora.c_str());
+         }
+     }
+-    // 3. Sincronización de Perfiles desde Python:
++    // 3. Sincronización de URLs desde Python: "URLS:https://url1,https://url2,https://url3,https://url4"
++    else if (trama.startsWith("URLS:")) {
++        String urlsStr = trama.substring(5);
++        int start = 0;
++        for (int u = 0; u < 4; u++) {
++            int comma = urlsStr.indexOf(',', start);
++            String urlItem = (comma != -1) ? urlsStr.substring(start, comma) : urlsStr.substring(start);
++            urlItem.trim();
++            strncpy(urlsWeb[u], urlItem.c_str(), sizeof(urlsWeb[u]));
++            if (comma == -1) break;
++            start = comma + 1;
++        }
++        guardarPerfilesNVS();
++        Serial.println("[ESP32] 4 URLs Web actualizadas y guardadas en Flash.");
++    }
++    // 4. Sincronización de Perfiles desde Python:
+     // Formato enviado por comm.py: "PERFIL:<key_o_nombre>:<B1_macro>:<B1_modo>,<B2_macro>:<B2_modo>,..."
+     else if (trama.startsWith("PERFIL:")) {
+         String datos = trama.substring(7); // Quitar "PERFIL:"
+@@ -453,10 +453,10 @@
+             String botonesStr = datos.substring(firstColon + 1);
+ 
+             int targetIdx = -1;
+-            if (pId == "p1" || pId == "1") targetIdx = 0;
+-            else if (pId == "p2" || pId == "2") targetIdx = 1;
+-            else if (pId == "p3" || pId == "3") targetIdx = 2;
+-            else if (pId == "p4" || pId == "4") targetIdx = 3;
++            if (pId == "p1" || pId == "1" || pId.equalsIgnoreCase("Perfil 1")) targetIdx = 0;
++            else if (pId == "p2" || pId == "2" || pId.equalsIgnoreCase("Perfil 2")) targetIdx = 1;
++            else if (pId == "p3" || pId == "3" || pId.equalsIgnoreCase("Perfil 3")) targetIdx = 2;
++            else if (pId == "p4" || pId == "4" || pId.equalsIgnoreCase("Perfil 4")) targetIdx = 3;
+             else {
+                 // Buscar por nombre
+                 for (int i = 0; i < totalPerfiles; i++) {
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

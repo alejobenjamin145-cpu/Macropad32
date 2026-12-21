@@ -1,0 +1,57 @@
+The following changes were made by the replace_file_content tool to: C:\Users\alejo\Documents\Arduino\MacroPad32\MacroPad32.ino. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -646,7 +646,8 @@
+     // 7. Petición de Perfiles guardados en Flash hacia la PC:
+     else if (trama == "GET_PROFILES" || trama == "CMD:GET_PROFILES") {
+         for (int i = 0; i < totalPerfiles; i++) {
+-            Serial.printf("PROFILE_DATA:%d:%s:%s:%s,%s:%s,%s:%s,%s:%s\n",
++            char pBuf[256];
++            snprintf(pBuf, sizeof(pBuf), "PROFILE_DATA:%d:%s:%s:%s,%s:%s,%s:%s,%s:%s",
+                 i + 1,
+                 listaPerfiles[i].nombre,
+                 listaPerfiles[i].botones[0].macro, listaPerfiles[i].botones[0].modo,
+@@ -653,8 +653,9 @@
+                 listaPerfiles[i].botones[2].macro, listaPerfiles[i].botones[2].modo,
+                 listaPerfiles[i].botones[3].macro, listaPerfiles[i].botones[3].modo
+             );
+-        }
+-        Serial.printf("ACTIVE_PROFILE:%d\n", perfilActualIdx + 1);
++            enviarTramaPC(String(pBuf));
++        }
++        enviarTramaPC("ACTIVE_PROFILE:" + String(perfilActualIdx + 1));
+     }
+ }
+ 
+@@ -682,6 +682,29 @@
+     ConsumerControl.begin();
+     USB.begin();
+ 
++    // Inicializar Bluetooth Low Energy (HID Keyboard/Consumer + Serial UART)
++    bleKeyboard.begin();
++
++    NimBLEServer* pServer = NimBLEDevice::getServer();
++    if (pServer) {
++        NimBLEService* pUartService = pServer->createService(UART_SERVICE_UUID);
++        pTxCharacteristic = pUartService->createCharacteristic(
++            UART_TX_CHARACTERISTIC_UUID,
++            NIMBLE_PROPERTY::NOTIFY
++        );
++        NimBLECharacteristic* pRxCharacteristic = pUartService->createCharacteristic(
++            UART_RX_CHARACTERISTIC_UUID,
++            NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR
++        );
++        pRxCharacteristic->setCallbacks(new BleUartCallbacks());
++        pUartService->start();
++
++        NimBLEAdvertising* pAdvertising = pServer->getAdvertising();
++        pAdvertising->addServiceUUID(UART_SERVICE_UUID);
++        pAdvertising->start();
++    }
++    Serial.println("[BLE] Bluetooth HID y UART inicializados.");
++
+     // Inicializar Display LovyanGFX
+     lcd.init();
+     lcd.setRotation(2); // Orientación horizontal derecha (180° no-espejada)
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

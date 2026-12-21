@@ -1,0 +1,16 @@
+The search for ""ESP32-S3-Touch-LCD-1.47" "battery" OR "BAT" GPIO ADC waveshare" returned the following summary:
+On the **Waveshare ESP32-S3-Touch-LCD-1.47** development board, the battery voltage monitoring circuit is routed through a resistor divider to an internal analog-to-digital converter (**ADC**) pin on the ESP32-S3[1]. 
+
+### Key Details for Battery Monitoring:
+* **Feature Purpose:** The board includes an onboard lithium battery charging management circuit (utilizing chips like the ETA6098) along with a battery voltage sampling node (`BAT_ADC`)[2].
+* **Reading Battery Voltage via Code:** 
+  * In the official software examples provided by Waveshare (such as `04_lvgl_battery`), the firmware periodically reads the analog value via the ADC and maps it to calculate the true battery voltage level[1].
+  * Because the battery voltage of a single-cell LiPo (3.7V–4.2V)[3] exceeds the standard uncalibrated safe input range or requires scaling depending on the divider network layout, a multiplier is typically applied in software to translate the measured ADC millivolts back to the actual battery voltage (similar to other Waveshare S3 displays utilizing a resistor divider network)[4].
+
+Sources:
+[1] [waveshare.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOH2BfzUyl4Cs0ArF6k8PiJx_zwPFP1V4cCYrteA_N0dH4jLk27qjQjLYNpC0A5yrZa7FqL5uiA7Kl2YDl1PEVThyIZGpI0gIAeIoHxmb0f4W1WIn9NRys5Eu3gL37wnAVIoa_FfFolwMp19rHW-o=)
+[2] [waveshare.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFIx3MMHmgvR489Gs0ItDM-oL2EPSz782qtNFYkTJqNeEg1GqI15gFyoGJ0aEn3cB7WiiP-36Th83UbePHLZ1gSVpSW0hlhT1_6Gq5MwemzLbUb_frl7GZrs2d2NXlf9A4EeiYPQ8bbSsa2)
+[3] [waveshare.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2Oy2-j9WA7kemRs5CvttyBG8nDsTebvhweAzL2QbzPQqYy8P1Y5Ery4bESbxCN1yxUrZRwVsIelukiD9OPvwdM2dA3EbEsRc59kYCCXh03RlGMRxJN2OcGBx5OO5nLozNaDPxvBRxj4zgKSUbeP_ED6sKZIMCrfVh)
+[4] [waveshare.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEaIfVVXUeyCIhyF4ggys0xh2zFtu9hCz7Y81IBjLTj7mrTHdTTuZbAbjVBQxD6c1r0RP2L6OAdHeCTJOiCxof7_8sXYY7kldmZBFdA3j5kY8WZy-kqODQQ9q1m5J7Lvo88pTHI_jZHXmTHkmQy4Ncw)
+
+Note: Source URLs are HTTP redirects; check where they resolve if you need the direct link.

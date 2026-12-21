@@ -1,0 +1,10 @@
+Command exited with code 0.
+
+Command output:
+
+FullName                                                     
+--------                                                     
+C:\Users\alejo\Documents\Arduino\MacroPad32                  
+C:\Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1
+
+

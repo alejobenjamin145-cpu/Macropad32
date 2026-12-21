@@ -1,0 +1,183 @@
+Nombre: "NimBLE-Arduino"
+  Autor: h2zero
+  Maintainer: Ryan Powell <ryan@nable-embedded.io>
+  Sentencia: Bluetooth low energy (BLE) library for Arduino based on NimBLE.
+  Paragraph: A light-weight alternative to the original bluedroid based BLE library for esp32 and Nordic nRF5 devices (must use n-able-Arduino core). Uses 50% less flash space and approximately 100KB less ram with the same functionality. Nearly 100% compatible with existing application code, migration guide included.
+  Sitio web: https://github.com/h2zero/NimBLE-Arduino
+  Categoría: Communication
+  Arquitectura: esp32, arm-ble
+  Tipos: Contributed
+  Versions: [1.0.0, 1.0.1, 1.0.2, 1.1.0, 1.2.0, 1.3.0, 1.3.1, 1.3.3, 1.3.4, 1.3.5, 1.3.6, 1.3.7, 1.3.8, 1.4.0, 1.4.1, 1.4.2, 1.4.3, 2.0.0, 2.1.0, 2.1.1, 2.1.2, 2.1.3, 2.2.0, 2.2.1, 2.2.2, 2.2.3, 2.3.0, 2.3.1, 2.3.2, 2.3.4, 2.3.5, 2.3.6, 2.3.7, 2.3.8, 2.3.9, 2.4.0, 2.5.0, 2.5.1, 2.5.2]
+  Provides includes: NimBLEDevice.h
+Nombre: "ATC_MiThermometer-Arduino"
+  Autor: AlexMihai <tapirlan.alexandru184@gmail.com>
+  Maintainer: AlexMihai <tapirlan.alexandru184@gmail.com>
+  Sentencia: A library for interacting with ATC Mi Thermometers over BLE.
+  Paragraph: This library allows users to interact with Xiaomi Mijia Bluetooth Thermometers and Hygrometers (ATC) using the NimBLE library.
+  Sitio web: https://github.com/AlexMihai1804/ATC_MiThermometer-Arduino
+  Categoría: Communication
+  Arquitectura: esp32
+  Tipos: Contributed
+  Versions: [0.5.0, 0.5.3, 0.5.4, 0.5.5, 0.5.6, 0.5.7]
+Nombre: "BLE Serial - NUS"
+  Autor: Urs Utzinger
+  Maintainer: Urs Utzinger
+  Sentencia: Library creating a Nordic UART Service on a BLE device. Server mode.
+  Paragraph: Provides Serial over BLE. This is not a serial port emulation but a Nordic UART Service (NUS) implementation using the NimBLE-Arduino library.
+  Sitio web: https://github.com/uutzinger/Arduino_BLESerial
+  Categoría: Uncategorized
+  Arquitectura: 
+  Tipos: Contributed
+  Versions: [1.0.0, 1.1.0, 1.1.1, 1.1.2, 1.2.0, 1.2.1, 1.3.0, 1.3.1, 1.3.2]
+  Dependencias: NimBLE-Arduino, UUtzinger_RingBuffer, UUtzinger_logger (>=2.2.1)
+Nombre: "BLEOTA"
+  Autor: gb88
+  Maintainer: gb88 <https://github.com/gb88/BLEOTA>
+  Sentencia: Perform OTA updates on ESP32 over BLE.
+  Paragraph: OTA firmware and filesystem updates over BLE for every ESP32 variant. On arduino-esp32 core 3.3.0+ the library uses the core's BLEDevice.h and works on every chip (BlueDroid on classic ESP32, NimBLE on S3/C3/C6/H2) without requiring NimBLE-Arduino and without link conflicts. On older cores (2.x, 3.0-3.2) the library keeps the legacy dual-backend behaviour: NimBLE-Arduino is used if installed, otherwise BlueDroid. The NimBLE-Arduino examples in examples/nimble/ are only supported on core <3.3.0. Supports sector CRC-16, zlib compression and optional RSA-2048 signature verification.
+  Sitio web: https://github.com/gb88/BLEOTA
+  Categoría: Communication
+  Arquitectura: esp32
+  Tipos: Contributed
+  Versions: [1.0.0, 1.0.1, 1.0.3, 1.0.4, 1.0.5, 1.0.6]
+  Provides includes: BLEOTA.h
+Nombre: "BTHomeV2-Arduino"
+  Autor: deeja
+  Maintainer: deeja
+  Sentencia: BTHomeV2 advertisement data generator for Arduino.
+  Paragraph: Generates BTHomeV2 advertisement data for use with any BLE library. Examples for NimBLE provided.
+  Sitio web: https://github.com/deeja/BTHomeV2-Arduino
+  Licencia: MIT
+  Categoría: Communication
+  Arquitectura: *
+  Tipos: Contributed
+  Versions: [0.1.1, 0.1.2, 0.1.3, 1.0.0, 1.1.0, 1.1.1, 2.0.0, 2.0.1, 2.0.2, 2.0.3, 3.0.0, 3.1.0]
+Nombre: "CodexPad"
+  Autor: cyfney-anka
+  Maintainer: cyfney-anka@qq.com
+  Sentencia: Connect ESP32 to CodexPad gamepads via Bluetooth and read inputs.
+  Paragraph: Arduino library for CodexPad gamepads. Enables ESP32 to connect via Bluetooth (direct or button-mask scanning) and read button states and analog stick values. Depends on NimBLE-Arduino.
+  Sitio web: https://github.com/CodexPad/codex_pad_arduino_lib
+  Categoría: Other
+  Arquitectura: esp32
+  Tipos: Contributed
+  Versions: [2.1.5, 2.1.6, 2.1.7, 2.1.8, 2.1.9, 2.2.0, 2.2.1, 3.0.0, 3.1.0, 3.1.1, 3.1.2, 4.0.0, 4.1.0, 4.2.0, 4.2.1, 5.0.0, 5.0.1]
+  Provides includes: codex_pad.h
+  Dependencias: NimBLE-Arduino (>=2.3.9), GamepadInput (>=1.3.0), cyfney-cpp (>=2.3.0)
+Nombre: "DFPongController"
+  Autor: Digital Futures OCAD U
+  Maintainer: Digital Futures OCAD U
+  Sentencia: BLE controller library for the DF Pong game.
+  Paragraph: Support library for BLE Pong Controllers that control the online game df-pong. Version 2 adds player settings (name, color, paddle speed and size, custom sounds and background music) and game rule requests, and handles the connection handshake automatically. Supports Arduino Nano 33 IoT, Nano 33 BLE, UNO R4 WiFi, and ESP32 (NimBLE-Arduino 2.x).
+  Sitio web: https://github.com/DigitalFuturesOCADU/df-pong-controller
+  Categoría: Communication
+  Arquitectura: samd, nrf52, mbed, mbed_nano, renesas_uno, esp32
+  Tipos: Contributed
+  Versions: [1.0.0, 1.1.0, 1.2.0, 2.0.0, 2.1.0, 2.1.1, 2.2.0, 2.3.0]
+  Provides includes: DFPongController.h
+  Dependencias: ArduinoBLE, NimBLE-Arduino
+Nombre: "ESP32BLECombo"
+  Autor: kokodev
+  Maintainer: kokodev
+  Sentencia: ESP32 BLE HID combo library for keyboard, mouse, or both using NimBLE-Arduino.
+  Paragraph: Create BLE HID keyboard, mouse, or combo devices on ESP32 with configurable device name, manufacturer, battery level, appearance, optional static address override, and OS-facing keyboard/mouse event APIs.
+  Sitio web: https://github.com/kokofixcomputers/ESP32BLECombo
+  Categoría: Communication
+  Arquitectura: esp32
+  Tipos: Contributed
+  Versions: [0.1.0]
+  Provides includes: ESP32BLECombo.h
+  Dependencias: NimBLE-Arduino
+Nombre: "EspBle"
+  Autor: TANAKA Masayuki
+  Maintainer: TANAKA Masayuki
+  Sentencia: General-purpose Bluetooth Low Energy library for ESP32 Arduino.
+  Paragraph: EspBle talks to the NimBLE host bundled with Arduino-ESP32 directly, without the bundled BLE wrapper classes. It provides central and peripheral roles with multiple simultaneous connections, generic GATT client and server operations addressable by UUID or attribute handle, pairing and bonding, standard GATT services, and composable profiles: HID device and host (keyboard, mouse, consumer and system control, gamepad, vendor and fully custom reports) plus BLE MIDI device and host. On the original ESP32, whose prebuilt libraries are built with Bluedroid, EspBle bundles its own NimBLE host; that chip has a BLE 4.2 controller, so some features are unavailable and behaviour may differ slightly. That chip also gets Bluetooth Classic, through a separately built, namespaced Bluedroid host: SPP as a byte stream or an Arduino Stream, HID device and host with the same API as the BLE side, A2DP and AVRCP, and HFP client and audio gateway, all carrying already-encoded audio payloads. Which Classic features are hardware-verified, unverified or unimplemented is documented in the repository.
+  Sitio web: https://github.com/tanakamasayuki/EspBle
+  Categoría: Communication
+  Arquitectura: esp32
+  Tipos: Contributed
+  Versions: [1.0.0, 1.1.0, 1.2.0, 1.3.0]
+  Provides includes: EspBle.h
+Nombre: "HijelHID_BLEKeyboard"
+  Autor: Hijel
+  Maintainer: Hijel hijel.hub@gmail.com
+  Sentencia: Bluetooth Low Energy (BLE) HID keyboard library for ESP32 using NimBLE-Arduino 2.3.8+
+  Paragraph: Full 104/105-key coverage including numpad, consumer/media keys, international and language keys. Unified API — keyboard and media keys share the same press(), release(), and tap() calls. 3-level debug logging. Tested on iOS, iPadOS and Android. Requires NimBLE-Arduino >= 2.3.8 and ESP32 Arduino Core >= 3.3.7.
+  Sitio web: https://github.com/HijelHub/HijelHID_BLEKeyboard
+  Categoría: Communication
+  Arquitectura: esp32
+  Tipos: Contributed
+  Versions: [0.1.0, 0.2.0, 0.3.0, 0.3.1, 0.4.0, 0.4.1, 0.5.0]
+  Dependencias: NimBLE-Arduino
+Nombre: "HijelHID_BLEMouse"
+  Autor: Hijel
+  Maintainer: Hijel hijel.hub@gmail.com
+  Sentencia: Bluetooth Low Energy (BLE) HID Mouse library for ESP32 using NimBLE-Arduino 2.3.8+
+  Paragraph: Supports creation of 3, 5, or 7(5 + Horizontal Scroll) button mouse device. Power saving, macro movement helpers, and deep sleep ready. ISR-safe base layer.
+  Sitio web: https://github.com/HijelHub/HijelHID_BLEMouse
+  Categoría: Communication
+  Arquitectura: esp32
+  Tipos: Contributed
+  Versions: [0.1.0]
+  Dependencias: NimBLE-Arduino
+Nombre: "NimBLE-DataPipe"
+  Autor: Denis Machard
+  Maintainer: dmachard
+  Sentencia: Lightweight BLE Data Pipe for ESP32. Transparent fragmentation for JSON and Binary buffers.
+  Paragraph: A lightweight transport layer that handles long BLE messages by automatically splitting and reassembling them. Supports structured JSON via ArduinoJson and raw binary modes.
+  Sitio web: https://github.com/dmachard/NimBLE-DataPipe
+  Categoría: Communication
+  Arquitectura: esp32
+  Tipos: Contributed
+  Versions: [0.1.0, 0.5.0]
+  Provides includes: NimBLE-DataPipe.h
+  Dependencias: NimBLE-Arduino, ArduinoJson
+Nombre: "RideLinkBLE"
+  Autor: Frederik Frederiksen
+  Maintainer: Frederik Frederiksen <frede@rocketship.com>
+  Sentencia: Arduino BLE control and telemetry for compatible e-bike controllers.
+  Paragraph: Controls bike features and exposes decoded and raw telemetry through NimBLE-Arduino. Tested with the 2025 Fiido T2.
+  Sitio web: https://github.com/ToasterForSale/RideLinkBLE
+  Categoría: Communication
+  Arquitectura: esp32
+  Tipos: Contributed
+  Versions: [0.4.2]
+  Provides includes: RideLinkBLE.h
+  Dependencias: NimBLE-Arduino
+Nombre: "Serial_BLE"
+  Autor: Leonid Meleshin <hello@leon0399.ru>
+  Maintainer: Leonid Meleshin <hello@leon0399.ru>
+  Sentencia: Customizable BLE Serial (UART) library.
+  Paragraph: Customizable Arduino and ESP32 BLE Serial library, compliant with Nordic UART Service and others. Supports both NimBLE and esp-idf BLE stacks.
+  Sitio web: https://github.com/senseshift/arduino-ble-serial
+  Licencia: MIT
+  Categoría: Communication
+  Arquitectura: esp32
+  Tipos: Contributed
+  Versions: [1.1.2, 1.1.3, 1.2.0, 1.2.1, 1.2.2]
+  Provides includes: BLESerial.h
+Nombre: "TinyPrinter"
+  Autor: Ramiz Mammadli
+  Maintainer: Ramiz Mammadli
+  Sentencia: Arduino library for X5H and compatible Bluetooth Thermal Printers (ESP32 / NimBLE).
+  Paragraph: A feature-packed thermal printer library for X5H mini BLE printers. Supports custom fonts, multi-size built-in fonts (8x8, 5x7, 12x16, 16x24), Azerbaijani UTF-8 & Latin characters, custom alignment, bold/inverse/underline styles, thermal darkness controls, battery telemetry, and bitmap rendering.
+  Sitio web: https://github.com/ramo828/TinyPrinter
+  Categoría: Device Control
+  Arquitectura: esp32
+  Tipos: Contributed
+  Versions: [1.0.1, 1.0.2, 1.1.0]
+  Provides includes: TinyPrinter.h
+  Dependencias: NimBLE-Arduino
+Nombre: "VIA_Arduino"
+  Autor: Juarendra Ramadhani <jrjuarendra@gmail.com>
+  Maintainer: Juarendra Ramadhani <jrjuarendra@gmail.com>
+  Sentencia: A portable keyboard firmware library with matrix scanning, debounce, layer/keycode engine, 6KRO, and VIA protocol v13 for RP2040, STM32F103, ESP32-S3, and nRF52840 (nice!nano v2).
+  Paragraph: Includes dynamic keymaps, macros, layout options, encoder maps, battery monitoring, sleep management, adapters for TinyUSB, STM32 Cube, NimBLE, and Bluefruit AirVIA transport.
+  Sitio web: https://github.com/juarendra/VIA-Arduino
+  Categoría: Other
+  Arquitectura: *
+  Tipos: Contributed
+  Versions: [0.1.0, 0.5.0-experimental]
+  Provides includes: VIA_Arduino.h
+

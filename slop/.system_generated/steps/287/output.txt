@@ -1,0 +1,42 @@
+
+The command exited with code 0.
+Output:
+
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_draw.h:83:                             const lv_area_t * 
+coords, const uint8_t * map_p, lv_img_cf_t color_format);
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_draw.h:115:                           const 
+lv_draw_img_dsc_t * draw_dsc, lv_img_cf_t cf, lv_color_t * cbuf, lv_opa_t * abuf);
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_draw_img.h:67:                         const lv_area_t * 
+coords, const uint8_t * map_p, lv_img_cf_t color_format);
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_draw_img.h:81: * @param cf a color format (`LV_IMG_CF_...`)
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_draw_img.h:84:uint8_t lv_img_cf_get_px_size(lv_img_cf_t 
+cf);
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_draw_img.h:88: * @param cf a color format (`LV_IMG_CF_...`)
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_draw_img.h:91:bool lv_img_cf_is_chroma_keyed(lv_img_cf_t 
+cf);
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_draw_img.h:95: * @param cf a color format (`LV_IMG_CF_...`)
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_draw_img.h:98:bool lv_img_cf_has_alpha(lv_img_cf_t cf);
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_draw_transform.h:34:                       lv_coord_t 
+src_stride, const lv_draw_img_dsc_t * draw_dsc, lv_img_cf_t cf, lv_color_t * cbuf, lv_opa_t * abuf);
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_img_buf.h:56:    LV_IMG_CF_UNKNOWN = 0,
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_img_buf.h:58:    LV_IMG_CF_RAW,              /**< Contains 
+the file as it is. Needs custom decoder function*/
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_img_buf.h:59:    LV_IMG_CF_RAW_ALPHA,        /**< Contains 
+the file as it is. The image has alpha. Needs custom decoder
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_img_buf.h:61:    LV_IMG_CF_RAW_CHROMA_KEYED, /**< Contains 
+the file as it is. The image is chroma keyed. Needs
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_img_buf.h:64:    LV_IMG_CF_TRUE_COLOR,              /**< 
+Color format and depth should match with LV_COLOR settings*/
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_img_buf.h:65:    LV_IMG_CF_TRUE_COLOR_ALPHA,        /**< 
+Same as `LV_IMG_CF_TRUE_COLOR` but every pixel has an alpha byte*/
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_img_buf.h:66:    LV_IMG_CF_TRUE_COLOR_CHROMA_KEYED, /**< 
+Same as `LV_IMG_CF_TRUE_COLOR` but LV_COLOR_TRANSP pixels
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_img_buf.h:69:    LV_IMG_CF_INDEXED_1BIT, /**< Can have 2 
+different colors in a palette (can't be chroma keyed)*/
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_img_buf.h:70:    LV_IMG_CF_INDEXED_2BIT, /**< Can have 4 
+different colors in a palette (can't be chroma keyed)*/
+C:\Users\alejo\Documents\Arduino\libraries\lvgl\src\draw\lv_img_buf.h:71:    LV_IMG_CF_INDEXED_4BIT, /**< Can have 16 
+different colors in a palette (can't be chroma keyed)*/
+
+
+

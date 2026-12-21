@@ -1,0 +1,5 @@
+Command exited with code 0.
+
+Command output:
+El Sketch usa 1139051 bytes (86%) del espacio de almacenamiento de programa. El máximo es 1310720 bytes.
+Las variables Globales usan 127964 bytes (39%) de la memoria dinámica, dejando 199716 bytes para las variables locales. El máximo es 327680 bytes.

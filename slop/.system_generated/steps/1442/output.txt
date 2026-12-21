@@ -1,0 +1,1 @@
+Made 1 replacement in c:\Users\alejo\Desktop\App\comm.py starting at line 446 (+2/-1 lines).

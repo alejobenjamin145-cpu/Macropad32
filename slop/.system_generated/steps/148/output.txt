@@ -1,0 +1,103 @@
+
+The command exited with code 0.
+Output:
+<truncated 241 lines>
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46603:waveshare_esp32_c5_lcd_1_47.m
+enu.UploadSpeed.230400.windows.upload.speed=256000
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46604:waveshare_esp32_c5_lcd_1_47.m
+enu.UploadSpeed.230400=230400
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46605:waveshare_esp32_c5_lcd_1_47.m
+enu.UploadSpeed.230400.upload.speed=230400
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46606:waveshare_esp32_c5_lcd_1_47.m
+enu.UploadSpeed.460800.linux=460800
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46607:waveshare_esp32_c5_lcd_1_47.m
+enu.UploadSpeed.460800.macosx=460800
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46608:waveshare_esp32_c5_lcd_1_47.m
+enu.UploadSpeed.460800.upload.speed=460800
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46609:waveshare_esp32_c5_lcd_1_47.m
+enu.UploadSpeed.512000.windows=512000
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46610:waveshare_esp32_c5_lcd_1_47.m
+enu.UploadSpeed.512000.upload.speed=512000
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46612:waveshare_esp32_c5_lcd_1_47.m
+enu.DebugLevel.none=None
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46613:waveshare_esp32_c5_lcd_1_47.m
+enu.DebugLevel.none.build.code_debug=0
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46614:waveshare_esp32_c5_lcd_1_47.m
+enu.DebugLevel.error=Error
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46615:waveshare_esp32_c5_lcd_1_47.m
+enu.DebugLevel.error.build.code_debug=1
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46616:waveshare_esp32_c5_lcd_1_47.m
+enu.DebugLevel.warn=Warn
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46617:waveshare_esp32_c5_lcd_1_47.m
+enu.DebugLevel.warn.build.code_debug=2
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46618:waveshare_esp32_c5_lcd_1_47.m
+enu.DebugLevel.info=Info
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46619:waveshare_esp32_c5_lcd_1_47.m
+enu.DebugLevel.info.build.code_debug=3
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46620:waveshare_esp32_c5_lcd_1_47.m
+enu.DebugLevel.debug=Debug
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46621:waveshare_esp32_c5_lcd_1_47.m
+enu.DebugLevel.debug.build.code_debug=4
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46622:waveshare_esp32_c5_lcd_1_47.m
+enu.DebugLevel.verbose=Verbose
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46623:waveshare_esp32_c5_lcd_1_47.m
+enu.DebugLevel.verbose.build.code_debug=5
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46625:waveshare_esp32_c5_lcd_1_47.m
+enu.EraseFlash.none=Disabled
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46626:waveshare_esp32_c5_lcd_1_47.m
+enu.EraseFlash.all=Enabled
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46627:waveshare_esp32_c5_lcd_1_47.m
+enu.EraseFlash.all.upload.erase_cmd=-e
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46629:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.default=Disabled
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46630:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.default.build.zigbee_mode=
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46631:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.default.build.zigbee_libs=
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46632:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.ed=Zigbee ED (end device)
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46633:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.ed.build.zigbee_mode=-DZIGBEE_MODE_ED
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46634:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.ed.build.zigbee_libs=-lesp_zb_api.ed -lzboss_stack.ed -lzboss_port.native
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46635:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.zczr=Zigbee ZCZR (coordinator/router)
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46636:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.zczr.build.zigbee_mode=-DZIGBEE_MODE_ZCZR
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46637:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.zczr.build.zigbee_libs=-lesp_zb_api.zczr -lzboss_stack.zczr -lzboss_port.native
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46638:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.ed_debug=Zigbee ED (end device) - Debug
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46639:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.ed_debug.build.zigbee_mode=-DZIGBEE_MODE_ED
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46640:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.ed_debug.build.zigbee_libs=-lesp_zb_api.ed.debug -lzboss_stack.ed.debug -lzboss_port.native.debug
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46641:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.zczr_debug=Zigbee ZCZR (coordinator/router) - Debug
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46642:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.zczr_debug.build.zigbee_mode=-DZIGBEE_MODE_ZCZR
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46643:waveshare_esp32_c5_lcd_1_47.m
+enu.ZigbeeMode.zczr_debug.build.zigbee_libs=-lesp_zb_api.zczr.debug -lzboss_stack.zczr.debug -lzboss_port.native.debug
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46645:waveshare_esp32_c5_lcd_1_47.m
+enu.MatterNetwork.default=Disabled
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46646:waveshare_esp32_c5_lcd_1_47.m
+enu.MatterNetwork.default.build.matter_mode=
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46647:waveshare_esp32_c5_lcd_1_47.m
+enu.MatterNetwork.default.build.matter_libs=
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46648:waveshare_esp32_c5_lcd_1_47.m
+enu.MatterNetwork.wifi=Wi-Fi
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46649:waveshare_esp32_c5_lcd_1_47.m
+enu.MatterNetwork.wifi.build.matter_mode=-DARDUINO_MATTER_NETWORK_WIFI
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46650:waveshare_esp32_c5_lcd_1_47.m
+enu.MatterNetwork.wifi.build.matter_libs=-lespressif__esp_matter.wifi
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46651:waveshare_esp32_c5_lcd_1_47.m
+enu.MatterNetwork.thread=Thread
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46652:waveshare_esp32_c5_lcd_1_47.m
+enu.MatterNetwork.thread.build.matter_mode=-DARDUINO_MATTER_NETWORK_THREAD
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:46653:waveshare_esp32_c5_lcd_1_47.m
+enu.MatterNetwork.thread.build.matter_libs=-lespressif__esp_matter.thread
+Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12\boards.txt:51593:waveshare_esp32_s3_lcd_147.na
+me=Waveshare ESP32-S3-LCD-1.47
+
+
+

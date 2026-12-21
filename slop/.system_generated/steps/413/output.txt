@@ -1,0 +1,57 @@
+
+The command exited with code 0.
+Output:
+
+src\ui\ui_comp.c:29:    ui_comp_get_child_t * info = lv_event_get_param(e);
+src\ui\ui_helpers.c:220:void _ui_anim_callback_set_image_frame(lv_anim_t * a, int32_t v)
+src\ui\ui_helpers.c:299:int32_t _ui_anim_callback_get_image_frame(lv_anim_t * a)
+src\ui\ui_helpers.h:104:void _ui_anim_callback_set_image_frame(lv_anim_t * a, int32_t v);
+src\ui\ui_helpers.h:126:int32_t _ui_anim_callback_get_image_frame(lv_anim_t * a);
+src\ui\ui_ScreenMain.c:8:lv_obj_t * uic_BarPcBat;
+src\ui\ui_ScreenMain.c:9:lv_obj_t * uic_BarCpu;
+src\ui\ui_ScreenMain.c:10:lv_obj_t * uic_BarRam;
+src\ui\ui_ScreenMain.c:20:lv_obj_t * ui_percent_ram = NULL;
+src\ui\ui_ScreenMain.c:168:    ui_percent_ram = lv_bar_create(ui_ScreenMain);
+src\ui\ui_ScreenMain.c:169:    lv_bar_set_value(ui_percent_ram, 75, LV_ANIM_OFF);
+src\ui\ui_ScreenMain.c:170:    lv_bar_set_start_value(ui_percent_ram, 0, LV_ANIM_OFF);
+src\ui\ui_ScreenMain.c:171:    lv_obj_set_width(ui_percent_ram, 150);
+src\ui\ui_ScreenMain.c:172:    lv_obj_set_height(ui_percent_ram, 20);
+src\ui\ui_ScreenMain.c:173:    lv_obj_set_x(ui_percent_ram, 232);
+src\ui\ui_ScreenMain.c:174:    lv_obj_set_y(ui_percent_ram, 4);
+src\ui\ui_ScreenMain.c:175:    lv_obj_set_align(ui_percent_ram, LV_ALIGN_CENTER);
+src\ui\ui_ScreenMain.c:176:    lv_obj_set_style_bg_color(ui_percent_ram, lv_color_hex(0x6191A7), LV_PART_MAIN | 
+LV_STATE_DEFAULT);
+src\ui\ui_ScreenMain.c:177:    lv_obj_set_style_bg_opa(ui_percent_ram, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+src\ui\ui_ScreenMain.c:178:    lv_obj_set_style_outline_color(ui_percent_ram, lv_color_hex(0xFFFFFF), LV_PART_MAIN | 
+LV_STATE_DEFAULT);
+src\ui\ui_ScreenMain.c:179:    lv_obj_set_style_outline_opa(ui_percent_ram, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+src\ui\ui_ScreenMain.c:180:    lv_obj_set_style_outline_width(ui_percent_ram, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
+src\ui\ui_ScreenMain.c:181:    lv_obj_set_style_outline_pad(ui_percent_ram, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+src\ui\ui_ScreenMain.c:182:    lv_obj_set_style_transform_angle(ui_percent_ram, 1800, LV_PART_MAIN | LV_STATE_DEFAULT);
+src\ui\ui_ScreenMain.c:184:    lv_obj_set_style_bg_color(ui_percent_ram, lv_color_hex(0x80C7E8), LV_PART_INDICATOR | 
+LV_STATE_DEFAULT);
+src\ui\ui_ScreenMain.c:185:    lv_obj_set_style_bg_opa(ui_percent_ram, 255, LV_PART_INDICATOR | LV_STATE_DEFAULT);
+src\ui\ui_ScreenMain.c:186:    lv_obj_set_style_outline_color(ui_percent_ram, lv_color_hex(0xFFFFFF), 
+LV_PART_INDICATOR | LV_STATE_DEFAULT);
+src\ui\ui_ScreenMain.c:187:    lv_obj_set_style_outline_opa(ui_percent_ram, 255, LV_PART_INDICATOR | LV_STATE_DEFAULT);
+src\ui\ui_ScreenMain.c:188:    lv_obj_set_style_outline_width(ui_percent_ram, 1, LV_PART_INDICATOR | LV_STATE_DEFAULT);
+src\ui\ui_ScreenMain.c:189:    lv_obj_set_style_outline_pad(ui_percent_ram, 0, LV_PART_INDICATOR | LV_STATE_DEFAULT);
+src\ui\ui_ScreenMain.c:197:    lv_label_set_text(ui_Label7, "RAM%");
+src\ui\ui_ScreenMain.c:303:    uic_BarRam = ui_percent_ram;
+src\ui\ui_ScreenMain.c:304:    uic_BarCpu = ui_percent_cpu;
+src\ui\ui_ScreenMain.c:305:    uic_BarPcBat = ui_BatPc;
+src\ui\ui_ScreenMain.c:323:    uic_BarRam = NULL;
+src\ui\ui_ScreenMain.c:324:    ui_percent_ram = NULL;
+src\ui\ui_ScreenMain.c:327:    uic_BarCpu = NULL;
+src\ui\ui_ScreenMain.c:329:    uic_BarPcBat = NULL;
+src\ui\ui_ScreenMain.h:26:extern lv_obj_t * ui_percent_ram;
+src\ui\ui_ScreenMain.h:37:extern lv_obj_t * uic_BarRam;
+src\ui\ui_ScreenMain.h:38:extern lv_obj_t * uic_BarCpu;
+src\ui\ui_ScreenMain.h:39:extern lv_obj_t * uic_BarPcBat;
+src\ui\ui_ScreenWidgets.c:9:lv_obj_t * uic_BarPadBat;
+src\ui\ui_ScreenWidgets.c:227:    uic_BarPadBat = ui_BatPad2;
+src\ui\ui_ScreenWidgets.c:249:    uic_BarPadBat = NULL;
+src\ui\ui_ScreenWidgets.h:35:extern lv_obj_t * uic_BarPadBat;
+
+
+

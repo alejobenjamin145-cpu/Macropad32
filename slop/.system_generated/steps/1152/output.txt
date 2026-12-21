@@ -1,0 +1,4 @@
+Command exited with code 0.
+
+Command output:
+Error abriendo COM10: could not open port 'COM10': FileNotFoundError(2, 'El sistema no puede encontrar el archivo especificado.', None, 2)

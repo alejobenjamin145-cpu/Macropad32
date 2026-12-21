@@ -1,0 +1,9 @@
+Package       Version
+------------- -------
+customtkinter 6.0.0
+darkdetect    0.8.0
+packaging     26.3
+psutil        7.2.2
+
+[notice] A new release of pip is available: 24.0 -> 26.2.1
+[notice] To update, run: C:\Users\alejo\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\python.exe -m pip install --upgrade pip

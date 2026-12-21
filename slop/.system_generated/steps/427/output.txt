@@ -1,0 +1,14 @@
+
+The command exited with code 0.
+Output:
+
+  libraries\LovyanGFX\src\lgfx\v1\panel\Panel_LCD.hpp:82:    , RGB888_3BYTE = 0x66
+  libraries\LovyanGFX\src\lgfx\v1\panel\Panel_LCD.hpp:83:    };
+  libraries\LovyanGFX\src\lgfx\v1\panel\Panel_LCD.hpp:84:
+> libraries\LovyanGFX\src\lgfx\v1\panel\Panel_LCD.hpp:85:    virtual uint8_t getMadCtl(uint8_t r) const
+  libraries\LovyanGFX\src\lgfx\v1\panel\Panel_LCD.hpp:86:    {
+  libraries\LovyanGFX\src\lgfx\v1\panel\Panel_LCD.hpp:87:      static constexpr uint8_t madctl_table[] =
+  libraries\LovyanGFX\src\lgfx\v1\panel\Panel_LCD.hpp:88:      {
+
+
+

@@ -1,0 +1,21 @@
+The search for ""ESP32-S3-Touch-LCD-1.47" "GPIO" "BAT" OR "VBAT" OR "ETA6098" OR "TP4056" OR "BAT_ADC" site:waveshare.com" returned the following summary:
+Based on the Waveshare official documentation, wiki, and schematic details for the **ESP32-S3-Touch-LCD-1.47**, here is the relevant hardware breakdown regarding power management, charging circuitry (`ETA6098`), and battery voltage monitoring (`BAT_ADC`):
+
+### 1. Battery Management & Charging Chip (`ETA6098`)
+* The board integrates an **ETA6098** low-dropout regulator and power management/battery charging layout[1].
+* It allows the development board to be powered via a Type-C USB interface while simultaneously charging a connected single-cell Lithium/Li-ion polymer battery (`BAT` / `VBAT`)[2]. 
+
+### 2. Battery Connection (`BAT` / `VBAT`)
+* The board includes a dedicated connection point for a Li-Po battery (often labeled as `BAT` on the PCB/schematic)[2]. 
+* A protection circuit (such as an AO3401 P-channel MOSFET setup) handles path management between external USB power (`VBUS`) and the battery (`BAT`)[2].
+
+### 3. Battery Voltage Monitoring (`BAT_ADC`)
+* To monitor the battery level programmatically, the board routes a scaled/connected battery voltage signal to an analog-to-digital converter pin on the ESP32-S3.
+* According to the schematic pinout context, **`BAT_ADC`** is tied to **`IO12`** (GPIO12) via a voltage divider network (e.g., using resistors like $10\text{K}$ / $100\text{K}$ configuration) to safely scale down the battery voltage within the ESP32’s ADC input range[2][3].
+
+Sources:
+[1] [waveshare.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEoxEw4JFmxwR6C_XribDpOoFZiRAYe7AWUDJrMFOQi0ek4NGAcbOEPlUGI3Bv-etLtZ9cTMWaPbJnzGBUH4z09RMES0277MoSn2cHGqF_9h_IxYPIWJYTuPQQ_4rr0cfW6fzn0REqSgfbwsQ==)
+[2] [waveshare.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEAgLIDWJ3fvOYczXN_B1KOPUecvAIemVRfK6NYR3VaItB-HVq7GbEYACqnBzJKjVYC7ahtspCYWFGyKs4gTecLOYirP-UC5xoKnv9XqtcmrU7dwZC3tTmpzpFuQc9KRSgQVnuxNKsgmdMln7WjFdUdjOKdg6Byj6Y5KSih2o5Pj71gH9D1DcV6Qly977Tw5eMejBsw)
+[3] [waveshare.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEAgLIDWJ3fvOYczXN_B1KOPUecvAIemVRfK6NYR3VaItB-HVq7GbEYACqnBzJKjVYC7ahtspCYWFGyKs4gTecLOYirP-UC5xoKnv9XqtcmrU7dwZC3tTmpzpFuQc9KRSgQVnuxNKsgmdMln7WjFdUdjOKdg6Byj6Y5KSih2o5Pj71gH9D1DcV6Qly977Tw5eMejBsw)
+
+Note: Source URLs are HTTP redirects; check where they resolve if you need the direct link.

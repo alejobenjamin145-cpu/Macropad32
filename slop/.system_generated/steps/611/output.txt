@@ -1,0 +1,57 @@
+The following changes were made by the replace_file_content tool to: C:\Users\alejo\Desktop\App\app_restyled.py. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -650,12 +650,31 @@
+ 
+         MacroRecorderModal(self, al_capturar)
+ 
+-    def cambiar_perfil(self, nombre_perfil_seleccionado):
+-        if self.editando_nombre:
+-            self.toggle_edicion_nombre()
+-
+-        key_seleccionada = self.obtener_key_por_nombre(nombre_perfil_seleccionado)
++    def sincronizar_todo_con_esp32(self):
++        if self.comm.connected:
++            print("[APP] Sincronizando todos los perfiles con el ESP32...")
++            self.comm.enviar_todos_los_perfiles(
++                self.config_data.get("perfiles", {}),
++                self.config_data.get("perfil_activo", "Perfil 1")
++            )
++            self.comm.enviar_web_buttons(self.config_data.get("web_buttons", []))
++
++    def _al_cambiar_perfil_desde_esp32(self, idx_str, nombre_perfil=""):
++        target_key = f"Perfil {idx_str}"
++        if target_key not in self.config_data.get("perfiles", {}):
++            target_key = f"p{idx_str}"
++        if target_key in self.config_data.get("perfiles", {}):
++            self.after(0, lambda k=target_key: self.cambiar_perfil_por_key(k, sync_esp=False))
++
++    def cambiar_perfil_por_key(self, key_seleccionada, sync_esp=True):
++        if self.editando_nombre:
++            self.toggle_edicion_nombre()
++
+         self.config_data["perfil_activo"] = key_seleccionada
++        nombre_display = self.config_data["perfiles"][key_seleccionada]["nombre"]
++        self.lbl_nombre_perfil.configure(text=nombre_display)
++        if hasattr(self, "combo_perfiles"):
++            self.combo_perfiles.set(nombre_display)
+ 
+         for clave_btn, entry in self.entries_botones.items():
+             datos_btn = self.config_data["perfiles"][key_seleccionada]["botones"][clave_btn]
+@@ -670,6 +670,14 @@
+             self.btns_modo[clave_btn]["current_mode"] = modo
+             self.actualizar_aspecto_boton_modo(clave_btn)
+ 
++        if sync_esp and self.comm.connected:
++            slot = key_seleccionada.replace("Perfil ", "").replace("p", "").strip()
++            self.comm.enviar_trama(f"SET_PROFILE:{slot}")
++
++    def cambiar_perfil(self, nombre_perfil_seleccionado):
++        key_seleccionada = self.obtener_key_por_nombre(nombre_perfil_seleccionado)
++        self.cambiar_perfil_por_key(key_seleccionada, sync_esp=True)
++
+     def aplicar_cambios(self):
+         if self.editando_nombre:
+             self.toggle_edicion_nombre()
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

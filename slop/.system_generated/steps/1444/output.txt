@@ -1,0 +1,21 @@
+Command exited with code 0.
+
+Command output:
+
+Users\alejo\Desktop\App\comm.py:39:UART_SERVICE_UUID = uuid.UUID("6e400001-b5a3-f393-e0a9-e50e24dcca9e")
+Users\alejo\Desktop\App\comm.py:40:UART_RX_CHAR_UUID = "6e400002-b5a3-f393-e0a9-e50e24dcca9e"  # PC escribe al ESP32
+Users\alejo\Desktop\App\comm.py:41:UART_TX_CHAR_UUID = "6e400003-b5a3-f393-e0a9-e50e24dcca9e"  # ESP32 notifica a PC
+Users\alejo\Desktop\App\comm.py:77:        "PLAY": 0xB3,
+Users\alejo\Desktop\App\comm.py:78:        "PLAY_PAUSE": 0xB3,
+Users\alejo\Desktop\App\comm.py:81:        "PREV": 0xB1,
+Users\alejo\Desktop\App\comm.py:82:        "SCAN_PREVIOUS": 0xB1,
+Users\alejo\Desktop\App\comm.py:83:        "SCAN_PREV": 0xB1,
+Users\alejo\Desktop\App\comm.py:438:        PERFIL:<id_slot>:<nombre>:<B1_macro>:<B1_modo>,<B2_macro>:<B2_modo>,...
+Users\alejo\Desktop\App\comm.py:446:        b1 = format_btn("B1")
+Users\alejo\Desktop\App\comm.py:447:        b2 = format_btn("B2")
+Users\alejo\Desktop\App\comm.py:448:        b3 = format_btn("B3")
+Users\alejo\Desktop\App\comm.py:449:        b4 = format_btn("B4")
+Users\alejo\Desktop\App\comm.py:450:        b5 = format_btn("B5")
+Users\alejo\Desktop\App\comm.py:454:        trama = f"PERFIL:{slot}:{nombre}:{b1},{b2},{b3},{b4},{b5}"
+
+

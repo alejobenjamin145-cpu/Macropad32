@@ -1,0 +1,36 @@
+
+The command exited with code 0.
+Output:
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\libraries\LovyanGFX\src\lgfx\v1\touch
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         9/27/2026   9:03 PM                gslx680                                                              
+-a----         9/27/2026   9:03 PM           1173 Touch_CHSC6540.hpp                                                   
+-a----         9/27/2026   9:03 PM           3331 Touch_CHSC6540.inl                                                   
+-a----         9/27/2026   9:03 PM           1557 Touch_CHSC6x.hpp                                                     
+-a----         9/27/2026   9:03 PM           2696 Touch_CHSC6x.inl                                                     
+-a----         9/27/2026   9:03 PM           3976 Touch_CSTxxx.hpp                                                     
+-a----         9/27/2026   9:03 PM          14525 Touch_CSTxxx.inl                                                     
+-a----         9/27/2026   9:03 PM           1465 Touch_FT5x06.hpp                                                     
+-a----         9/27/2026   9:03 PM           5548 Touch_FT5x06.inl                                                     
+-a----         9/27/2026   9:03 PM           2055 Touch_GSLx680.hpp                                                    
+-a----         9/27/2026   9:03 PM           5195 Touch_GSLx680.inl                                                    
+-a----         9/27/2026   9:03 PM           1757 Touch_GT911.hpp                                                      
+-a----         9/27/2026   9:03 PM           6752 Touch_GT911.inl                                                      
+-a----         9/27/2026   9:03 PM           1217 Touch_NS2009.hpp                                                     
+-a----         9/27/2026   9:03 PM           2125 Touch_NS2009.inl                                                     
+-a----         9/27/2026   9:03 PM           1282 Touch_RA8875.hpp                                                     
+-a----         9/27/2026   9:03 PM           3559 Touch_RA8875.inl                                                     
+-a----         9/27/2026   9:03 PM           1414 Touch_STMPE610.hpp                                                   
+-a----         9/27/2026   9:03 PM           9772 Touch_STMPE610.inl                                                   
+-a----         9/27/2026   9:03 PM           1244 Touch_TT21xxx.hpp                                                    
+-a----         9/27/2026   9:03 PM           2621 Touch_TT21xxx.inl                                                    
+-a----         9/27/2026   9:03 PM           1177 Touch_XPT2046.hpp                                                    
+-a----         9/27/2026   9:03 PM           3014 Touch_XPT2046.inl                                                    
+
+
+

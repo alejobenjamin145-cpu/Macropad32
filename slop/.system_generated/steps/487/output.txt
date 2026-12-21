@@ -1,0 +1,13 @@
+The following changes were made by the replace_file_content tool to: C:\Users\alejo\Documents\Arduino\MacroPad32\MacroPad32.ino. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -74,6 +74,7 @@
+             cfg.panel_height = 320;
+             cfg.offset_x = 34;         // Offset para 172x320 en panel de 240
+             cfg.offset_y = 0;
++            cfg.rgb_order = true;       // Orden de color RGB
+             cfg.invert = false;         // Desactivar inversión si se ve en negativo
+             cfg.bus_shared = false;
+             _panel_instance.config(cfg);
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

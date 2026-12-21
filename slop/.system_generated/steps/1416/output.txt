@@ -1,0 +1,44 @@
+The search for ""ESP32-S3-Touch-LCD-1.47" "header" OR "pinout" GPIO waveshare" returned the following summary:
+Here are the key onboard connections, pin mappings, and GPIO allocations for the **Waveshare ESP32-S3-Touch-LCD-1.47** development board (featuring the ESP32-S3R8 chip, a 1.47-inch 172×320 IPS display, JD9853 display driver, and AXS5106L capacitive touch chip)[1]:
+
+### 1. Built-in Display (JD9853 - 4-line SPI) Pinout
+* **MOSI (SDA):** GPIO 45[2]
+* **SCLK (SCK):** GPIO 40[2]
+* **CS (Chip Select):** GPIO 42[2]
+* **DC (Data/Command):** GPIO 41[2]
+* **RST (Reset):** GPIO 39[2]
+* **BL (Backlight):** GPIO 48[2]
+
+### 2. Built-in Capacitive Touch (AXS5106L - I2C) Pinout
+* *Note: The touch controller communicates via I2C, mapped to specific internal/shared pins depending on the exact board revision, typically using standard SCL/SDA lines.*
+
+### 3. Onboard MicroSD Card Slot (SDMMC / SDSPI) Pinout
+* **SD_CMD / DI:** GPIO 15[2]
+* **SD_CLK / SCK:** GPIO 14[2]
+* **SD_D0:** GPIO 16[2]
+* **SD_D1:** GPIO 18[2]
+* **SD_D2:** GPIO 17[2]
+* **SD_D3:** GPIO 21[2]
+
+### 4. Onboard Peripherals & Buttons
+* **Onboard RGB LED (WS2812-style):** GPIO 38[2]
+* **BOOT Button:** GPIO 0[3]
+* **USB Interface (Native USB- njegov):** 
+  * **USB D- (DN):** GPIO 19[4]
+  * **USB D+ (DP):** GPIO 20[4]
+
+---
+
+### Expansion Headers / General GPIOs
+The board breaks out most of the remaining unused ESP32-S3 GPIOs through standard pin headers (often sold as the `-M` variant with pre-soldered black headers)[5] to allow connection to external sensors, I2C devices, or UART modules[1]. 
+
+*For exact layout alignment, double-check the silkscreen markings on the bottom/sides of your physical board revision or download the official **ESP32-S3-Touch-LCD-1.47 Schematic PDF** directly from the [Waveshare Wiki Resource Page](https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.47).*
+
+Sources:
+[1] [electronics-lab.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEkMu7xlqCJvDXQNcJL--vgSmLyIdkFDguhw7Xl0j-2XdQBqJEZKNjiYEkl-dycptB0-of_7KjIvfDrlgFHXPFpn1QdBKWfpMy7QC3SJlCQIehi3xEco2IMevt7wFGzQ06eiGJG09dNs_ss5Vj5uDw8Kbv1tBiHsNUYeWMhmqvQUYMOl5h_d2Rf2k-NgDBH5oQbD5acecBD75jy)
+[2] [waveshare.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEwNfbMuepcjojjgYg0Hva2zfTle9feGzP12ikw56cB0ciyQaeRvR3nLInQ3yzVLzB5wZ1B6A0GS0zkzlKkWXnLYrTdt8-oo5osJJ8mcz2pgfXckVF_4Nk5KrCLd2gmcfoazg==)
+[3] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHHMNB8XWMojYeYC0STjF3cRkIt7mCLi8mq3qml2AUupG2_gGNwF5E-Bsf9ywM1KssShB3AzYV4em2m-ojsMKhzs8aR63HeRqS9dywiW3TvTsxBNtLbSomHUCeplTTE3x8-udY2Nxe820oTDuDEBaAR7Q4qQmpEoiGi5ZTW1fUTYthgh2_S)
+[4] [waveshare.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXIRAKCdn_Q54_Z3OoWR4NAyiHNXGw5Bmfy2XD7tGWD3GGL4ksmHKQeNivKN71j1P1J6UOBukaCAuwJZPfn6L2qmL0_cF4ky52q3UCm6OTHlzzrKVASfBsqnyMXdsRZzBq5FKi)
+[5] [rlx.sk](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFJaiIB9gh6PGUi5tVm7WZFc5hCLeMHiQntX1KMONeVGrd597yr_NBn1ZQgunnhZPDLlo_177GJkEdgaxpkNBi9_RumVnorG-nBG2vXx2CE78b1JL3-DGC4KlmHG9rmVPul7YYjpOLO-fsrZdRvc6OuUCpdyFAx2qtfwzgFyS96Ee1BwCg0QImplkIWytQw3AZjmEX52Jj86JNWHAHVRND15MNve3YTFGKdbGI8t2yq08FXGPl1JXeIPMLPvIyUSdX0vFY80a6P7h1ZiIaZnoM1)
+
+Note: Source URLs are HTTP redirects; check where they resolve if you need the direct link.

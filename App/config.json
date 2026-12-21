@@ -1,0 +1,130 @@
+{
+    "perfil_activo": "Perfil 1",
+    "perfiles": {
+        "Perfil 1": {
+            "nombre": "Trabajo",
+            "botones": {
+                "B1": {
+                    "macro": "CTRL+V",
+                    "mode": "ONCE"
+                },
+                "B2": {
+                    "macro": "SPACE",
+                    "mode": "ONCE"
+                },
+                "B3": {
+                    "macro": "ENTER",
+                    "mode": "ONCE"
+                },
+                "B4": {
+                    "macro": "CTRL+C",
+                    "mode": "ONCE"
+                },
+                "B5": {
+                    "macro": "CTRL+A",
+                    "mode": "ONCE"
+                }
+            }
+        },
+        "Perfil 2": {
+            "nombre": "Multimedia",
+            "botones": {
+                "B1": {
+                    "macro": "PLAY",
+                    "mode": "ONCE"
+                },
+                "B2": {
+                    "macro": "MUTE",
+                    "mode": "ONCE"
+                },
+                "B3": {
+                    "macro": "VOL",
+                    "mode": "ONCE"
+                },
+                "B4": {
+                    "macro": "VOL-",
+                    "mode": "ONCE"
+                },
+                "B5": {
+                    "macro": "PREV",
+                    "mode": "ONCE"
+                }
+            }
+        },
+        "Perfil 3": {
+            "nombre": "videojuegos",
+            "botones": {
+                "B1": {
+                    "macro": "F13",
+                    "mode": "ONCE"
+                },
+                "B2": {
+                    "macro": "F14",
+                    "mode": "ONCE"
+                },
+                "B3": {
+                    "macro": "VOL",
+                    "mode": "LOOP"
+                },
+                "B4": {
+                    "macro": "VOL-",
+                    "mode": "LOOP"
+                },
+                "B5": {
+                    "macro": "PLAY",
+                    "mode": "ONCE"
+                }
+            }
+        },
+        "Perfil 4": {
+            "nombre": "Programacion",
+            "botones": {
+                "B1": {
+                    "macro": "F13",
+                    "mode": "ONCE"
+                },
+                "B2": {
+                    "macro": "F14",
+                    "mode": "ONCE"
+                },
+                "B3": {
+                    "macro": "PLAY",
+                    "mode": "ONCE"
+                },
+                "B4": {
+                    "macro": "ALT+TAB",
+                    "mode": "ONCE"
+                },
+                "B5": {
+                    "macro": "ENTER",
+                    "mode": "ONCE"
+                }
+            }
+        }
+    },
+    "urls": [
+        "https://youtube.com",
+        "https://pornhub.com",
+        "https://twitch.tv",
+        "https://web.whatsapp.com"
+    ],
+    "web_buttons": [
+        {
+            "label": "G",
+            "url": "https://google.com"
+        },
+        {
+            "label": "FUT",
+            "url": "https://www.promiedos.com"
+        },
+        {
+            "label": "IA",
+            "url": "https://gemini.google.com/app"
+        },
+        {
+            "label": "WSP",
+            "url": "https://web.whatsapp.com"
+        }
+    ],
+    "modo_conexion": "USB"
+}

@@ -1,0 +1,3 @@
+A1: No, ahora voy a conectarlos
+A2: (Recommended) Sí, que lo arregle automáticamente
+A3: no tengo tester, igualmente el gpio12 no está expuesto

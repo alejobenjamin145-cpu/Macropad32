@@ -1,0 +1,25 @@
+
+The command exited with code 0.
+Output:
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\libraries
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         5/15/2026   3:14 PM                Adafruit_BusIO                                                       
+d-----        10/11/2026  10:22 PM                Adafruit_GFX_Library                                                 
+d-----        10/11/2026  10:22 PM                Adafruit_SSD1327                                                     
+d-----        10/11/2026   6:51 PM                esp_lcd_touch_axs5106l                                               
+d-----        10/12/2026  12:01 AM                LiquidCrystal                                                        
+d-----         5/16/2026   1:08 PM                LiquidCrystal_I2C                                                    
+d-----        10/12/2026  12:01 AM                LiquidMenu                                                           
+d-----        10/12/2026  12:01 AM                LovyanGFX                                                            
+d-----        10/25/2026   7:58 PM                lvgl                                                                 
+d-----         5/15/2026   3:14 PM                RTClib                                                               
+d-----          5/5/2026   4:35 PM                Time                                                                 
+-a----        10/12/2026   6:00 PM          26536 lv_conf.h                                                            
+
+
+

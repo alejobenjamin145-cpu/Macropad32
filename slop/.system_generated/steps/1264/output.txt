@@ -1,0 +1,32 @@
+Command exited with code 0.
+
+Command output:
+
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:3: *  PROYECTO: MacroPad ESP32-S3 
+Touch LCD 1.47" (Waveshare)
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:6: *  Touch: Capacitivo AXS5106L via 
+I2C
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:36:// 2. CONFIGURACI�N DE HARDWARE DE 
+PANTALLA Y TOUCH (LovyanGFX)
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:37://    Placa: Waveshare 
+ESP32-S3-Touch-LCD-1.47
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:43:    lgfx::Touch_AXS5106L 
+_touch_instance;
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:86:            auto cfg = 
+_touch_instance.config();
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:98:            
+_touch_instance.config(cfg);
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:99:            
+_panel_instance.setTouch(&_touch_instance);
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:314:void 
+my_touchpad_read(lv_indev_drv_t *indev_driver, lv_indev_data_t *data) {
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:315:    uint16_t touchX, touchY;
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:316:    bool touched = 
+lcd.getTouch(&touchX, &touchY);
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:317:    if (!touched) {
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:321:        data->point.x = touchX;
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:322:        data->point.y = touchY;
+Users\alejo\Documents\Arduino\MacroPad32\MacroPad32_rev0.1\MacroPad32_rev0.1.ino:541:    indev_drv.read_cb = 
+my_touchpad_read;
+
+

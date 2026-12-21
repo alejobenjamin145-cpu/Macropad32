@@ -1,0 +1,6 @@
+Command exited with code 0.
+
+Command output:
+Puerto detectado: COM10
+[COMM] Conectado exitosamente al ESP32 por USB en COM10
+Conectado USB: True Puerto: COM10

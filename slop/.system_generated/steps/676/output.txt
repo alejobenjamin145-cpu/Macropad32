@@ -1,0 +1,59 @@
+The search for ""ESP32-NimBLE-Keyboard" github" returned the following summary:
+The repositories matching **`ESP32-NimBLE-Keyboard`** are community-driven modifications of the popular (but older) `ESP32-BLE-Keyboard` library[1]. They replace the heavy default Bluedroid Bluetooth stack with **NimBLE-Arduino** (`h2zero/NimBLE-Arduino`), which significantly reduces memory/flash footprint and leaves room for concurrent stacks like Wi-Fi[2].
+
+The two main variants you will find on GitHub depending on your development environment are:
+
+### 1. Arduino IDE Compatible Version
+* **GitHub Repository:** [`wakwak-koba/ESP32-NimBLE-Keyboard`](https://github.com/wakwak-koba/ESP32-NimBLE-Keyboard)[3]
+* **Use Case:** Designed for the Arduino IDE (and PlatformIO using the Arduino framework)[2][3]. 
+* **Key Features:** Lets you easily turn an ESP32 into a Bluetooth Low Energy (BLE) keyboard[4] that works seamlessly across Windows, Android, and iOS[5] while consuming roughly half the RAM of the original Bluedroid library[5].
+
+### 2. ESP-IDF Compatible Version
+* **GitHub Repository:** [`tenderlove/ESP32-NimBLE-Keyboard`](https://github.com/tenderlove/ESP32-NimBLE-Keyboard)[6]
+* **Use Case:** A fork adapted to be compatible with native ESP-IDF development environments (`idf.py`)[6].
+
+---
+
+### Basic Usage Example (Arduino IDE)
+
+To use `wakwak-koba/ESP32-NimBLE-Keyboard`, ensure you have both the library and `NimBLE-Arduino` installed in your Arduino libraries folder[7]. 
+
+```cpp
+#include <BleKeyboard.h>
+
+// Initialize the BLE Keyboard object with custom Device Name, Manufacturer, and Battery Level
+BleKeyboard bleKeyboard("ESP32 NimBLE Keyboard", "MyESP32", 100);
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println("Starting BLE keyboard...");
+  bleKeyboard.begin();
+}
+
+void loop() {
+  // Check if a device is successfully connected via Bluetooth
+  if (bleKeyboard.isConnected()) {
+    Serial.println("Sending 'Hello world'...");
+    
+    // Type out text
+    bleKeyboard.print("Hello world");
+    
+    // Send a specific media key or keystroke
+    bleKeyboard.write(KEY_MEDIA_VOLUME_UP);
+    
+    // Delay before sending again to avoid spamming
+    delay(5000); 
+  }
+  
+  delay(1000);
+}
+```
+
+Sources:
+[1] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHabuEtCbxq2DnAAYxV7sndLi5lKwqglSHweCWdrTbCXk5MCPs2HzSKiuucUBh9ERVjaagQqy3V9EKHyR2oA48h4DV0bTgKpVESqF5SIxk5kMFj9JqszQhyPHDdspwnuEOwOPVcHA2J)
+[2] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH5jsL4_UvDrB-QA2Th-LQ9Lu7y_zMUeRR5HjhR_hK9KX-vXgaJMN1u4MCgbO3xSp3hxkfDU_sUurTSFmODthhxfaaTib972R8Jw3jmBTdud6VBTKcQGLep5HBRSsorSsIZB-0OCA==)
+[3] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEcMgnDIW9fqZeCMlQTh7jZ5yDDsbdEN3yRFOPaxDG33rghe_Yco19Vna8QUKt0qJaOgqd4HY5m8drN63pPKlOYNhSaitkktCI2pYVkIQ20DjYcfzqxlQ_ikbP21PxQkCNlULFGjVrytlM=)
+[4] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEdzpBGxMkOuzmtDytWx0GMvhBg4Je1DMGsHRNJbkPcsAK2J7JD0BP7pokXsSOvumBALfhRghJ9CQtd8rO2ZfEw-nhoKP-7y-rUsLV423z6bumJO85cvzDkdSzusU1jeWIaLfQL8QAqF-WR)
+[5] [elchika.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGdlM_ymEEuKjDauT3hP_9r7tQndY6rx4C64wosREW9nyPKoOx17ac9sc7876Kvhd0VXXdW2ooPS7c0Y76Yr_KH0Qv0IF1UR9v4M3JN48iLJTA8gVF1F2R1TNUx7EYfdfmghYu3d7jQa2iMtSsAJpz4MmmDOPLI)
+[6] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGdwtlgUgjAwmEWiI-jw1F-ptP4Icwr89hIlw2ofDdmoqHLdjlr-6bMyxvzl3jZtSfzZPdlENo6tMxLa9V5uj8dwMK2nnq8gP1BWAyrnGoNZSDXqt_DAucFurMBdWqTMfGlhpCtBUOkPrw=)
+[7] [lang-ship.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVc7oWmODbQciu55x86-P7HPkX2xzryxiQ43h6E_UFff59sDjp-Ly_IXrw2QFj6BXOojfmjV38bBm1MiDOigB-pyITQbbTjflcepFyf5Hf0Kbk8yInpFg9SHsNSGAmdcVHXeda3A==)

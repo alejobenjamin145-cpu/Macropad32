@@ -1,0 +1,4 @@
+Command exited with code 0.
+
+Command output:
+[('COM7', 'Dispositivo serie USB (COM7)')]

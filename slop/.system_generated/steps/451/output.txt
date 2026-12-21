@@ -1,0 +1,14 @@
+
+The command exited with code 0.
+Output:
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\libraries\LovyanGFX\examples\Advanced\LVGL_PlatformIO\src
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        10/12/2026  12:01 AM          23792 lv_conf.h                                                            
+
+
+

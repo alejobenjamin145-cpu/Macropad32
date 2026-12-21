@@ -1,0 +1,11 @@
+
+The command exited with code 1.
+Output:
+Select-String : No se encuentra ning�n par�metro que coincida con el nombre del par�metro 'Recurse'.
+En l�nea: 1 Car�cter: 108
++ ... Arduino\libraries\lvgl\src\*.h" -Pattern "LV_IMG_CF_INDEXED" -Recurse
++                                                                  ~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Select-String], ParameterBindingException
+    + FullyQualifiedErrorId : NamedParameterNotFound,Microsoft.PowerShell.Commands.SelectStringCommand
+ 
+

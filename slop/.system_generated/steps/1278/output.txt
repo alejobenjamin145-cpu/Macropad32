@@ -1,0 +1,7 @@
+Command exited with code 1.
+
+Command output:
+  File "<string>", line 8
+    print(f'=== STEP {si} ({obj.get(" type\)})
+          ^
+SyntaxError: unterminated string literal (detected at line 8)

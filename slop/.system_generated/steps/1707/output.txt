@@ -1,0 +1,4 @@
+A1: Es raro, una ves aparecieron, pero en los demas inicios no
+A2: en raw 1750 y en real 2400, pero el real no me acuerdo bien
+A3: 4,002V
+A4: No tenia botones conectados, supuse que con el pull up solo servia

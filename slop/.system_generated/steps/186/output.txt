@@ -1,0 +1,20 @@
+The search for "site:github.com waveshare "ESP32-S3-Touch-LCD-1.47"" returned the following summary:
+The Waveshare **ESP32-S3-Touch-LCD-1.47** is a development board featuring an ESP32-S3 microcontroller, a 1.47-inch 172×320 IPS display (JD9853 driver), and an AXS5106L capacitive touch controller[1][2].
+
+Below are several GitHub repositories and discussions that contain code, configurations, or support information for this device:
+
+*   **[brunokeymolen/nn20db-word2vec](https://github.com/brunokeymolen/nn20db-word2vec)**: Includes a full ESP32-S3 IDF application implementation for this specific board, utilizing the display and touch controller with LVGL[2].
+*   **[francescopace/espectre](https://github.com/francescopace/espectre)**: Provides a configuration profile (`examples/espectre-s3-touch-lcd.yaml`) specifically for the Waveshare ESP32-S3 Touch LCD 1.47"[3].
+*   **[dkyazzentwatwa/ESP32_BT_HID](https://github.com/dkyazzentwatwa/ESP32_BT_HID)**: Contains Arduino-based project profiles (specifically `lcd147`) tailored for this board to function as a Bluetooth HID device[4].
+*   **[lovyan03/LovyanGFX Issue #746](https://github.com/lovyan03/LovyanGFX/issues/746)**: A discussion thread regarding driver support and initialization parameters for the display and touch controller[5].
+*   **[lvgl-micropython Issue #387](https://github.com/lvgl-micropython/lvgl_micropython/issues/387)**: Contains configuration snippets and discussion for running MicroPython/LVGL on this hardware[1].
+
+**Hardware Note:** When working with this board, be careful not to confuse it with the non-touch "ESP32-S3-LCD-1.47," as they have different pinouts[6].
+
+Sources:
+[1] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGL4QXUK2nW6ERoTCDsDAjso2XBbenFzbew_3192QtdytgBhgwpMz6ePi2w21gi-hSvRmEa1wPfPp6UeMeZO6_LtpV7CW5t2e-1_3oO0E4gx0vOQ9K1sL_h3hzFDziZEF-nu6oYL-S-BDuZxFMq1cLxxkmSwlQ=)
+[2] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXInHscCvzgNu11uJb4Ia5qiq3nenJFk7BZMqCoZvd4Kk7bg5ybJHnT2mL3qbDQzcMdtaCmHa7Rb-wumYoHTgbea3q3nEnAADDYCuXzaA3ib7xdpltZQHaVozYnMm2JBWXlXVj7bI=)
+[3] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFZK3PcDETmul1Gr-fRnCGJ58jjedXTAoYc_JkW4iXNcSlnAkCSg3kDKwN0Xttn77uhmSR0hHMly015Les5HDnMmMNmfy2lXbdhDi9Dk4B2PQuxPcJhOZRX7PpT-EmL-3jH244iZBUmRQ==)
+[4] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFHhduggOYRePovweam6rWozAoYi9bC7AeHBrgEVjHik8Hhi2HkLFaohYrRz7rf4xk_elk2B87lr5bWSebXQSPy3ySfrIgTxjBdFCiuOMTAi7MTOIQWz0-6rHwAUxdwtv6PTLJ2)
+[5] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGtPHhT1Dys8hQ3mE2nsUQyLXDWqXU6fh7MQ99SHeLGJ92aXz8EoK2O3OOm_rVKloV2WaNnv45IO1bFtFhg_5uqfWzNr4EkCTM22KjBT7Z7K4hFpq1Ui06LQjSPIQrHBxWauBolUHo=)
+[6] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhuiCH2MEUBIgK-IP3Jt97hT285TmAVbUARD7JvFAd1PYi2QbphdK-eNAaLon0wFr-ruNE0BCiy8-wcx63dtVYY0-FwifprciaAGlQIusz4GKJGlQI0blgElD0IO1-mHx5q_Dx-TUOLyIqzEXOkxTP8Jw=)

@@ -1,0 +1,12 @@
+Command exited with code 0.
+
+Command output:
+
+   Id ProcessName                   CPU
+   -- -----------                   ---
+ 8716 arduino-cli            270.359375
+19000 arduino-cli             20.046875
+26476 xtensa-esp32s3-elf-g++    0.03125
+22288 xtensa-esp-elf-g++        0.03125
+
+

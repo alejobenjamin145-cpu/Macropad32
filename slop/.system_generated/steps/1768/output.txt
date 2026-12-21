@@ -1,0 +1,19 @@
+Command exited with code 1.
+
+Command output:
+Get-ChildItem : Acceso denegado
+En línea: 1 Carácter: 300
++ ... } catch {}; Get-ChildItem -Path "C:\Users\alejo\Desktop\App" -Filter  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (C:\Users\alejo\Desktop\App:String) [Get-ChildItem], UnauthorizedAcces 
+   sException
+    + FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+Get-ChildItem : No se encuentra la ruta de acceso 'C:\Users\alejo\Desktop\App' porque no existe.
+En línea: 1 Carácter: 300
++ ... } catch {}; Get-ChildItem -Path "C:\Users\alejo\Desktop\App" -Filter  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\alejo\Desktop\App:String) [Get-ChildItem], ItemNotFoundExcepti 
+   on
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 

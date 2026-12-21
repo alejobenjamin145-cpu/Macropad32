@@ -1,0 +1,51 @@
+The search for ""ESP32-BLE-Keyboard" github" returned the following summary:
+The most popular and widely used GitHub repository for turning an ESP32 into a Bluetooth Low Energy (BLE) keyboard is **`T-vK/ESP32-BLE-Keyboard`**[1][2]. 
+
+You can access it directly here:
+👉 **[GitHub - T-vK/ESP32-BLE-Keyboard](https://github.com/T-vK/ESP32-BLE-Keyboard)**[1]
+
+### Key Features of the Library:
+* **Bluetooth HID Keyboard:** Emulates a standard HID keyboard once paired with a computer, smartphone, or tablet[2].
+* **Text & Character Sending:** Send full text strings or individual keypresses (`bleKeyboard.print("Hello World!")`)[2].
+* **Modifier Support:** Easily use modifier keys like `CTRL`, `ALT`, `SHIFT`, and `GUI` (Windows/Command key)[2].
+* **Multimedia Keys:** Supports media control keys (e.g., volume up/down, play/pause)[2].
+* **Arduino IDE Compatible:** Can be easily installed and compiled using the Arduino IDE[1].
+
+### Quick Code Example:
+```cpp
+#include <BleKeyboard.h>
+
+BleKeyboard bleKeyboard;
+
+void setup() {
+  Serial.begin(115200);
+  bleKeyboard.begin();
+}
+
+void loop() {
+  if (bleKeyboard.isConnected()) {
+    Serial.println("Sending text...");
+    bleKeyboard.print("Hello World!");
+    
+    // Example of pressing a key combination (e.g., Ctrl+Alt+Del or custom shortcut)
+    // bleKeyboard.press(KEY_LEFT_CTRL);
+    // bleKeyboard.press('v');
+    // delay(100);
+    // bleKeyboard.releaseAll();
+    
+    delay(5000);
+  }
+}
+```
+
+### Alternative / Forked Options:
+Depending on your exact hardware or memory needs, you might also look into related forks:
+* **NimBLE-based versions** (like `ESP32-NimBLE-Keyboard`): Use the lower-memory and faster NimBLE stack instead of the default Bluedroid stack[3][4].
+* **Combo libraries** (like `ESP32-BLE-Combo`): Allow the ESP32 to act as a **Keyboard and Mouse** simultaneously[5].
+
+Sources:
+[1] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF-BlSNVZEx9IG-9_VXE_wmKMp4KHsDQHECbdayFCyqbnVMmAcr2rgYaSTIJOdsrmuQ8_SJE-1YCrRaiznIHE2avpaJLCOqE4z5wAoeNX6RY-h4yCN3ejOPUkyBvNSjR1s=)
+[2] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGReJvOgGk4tpU-AfBJC4MzlPLmybwsHnPGgCp038on_9_TtCoo3dF4ooAjCACTGZrHV97V1EcP5lGG-8KP2MyfC5m5ZpI71PHG0Ke_ga6mBUu7OezY618YIHRmhNuwNDOhSb2oHw==)
+[3] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEn4Qh1Djh70i6JCrlPGFeLLLw9H6eggUkqDU_01p9P3yVYqmCbzwial9aGkM2GdPHr0vDs4UpAUzHug5JfQheBdAGNHV4ewUFhV6JcsY5Ju6SDkD-e6C0wYk5Q8flu14TDl6i34_M=)
+[4] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHbTNjJLc9du8NzTXmnwRcDPECkG3WhZ8Jeh9vkBsU3OjvbVCLcojTSbh8BRgtd8EFYTHSMI-bd1NW7W0bVaKSkpVDPw6puIEaTvkTOtAgpVuT8HVOs-eQMe5_mPbji9iE9rQS6XE0PDBz1)
+[5] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFMuojXRI2sMt_TrcoKIEzildeWTjWzLnLWkNVQpPXXG2tmkrC8QcgnoZjS8wJwmLe4w2r9Sf_C6Su3nUsJmZWBXiKTp1ChMV0aHpUU6sI5N20Io0LwYMFhY8i1CjMv69eQH84=)

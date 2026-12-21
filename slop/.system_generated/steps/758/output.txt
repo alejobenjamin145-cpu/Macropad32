@@ -1,0 +1,61 @@
+
+The command exited with code 0.
+Output:
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\libraries\ESP32BLECombo
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        10/25/2026   8:58 PM                examples                                                             
+d-----        10/25/2026   8:58 PM                src                                                                  
+-a----        10/25/2026   8:58 PM            515 library.properties                                                   
+-a----        10/25/2026   8:58 PM           1064 LICENSE                                                              
+-a----        10/25/2026   8:58 PM           2638 README.md                                                            
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\libraries\ESP32BLECombo\examples
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        10/25/2026   8:58 PM                ComboSerialDemo                                                      
+d-----        10/25/2026   8:58 PM                GamepadDemo                                                          
+d-----        10/25/2026   8:58 PM                UserSerialComboExample                                               
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\libraries\ESP32BLECombo\examples\ComboSerialDemo
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        10/25/2026   8:58 PM           2335 ComboSerialDemo.ino                                                  
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\libraries\ESP32BLECombo\examples\GamepadDemo
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        10/25/2026   8:58 PM           1399 GamepadDemo.ino                                                      
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\libraries\ESP32BLECombo\examples\UserSerialComboExample
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        10/25/2026   8:58 PM           3686 UserSerialComboExample.ino                                           
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\libraries\ESP32BLECombo\src
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        10/25/2026   8:58 PM          19914 ESP32BLECombo.cpp                                                    
+-a----        10/25/2026   8:58 PM           5299 ESP32BLECombo.h                                                      
+
+
+

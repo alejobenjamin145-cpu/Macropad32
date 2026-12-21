@@ -1,0 +1,16 @@
+Command exited with code 0.
+
+Command output:
+
+Users\alejo\Desktop\App\comm.py:114:        # Callbacks
+Users\alejo\Desktop\App\comm.py:129:                print(f"[COMM] Error callback estado: {e}")
+Users\alejo\Desktop\App\comm.py:234:                self.procesar_linea(linea, origen="USB")
+Users\alejo\Desktop\App\comm.py:353:                    self.procesar_linea(linea, origen="BLE")
+Users\alejo\Desktop\App\comm.py:370:    def procesar_linea(self, linea, origen="COMM"):
+Users\alejo\Desktop\App\comm.py:374:        if linea.startswith("CMD:OPEN_URL:"):
+Users\alejo\Desktop\App\comm.py:380:        elif linea.startswith("CMD:SET_VOL:"):
+Users\alejo\Desktop\App\comm.py:388:        elif linea.startswith("CMD:PC_BRIGHTNESS:"):
+Users\alejo\Desktop\App\comm.py:396:        elif linea.startswith("CMD:MEDIA:"):
+Users\alejo\Desktop\App\comm.py:401:        elif linea.startswith("CMD:PROFILE_CHANGED:"):
+
+

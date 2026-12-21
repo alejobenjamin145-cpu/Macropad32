@@ -1,0 +1,15 @@
+
+The command exited with code 0.
+Output:
+
+  app_restyled.py:706:        self.guardar_configuracion()
+  app_restyled.py:707:
+  app_restyled.py:708:        # 4. Transmitir Perfil, URLs y Etiquetas al ESP32
+> app_restyled.py:709:        self.comm.enviar_perfil(key_activa, self.config_data["perfiles"][key_activa]["botones"], 
+nombre_perfil)
+  app_restyled.py:710:        self.comm.enviar_web_buttons(lista_web)
+  app_restyled.py:711:
+  app_restyled.py:712:    def actualizar_metricas(self):
+
+
+

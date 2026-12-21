@@ -1,0 +1,5 @@
+
+The command exited with code 0.
+Output:
+(self, address: str, name: Optional[str], details: Any, **kwargs: Any)
+

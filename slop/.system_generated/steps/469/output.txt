@@ -1,0 +1,27 @@
+The following changes were made by the replace_file_content tool to: C:\Users\alejo\Documents\Arduino\MacroPad32\src\ui\ui_ScreenMain.c. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -170,8 +170,8 @@
+     lv_bar_set_start_value(ui_percent_ram, 0, LV_ANIM_OFF);
+     lv_obj_set_width(ui_percent_ram, 150);
+     lv_obj_set_height(ui_percent_ram, 20);
+-    lv_obj_set_x(ui_percent_ram, 232);
+-    lv_obj_set_y(ui_percent_ram, 4);
++    lv_obj_set_x(ui_percent_ram, 82);
++    lv_obj_set_y(ui_percent_ram, -15);
+     lv_obj_set_align(ui_percent_ram, LV_ALIGN_CENTER);
+     lv_obj_set_style_bg_color(ui_percent_ram, lv_color_hex(0x6191A7), LV_PART_MAIN | LV_STATE_DEFAULT);
+     lv_obj_set_style_bg_opa(ui_percent_ram, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+@@ -190,8 +190,8 @@
+     ui_Label7 = lv_label_create(ui_ScreenMain);
+     lv_obj_set_width(ui_Label7, 96);
+     lv_obj_set_height(ui_Label7, 23);
+-    lv_obj_set_x(ui_Label7, 133);
+-    lv_obj_set_y(ui_Label7, 9);
++    lv_obj_set_x(ui_Label7, 110);
++    lv_obj_set_y(ui_Label7, 10);
+     lv_obj_set_align(ui_Label7, LV_ALIGN_CENTER);
+     lv_label_set_text(ui_Label7, "RAM%");
+     lv_obj_set_style_text_color(ui_Label7, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

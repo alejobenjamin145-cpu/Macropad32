@@ -1,0 +1,41 @@
+The following changes were made by the replace_file_content tool to: C:\Users\alejo\Documents\Arduino\MacroPad32\src\ui\ui_ScreenMedia.c. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -56,10 +56,7 @@
+     lv_event_code_t event_code = lv_event_get_code(e);
+ 
+     if(event_code == LV_EVENT_CLICKED) {
+-        animacionbase_Animation(ui_Perfil_activo, 0);
+-    }
+-    if(event_code == LV_EVENT_CLICKED) {
+-        BtnPerf1_clicked(e);
++        BtnBack_clicked(e);
+     }
+ }
+ 
+@@ -67,10 +67,7 @@
+     lv_event_code_t event_code = lv_event_get_code(e);
+ 
+     if(event_code == LV_EVENT_CLICKED) {
+-        BtnPerf2_clicked(e);
+-    }
+-    if(event_code == LV_EVENT_CLICKED) {
+-        animacionbase_Animation(ui_Perfil_activo, 0);
++        BtnNext_clicked(e);
+     }
+ }
+ 
+@@ -78,10 +78,7 @@
+     lv_event_code_t event_code = lv_event_get_code(e);
+ 
+     if(event_code == LV_EVENT_CLICKED) {
+-        BtnPerf2_clicked(e);
+-    }
+-    if(event_code == LV_EVENT_CLICKED) {
+-        animacionbase_Animation(ui_Perfil_activo, 0);
++        BtnPlay_clicked(e);
+     }
+ }
+ 
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

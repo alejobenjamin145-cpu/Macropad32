@@ -1,0 +1,10 @@
+Command exited with code 0.
+
+Command output:
+
+   Id ProcessName              
+   -- -----------              
+29124 xtensa-esp32s3-elf-gcc-ar
+ 6608 xtensa-esp-elf-gcc-ar    
+
+

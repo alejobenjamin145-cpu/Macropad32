@@ -1,0 +1,29 @@
+
+The command exited with code 0.
+Output:
+
+Name                                                                      LastWriteTime        
+----                                                                      -------------        
+proyecto_gadjet_gemini_28-9.pdf                                           9/28/2026 12:17:38 AM
+Antigravity-x64.exe                                                       9/28/2026 12:05:16 AM
+TIMBERSITO-I_O rev0.2.pdsprj.HPPAVILIONAERO1.alejo.workspace              9/22/2026 1:49:17 PM 
+Tiny_Whoop_GO_V6.36.msi                                                   9/20/2026 12:42:46 PM
+SquareLine_Studio_Windows_v1_6_2.zip                                      9/15/2026 12:08:48 AM
+TIMBERSITO-I_O rev0.2.pdsprj                                              9/13/2026 3:46:39 PM 
+WhatsApp Video 2026-09-08 at 18.58.43.mp4                                 9/8/2026 7:03:20 PM  
+proyecto_gadjet_gemini.pdf                                                8/20/2026 7:20:41 PM 
+ESP32 Teclado Bluetooth con OLED.pdf                                      8/20/2026 7:20:23 PM 
+Yo, el pensamiento de Marx y el dinero. - Diego Ruzzarin (360p, h264).mp4 8/14/2026 9:00:01 PM 
+An�lisis de canci�n_ Es �pico - Canserbero.mp4                            8/14/2026 8:59:22 PM 
+El peor Mundial del mundo (mundial) - MIGALA (720p, h264).mp4             8/14/2026 8:56:53 PM 
+�De qu� trata la vida_.mp4                                                8/14/2026 8:51:28 PM 
+Imagina que tienes dos vacas....mp4                                       8/14/2026 8:47:50 PM 
+Project Backups                                                           7/12/2026 9:03:31 PM 
+PCB2 (1).pdsprj                                                           7/12/2026 8:53:19 PM 
+PCB2.pdsprj.HPPAVILIONAERO1.alejo.workspace                               7/12/2026 7:20:47 PM 
+PCB2.pdsprj                                                               7/12/2026 6:49:51 PM 
+PCB2.pdsprj (2).zip                                                       7/12/2026 6:10:35 PM 
+PCB2.pdsprj (1).zip                                                       7/12/2026 6:07:25 PM 
+
+
+

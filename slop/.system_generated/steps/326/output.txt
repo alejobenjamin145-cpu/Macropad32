@@ -1,0 +1,144 @@
+
+The command exited with code 0.
+Output:
+<truncated 1 lines>
+d-----        10/11/2026   3:13 PM                ui                                                                   
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV0.1
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         5/16/2026   7:09 PM                build                                                                
+-a----         5/26/2026   2:42 PM           4624 MENU_TIMBRE_REV0.1.ino                                               
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV0.1\build
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         5/16/2026   7:09 PM                arduino.avr.uno                                                      
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV0.2
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         5/18/2026   9:41 PM                build                                                                
+-a----          6/2/2026   1:29 PM           6822 MENU_TIMBRE_REV0.2.ino                                               
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV0.2\build
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         5/18/2026   9:41 PM                arduino.avr.uno                                                      
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV0.2.2
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----          6/2/2026   1:54 PM                build                                                                
+-a----          6/9/2026   4:44 PM          13782 MENU_TIMBRE_REV0.2.2.ino                                             
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV0.2.2\build
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----          6/2/2026   1:54 PM                arduino.avr.uno                                                      
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV0.2.3
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----          6/9/2026   7:01 PM                build                                                                
+-a----         6/16/2026   4:04 PM          12093 MENU_TIMBRE_REV0.2.3.ino                                             
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV0.2.3\build
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         6/16/2026   4:11 PM                arduino.avr.uno                                                      
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV0.3
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         6/16/2026   4:11 PM                build                                                                
+-a----         6/16/2026   4:44 PM          12871 MENU_TIMBRE_REV0.3.ino                                               
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV0.3\build
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         6/16/2026   4:11 PM                arduino.avr.uno                                                      
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV0.3.2
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         6/23/2026  11:40 AM                build                                                                
+-a----          7/7/2026   9:55 PM          14034 MENU_TIMBRE_REV0.3.2.ino                                             
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV0.3.2\build
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         6/23/2026  11:40 AM                arduino.avr.uno                                                      
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV1.0
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----          7/8/2026   3:31 PM                build                                                                
+-a----        10/11/2026   5:16 PM          18527 MENU_TIMBRE_REV1.0.ino                                               
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MENU_TIMBRE_REV1.0\build
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----          7/8/2026   3:31 PM                arduino.avr.uno                                                      
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\RTC_scanner
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         5/18/2026   8:31 PM                build                                                                
+-a----         5/19/2026   4:40 PM            912 RTC_scanner.ino                                                      
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\RTC_scanner\build
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         5/18/2026   8:31 PM                arduino.avr.uno                                                      
+
+
+

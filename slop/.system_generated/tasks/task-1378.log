@@ -1,0 +1,36 @@
+¡Casi todo está **impecable**! Seleccionar el perfil específico de **Waveshare ESP32-S3-LCD-1.47** fue una excelente decisión porque ya configura automáticamente la memoria PSRAM en modo OPI de 8MB y el mapeo de pines.
+
+Sin embargo, hay **UN solo ajuste crítico** que debés cambiar para que compile y funcione la emulación de teclado:
+
+---
+
+### ⚠️ El cambio fundamental a realizar:
+
+Cambiar la opción **`USB Mode`**:
+* **Actualmente tenés:** `"Hardware CDC and JTAG"`
+* **Debés cambiarlo a:** 👉 **`"USB-OTG (TinyUSB)"`**
+
+> **¿Por qué este cambio es obligatorio?**
+> Con *Hardware CDC and JTAG*, el ESP32 desactiva la librería interna TinyUSB. Como tu Macropad emula un **teclado físico real** y **controles multimedia** (`USBHIDKeyboard` y `USBHIDConsumerControl`), necesita imperativamente estar en modo **USB-OTG (TinyUSB)**. Al combinarlo con **USB CDC On Boot: Enabled**, la PC reconocerá al mismo tiempo el teclado y el puerto Serie COM.
+
+---
+
+### 📋 Resumen del chequeo de tus opciones:
+
+| Parámetro | Tu valor actual | Estado |
+| :--- | :--- | :---: |
+| **Placa** | `Waveshare ESP32-S3-LCD-1.47` |  **Perfecto** |
+| **USB CDC On Boot** | `"Enabled"` |  **Correcto** (Permite ver el Serial por USB) |
+| **USB Mode** | `"Hardware CDC and JTAG"` | ⚠️ **Cambiar a `"USB-OTG (TinyUSB)"`** |
+| **PSRAM** | `"Enabled"` |  **Perfecto** (Usa los 8MB OPI de tu S3R8) |
+| **Partition Scheme**| `"16M Flash (3MB APP/9.9MB FATFS)"` |  **Excelente** (Espacio de sobra para LVGL) |
+| **Flash Mode** | `"QIO 80MHz"` |  **Correcto** |
+| **Upload Speed** | `"921600"` |  **Correcto** |
+
+---
+
+### 🔌 Último detalle:
+En la esquina inferior derecha aparece `[not connected]`:
+1. Asegurate de conectar el ESP32 a la PC con un **cable USB-C de datos** (algunos cables baratos son solo de carga).
+2. Andá a **Tools > Port** y seleccioná el puerto COM asignado a la placa.
+3. ¡Dale al botón de **Subir (Upload)**!

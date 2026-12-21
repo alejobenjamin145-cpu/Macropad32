@@ -1,0 +1,7 @@
+
+The command exited with code 0.
+Output:
+Creando BLEDevice con direccion: A4:CB:8F:DA:E9:31...
+Conectando con BleakClient...
+Error: 
+

@@ -1,0 +1,260 @@
+Command exited with code 0.
+
+Command output:
+=== STEP 1133 ===
+edit_file C:\Users\alejo\Documents\Arduino\MacroPad32\MacroPad32.ino
+TARGET: #include <Arduino.h>
+#define LGFX_USE_V1
+REPL: #include <Arduino.h>
+#include "soc/soc.h"
+#include "soc/rtc_cntl_reg.h"
+#define LGFX_USE_V1
+=== STEP 1135 ===
+edit_file C:\Users\alejo\Documents\Arduino\MacroPad32\MacroPad32.ino
+TARGET: void enviarTramaPC(const String& trama) {
+    Serial.println(trama);
+    if (pTxCharacteristic != nullptr && bleKeyboard.isConnected()) {
+        pTxCharacteristic->setValue((uint8_t*)trama.c_str(), trama.length());
+        pTxCharacteristic->notify();
+    }
+}
+REPL: void enviarTramaPC(const String& trama) {
+    Serial.println(trama);
+    if (pTxCharacteristic != nullptr && bleKeyboard.isConnected()) {
+        String msg = trama.endsWith("\n") ? trama : (trama + "\n");
+        pTxCharacteristic->setValue((uint8_t*)msg.c_str(), msg.length());
+        pTxCharacteristic->notify();
+    }
+}
+=== STEP 1139 ===
+edit_file C:\Users\alejo\Documents\Arduino\MacroPad32\MacroPad32.ino
+TARGET: void setup() {
+    delay(500);
+    Serial.begin(115200);
+
+    cargarPerfilesNVS();
+
+    for (int i = 0; i < 4; i++) {
+        pinMode(PINES_SWITCHES[i], INPUT_PULLUP);
+    }
+
+    Keyboard.begin();
+    ConsumerControl.begin();
+    USB.begin();
+
+    // Inicializar Bluetooth Low Energy (HID Keyboard/Consumer + Serial UART)
+    bleKeyboard.begin();
+
+    NimBLEServer* pServer = NimBLEDevice::getServer();
+    if (pServer) {
+        NimBLEService* pUartService = pServer->createService(UART_SERVICE_UUID);
+        pTxCharacteristic = pUartService->createCharacteristic(
+            UART_TX_CHARACTERISTIC_UUID,
+            NIMBLE_PROPERTY::NOTIFY
+        );
+        NimBLECharacteristic* pRxCharacteristic = pUartService->createCharacteristic(
+            UART_RX_CHARACTERISTIC_UUID,
+            NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR
+        );
+        pRxCharacteristic->setCallbacks(new BleUartCallbacks());
+        pUartService->start();
+
+        NimBLEAdvertising* pAdvertising = pServer->getAdvertising();
+        pAdvertising->addServiceUUID(UART_SERVICE_UUID);
+        pAdvertising->start();
+    }
+    Serial.println("[BLE] Bluetooth HID y UART inicializados.");
+REPL: void setup() {
+    WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0); // Desactivar detector de brownout para fuentes USB inestables
+    delay(500);
+    Serial.begin(115200);
+
+    cargarPerfilesNVS();
+
+    for (int i = 0; i < 4; i++) {
+        pinMode(PINES_SWITCHES[i], INPUT_PULLUP);
+    }
+
+    Keyboard.begin();
+    ConsumerControl.begin();
+    USB.begin();
+
+    // Inicializar Bluetooth Low Energy (HID Keyboard/Consumer + Serial UART)
+    bleKeyboard.begin();
+
+    NimBLEServer* pServer = NimBLEDevice::getServer();
+    if (pServer) {
+        NimBLEAdvertising* pAdvertising = pServer->getAdvertising();
+        pAdvertising->stop();
+
+        NimBLEService* pUartService = pServer->createService(UART_SERVICE_UUID);
+        pTxCharacteristic = pUartService->createCharacteristic(
+            UART_TX_CHARACTERISTIC_UUID,
+            NIMBLE_PROPERTY::NOTIFY
+        );
+        pTxCharacteristic->createDescriptor("2902", NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::WRITE);
+
+        NimBLECharacteristic* pRxCharacteristic = pUartService->createCharacteristic(
+            UART_RX_CHARACTERISTIC_UUID,
+            NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR
+        );
+        pRxCharacteristic->setCallbacks(new BleUartCallbacks());
+        pUartService->start();
+
+        pAdvertising->addServiceUUID(UART_SERVICE_UUID);
+        pAdvertising->start();
+    }
+    Serial.println("[BLE] Bluetooth HID y UART inicializados con descriptor 2902.");
+=== STEP 1182 ===
+edit_file C:\Users\alejo\Documents\Arduino\MacroPad32\MacroPad32.ino
+TARGET: void setup() {
+    WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0); // Desactivar detector de brownout para fuentes USB inestables
+    delay(500);
+    Serial.begin(115200);
+
+    cargarPerfilesNVS();
+
+    for (int i = 0; i < 4; i++) {
+        pinMode(PINES_SWITCHES[i], INPUT_PULLUP);
+    }
+
+    Keyboard.begin();
+    ConsumerControl.begin();
+    USB.begin();
+
+    // Inicializar Bluetooth Low Energy (HID Keyboard/Consumer + Serial UART)
+    bleKeyboard.begin();
+
+    NimBLEServer* pServer = NimBLEDevice::getServer();
+    if (pServer) {
+        NimBLEAdvertising* pAdvertising = pServer->getAdvertising();
+        pAdvertising->stop();
+
+        NimBLEService* pUartService = pServer->createService(UART_SERVICE_UUID);
+        pTxCharacteristic = pUartService->createCharacteristic(
+            UART_TX_CHARACTERISTIC_UUID,
+            NIMBLE_PROPERTY::NOTIFY
+        );
+        pTxCharacteristic->createDescriptor("2902", NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::WRITE);
+
+        NimBLECharacteristic* pRxCharacteristic = pUartService->createCharacteristic(
+            UART_RX_CHARACTERISTIC_UUID,
+            NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR
+        );
+        pRxCharacteristic->setCallbacks(new BleUartCallbacks());
+        pUartService->start();
+
+        pAdvertising->addServiceUUID(UART_SERVICE_UUID);
+        pAdvertising->start();
+    }
+    Serial.println("[BLE] Bluetooth HID y UART inicializados con descriptor 2902.");
+
+    // Inicializar Display LovyanGFX
+    lcd.init();
+    lcd.setRotation(2); // Orientaci�n horizontal derecha (180� no-espejada)
+    lcd.setBrightness(255);
+
+    // Inicializar Touch AXS5106L (Driver Oficial Waveshare v�a Wire)
+    Wire.begin(TOUCH_I2C_SDA, TOUCH_I2C_SCL);
+    bsp_touch_init(&Wire, TOUCH_RST, TOUCH_INT, 1 /* rotacion 3 para coincidir con LCD 7 */, screenWidth, screenHeight);
+
+    // Inicializar motor LVGL
+    lv_init();
+    lcd.setColorDepth(16);
+    lv_disp_draw_buf_init(&draw_buf, buf, NULL, screenWidth * 10);
+
+    static lv_disp_drv_t disp_drv;
+    lv_disp_drv_init(&disp_drv);
+    disp_drv.hor_res = screenWidth;
+    disp_drv.ver_res = screenHeight;
+    disp_drv.flush_cb = my_disp_flush;
+    disp_drv.draw_buf = &draw_buf;
+    lv_disp_drv_register(&disp_drv);
+
+    static lv_indev_drv_t indev_drv;
+    lv_indev_drv_init(&indev_drv);
+    indev_drv.type = LV_INDEV_TYPE_POINTER;
+    indev_drv.read_cb = my_touchpad_read;
+    lv_indev_drv_register(&indev_drv);
+
+    // Cargar UI
+    ui_init();
+    actualizarTextoPerfilUI();
+    actualizarLabelsWebUI();
+
+    Serial.println(">> MacroPad ESP32-S3 Listo (4 Perfiles + Web Labels + NVS + Touch AXS5106L) <<");
+}
+REPL: void setup() {
+    WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0); // Desactivar detector de brownout para fuentes USB inestables
+    delay(200);
+    Serial.begin(115200);
+
+    // 1. Inicializar Display LovyanGFX y Encender Backlight INMEDIATAMENTE
+    lcd.init();
+    lcd.setRotation(2); // Orientaci�n horizontal derecha (180� no-espejada)
+    lcd.setBrightness(255);
+
+    // 2. Inicializar Touch AXS5106L (Driver Oficial Waveshare v�a Wire)
+    Wire.begin(TOUCH_I2C_SDA, TOUCH_I2C_SCL);
+    bsp_touch_init(&Wire, TOUCH_RST, TOUCH_INT, 1 /* rotacion 3 para coincidir con LCD 7 */, screenWidth, screenHeight);
+
+    // 3. Inicializar motor LVGL y Pantalla UI
+    lv_init();
+    lcd.setColorDepth(16);
+    lv_disp_draw_buf_init(&draw_buf, buf, NULL, screenWidth * 10);
+
+    static lv_disp_drv_t disp_drv;
+    lv_disp_drv_init(&disp_drv);
+    disp_drv.hor_res = screenWidth;
+    disp_drv.ver_res = screenHeight;
+    disp_drv.flush_cb = my_disp_flush;
+    disp_drv.draw_buf = &draw_buf;
+    lv_disp_drv_register(&disp_drv);
+
+    static lv_indev_drv_t indev_drv;
+    lv_indev_drv_init(&indev_drv);
+    indev_drv.type = LV_INDEV_TYPE_POINTER;
+    indev_drv.read_cb = my_touchpad_read;
+    lv_indev_drv_register(&indev_drv);
+
+    // Cargar NVS y GUI
+    cargarPerfilesNVS();
+    ui_init();
+    actualizarTextoPerfilUI();
+    actualizarLabelsWebUI();
+
+    // 4. Configurar Switches F�sicos
+    for (int i = 0; i < 4; i++) {
+        pinMode(PINES_SWITCHES[i], INPUT_PULLUP);
+    }
+
+    // 5. Inicializar USB HID
+    Keyboard.begin();
+    ConsumerControl.begin();
+    USB.begin();
+
+    // 6. Inicializar Bluetooth Low Energy (HID Keyboard/Consumer + Serial UART)
+    bleKeyboard.begin();
+
+    NimBLEServer* pServer = NimBLEDevice::getServer();
+    if (pServer) {
+        NimBLEService* pUartService = pServer->createService(UART_SERVICE_UUID);
+        pTxCharacteristic = pUartService->createCharacteristic(
+            UART_TX_CHARACTERISTIC_UUID,
+            NIMBLE_PROPERTY::NOTIFY
+        );
+
+        NimBLECharacteristic* pRxCharacteristic = pUartService->createCharacteristic(
+            UART_RX_CHARACTERISTIC_UUID,
+            NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR
+        );
+        pRxCharacteristic->setCallbacks(new BleUartCallbacks());
+        pUartService->start();
+
+        NimBLEAdvertising* pAdvertising = pServer->getAdvertising();
+        pAdvertising->addServiceUUID(UART_SERVICE_UUID);
+    }
+    Serial.println("[BLE] Bluetooth HID y UART inicializados.");
+
+    Serial.println(">> MacroPad ESP32-S3 Listo (Display + UI + USB + BLE) <<");
+}

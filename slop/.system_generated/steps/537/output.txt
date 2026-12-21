@@ -1,0 +1,50 @@
+The following changes were made by the replace_file_content tool to: C:\Users\alejo\Desktop\App\comm.py. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -1,5 +1,6 @@
+ import time
+ import webbrowser
++import threading
+ 
+ try:
+     import serial
+@@ -13,6 +13,7 @@
+         self.baudrate = baudrate
+         self.ser = None
+         self.connected = False
++        self.thread = None
+ 
+     def auto_detect_port(self):
+         if not HAS_SERIAL:
+@@ -34,6 +34,8 @@
+                 self.ser = serial.Serial(self.port, self.baudrate, timeout=0.1)
+                 self.connected = True
+                 print(f"[COMM] Conectado exitosamente al ESP32 en {self.port}")
++                self.thread = threading.Thread(target=self._escuchar_serie, daemon=True)
++                self.thread.start()
+                 return True
+             except Exception as e:
+                 print(f"[COMM] No se pudo abrir {self.port} ({e}). Modo Simulación activado.")
+@@ -42,6 +42,20 @@
+             self.connected = False
+         return False
+ 
++    def _escuchar_serie(self):
++        while self.connected and self.ser and self.ser.is_open:
++            try:
++                linea = self.ser.readline().decode("utf-8", errors="ignore").strip()
++                if not linea:
++                    continue
++                print(f"[ESP32 -> PC] {linea}")
++                if linea.startswith("CMD:OPEN_URL:"):
++                    url = linea[13:].strip()
++                    if url:
++                        webbrowser.open(url)
++            except Exception:
++                time.sleep(0.05)
++
+     def enviar_trama(self, trama):
+         if not trama.endswith("\n"):
+             trama += "\n"
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

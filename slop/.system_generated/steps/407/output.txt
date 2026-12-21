@@ -1,0 +1,18 @@
+
+The command exited with code 0.
+Output:
+
+libraries\LovyanGFX\src\lgfx\v1\LGFX_Sprite.inl:51:    setRotation(_rotation);
+libraries\LovyanGFX\src\lgfx\v1\LGFX_Sprite.inl:57:    setRotation(_rotation);
+libraries\LovyanGFX\src\lgfx\v1\LGFX_Sprite.inl:86:    setRotation(_rotation);
+libraries\LovyanGFX\src\lgfx\v1\LGFX_Sprite.inl:98:  void Panel_Sprite::setRotation(uint_fast8_t r)
+libraries\LovyanGFX\src\lgfx\v1\panel\Panel_AMOLED.inl:187:        void Panel_AMOLED::setRotation(uint_fast8_t r)
+libraries\LovyanGFX\src\lgfx\v1\panel\Panel_AMOLED.inl:189:            // ESP_LOGD("Panel_AMOLED","setRotation %d", r);
+libraries\LovyanGFX\src\lgfx\v1\panel\Panel_AMOLED.inl:642:            // setRotation(getRotation());
+libraries\LovyanGFX\src\lgfx\v1\panel\Panel_ED2208.inl:380:    setRotation(_rotation);
+libraries\LovyanGFX\src\lgfx\v1\panel\Panel_FlexibleFrameBuffer.inl:36:    setRotation(_rotation);
+libraries\LovyanGFX\src\lgfx\v1\panel\Panel_FlexibleFrameBuffer.inl:45:  void 
+Panel_FlexibleFrameBuffer::setRotation(uint_fast8_t r)
+
+
+

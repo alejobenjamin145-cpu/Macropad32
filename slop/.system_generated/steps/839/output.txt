@@ -1,0 +1,21 @@
+The following changes were made by the replace_file_content tool to: C:\Users\alejo\Documents\Arduino\libraries\ESP32-NimBLE-Keyboard\src\BleKeyboard.h. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -13,6 +13,7 @@
+ #include <functional>
+ 
+ 
++#ifndef KEY_LEFT_CTRL
+ const uint8_t KEY_LEFT_CTRL = 0x80;
+ const uint8_t KEY_LEFT_SHIFT = 0x81;
+ const uint8_t KEY_LEFT_ALT = 0x82;
+@@ -60,6 +60,7 @@
+ const uint8_t KEY_F22 = 0xF9;
+ const uint8_t KEY_F23 = 0xFA;
+ const uint8_t KEY_F24 = 0xFB;
++#endif
+ 
+ typedef uint8_t MediaKeyReport[2];
+ 
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

@@ -1,0 +1,19 @@
+
+The command exited with code 0.
+Output:
+
+
+    Directorio: C:\Users\alejo\Documents\Arduino\MacroPad32
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        10/12/2026   2:57 AM                build                                                                
+d-----         9/27/2026   9:01 PM                MacroPad32_rev0.1                                                    
+d-----         9/27/2026   8:56 PM                src                                                                  
+-a----        10/12/2026  12:34 AM           3667 esp_lcd_touch_axs5106l.cpp                                           
+-a----          5/9/2025   1:54 PM            688 esp_lcd_touch_axs5106l.h                                             
+-a----        10/25/2026   8:04 PM          24410 MacroPad32.ino                                                       
+
+
+

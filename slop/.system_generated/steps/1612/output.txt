@@ -1,0 +1,19 @@
+Command exited with code 1.
+
+Command output:
+C:\Users\alejo\.gemini\antigravity\brain\629997ef-6236-41b7-890b-550839fa4422\scratch\test_rtc.ino:5:6: error: redefinition of 'void setup()'
+    5 | void setup() {
+      |      ^~~~~
+C:\Users\alejo\.gemini\antigravity\brain\629997ef-6236-41b7-890b-550839fa4422\scratch\scratch.ino:5:6: note: 'void setup()' previously defined here
+    5 | void setup() {
+      |      ^~~~~
+C:\Users\alejo\.gemini\antigravity\brain\629997ef-6236-41b7-890b-550839fa4422\scratch\test_rtc.ino:14:6: error: redefinition of 'void loop()'
+   14 | void loop() {}
+      |      ^~~~
+C:\Users\alejo\.gemini\antigravity\brain\629997ef-6236-41b7-890b-550839fa4422\scratch\scratch.ino:14:6: note: 'void loop()' previously defined here
+   14 | void loop() {}
+      |      ^~~~
+
+Used platform Version Path
+esp32:esp32   3.3.12  C:\Users\alejo\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.12
+Error during build: exit status 1

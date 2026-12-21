@@ -1,0 +1,97 @@
+
+The command exited with code 0.
+Output:
+
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:591:        }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:592:      } else {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:593:        if (pc.dst_depth == rgb565_2Byte) {
+> libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:594:          pc.fp_copy = pixelcopy_t::blend_rgb_fast<swap565_t, T>;
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:595:        } else { // src_depth == rgb332_1Byte:
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:596:          pc.fp_copy = pixelcopy_t::blend_rgb_fast<rgb332_t, T>;
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:597:        }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:608:    {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:609:      if (x < 0 || x >= width() || y < 0 || y >= height()) return 0;
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:610:
+> libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:611:      pixelcopy_t p(nullptr, swap565_t::depth, _read_conv.depth, 
+false, getPalette());
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:612:      uint16_t data = 0;
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:613:
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:614:      _panel->readRect(x, y, 1, 1, &data, &p);
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1103:      }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1104:      else
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1105:      {
+> libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1106:        if (     dst_depth == rgb565_2Byte) { pc.fp_copy = 
+pixelcopy_t::copy_rgb_fast<swap565_t, T>; }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1107:        else if (dst_depth == rgb565_nonswapped) { pc.fp_copy = 
+pixelcopy_t::copy_rgb_fast<rgb565_t, T>; }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1108:        else if (dst_depth == rgb332_1Byte) { pc.fp_copy = 
+pixelcopy_t::copy_rgb_fast<rgb332_t, T>; }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1109:        else                                { pc.fp_copy = 
+pixelcopy_t::copy_rgb_fast<grayscale_t, T>; }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1117:    {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1118:      return swap && !hasPalette() && _write_conv.bits >= 8
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1119:           ? create_pc_fast(reinterpret_cast<const rgb565_t* 
+>(data))
+> libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1120:           : create_pc_fast(reinterpret_cast<const 
+swap565_t*>(data));
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1121:    }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1122:    LGFX_INLINE pixelcopy_t create_pc_fast(const void *data, bool 
+swap)
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1123:    {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1165:        }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1166:        else
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1167:        {
+> libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1168:          if (     dst_depth == rgb565_2Byte) { pc.fp_copy = 
+pixelcopy_t::copy_palette_fast<swap565_t, T>; }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1169:          else if (dst_depth == rgb332_1Byte) { pc.fp_copy = 
+pixelcopy_t::copy_palette_fast<rgb332_t, T>; }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1170:          else                                { pc.fp_copy = 
+pixelcopy_t::copy_palette_fast<grayscale_t, T>; }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1171:        }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1193:    {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1194:      return swap && !hasPalette() && _write_conv.bits >= 8
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1195:           ? create_pc(reinterpret_cast<const rgb565_t* >(data))
+> libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1196:           : create_pc(reinterpret_cast<const swap565_t*>(data));
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1197:    }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1198:    LGFX_INLINE pixelcopy_t create_pc(const void* data, bool swap)
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1199:    {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1230:    {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1231:      return swap && _write_conv.bits >= 8 && !hasPalette()
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1232:           ? create_pc_rawtr(reinterpret_cast<const rgb565_t* 
+>(data), getSwap16(transparent))
+> libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1233:           : create_pc_rawtr(reinterpret_cast<const 
+swap565_t*>(data),           transparent);
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1234:    }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1235:    pixelcopy_t create_pc_tr(const void *data, const uint32_t& 
+transparent, bool swap)
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1236:    {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1243:    {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1244:      return swap && _write_conv.bits >= 8 && !hasPalette()
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1245:           ? create_pc_tr(reinterpret_cast<const rgb565_t* 
+>(data), transparent)
+> libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1246:           : create_pc_tr(reinterpret_cast<const 
+swap565_t*>(data), transparent);
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1247:    }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1248:    template<typename T> pixelcopy_t create_pc_tr(const void 
+*data, const T& transparent, bool swap)
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1249:    {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1276:    {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1277:      return _swapBytes
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1278:           ? create_pc_antialias(reinterpret_cast<const rgb565_t* 
+>(data), raw_transparent)
+> libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1279:           : create_pc_antialias(reinterpret_cast<const 
+swap565_t*>(data), raw_transparent);
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1280:    }
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1281:    LGFX_INLINE pixelcopy_t create_pc_antialias(const void *data, 
+uint32_t raw_transparent = pixelcopy_t::NON_TRANSP)
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1282:    {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1319:      else
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1320:      {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1321:        if (depth == rgb565_2Byte) {
+> libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1322:          pc.fp_copy = pixelcopy_t::copy_rgb_antialias<swap565_t>;
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1323:        } else if (depth == rgb332_1Byte) {
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1324:          pc.fp_copy = pixelcopy_t::copy_rgb_antialias<rgb332_t>;
+  libraries\LovyanGFX\src\lgfx\v1\LGFXBase.hpp:1325:        } else {
+
+
+

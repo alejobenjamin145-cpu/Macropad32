@@ -1,0 +1,7 @@
+Command exited with code 0.
+
+Command output:
+Puerto Protocolo Tipo              Nombre de la placa  FQBN                      Núcleo
+COM7   serial    Serial Port (USB) ESP32 Family Device esp32:esp32:esp32_family  esp32:esp32
+                 Serial Port (USB) Ozobot DRVKit       esp32:esp32:ozobot_drvkit esp32:esp32
+

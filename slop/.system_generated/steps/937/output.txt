@@ -1,0 +1,26 @@
+The following changes were made by the replace_file_content tool to: C:\Users\alejo\Desktop\App\app_restyled.py. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -692,6 +692,20 @@
+             )
+             self.comm.enviar_web_buttons(self.config_data.get("web_buttons", []))
+ 
++    def _cambiar_modo_conexion(self, seleccion):
++        nuevo_modo = "BLE" if "Bluetooth" in seleccion else "USB"
++        self.badge_status.configure(text=f"● Cambiando a {nuevo_modo}...", text_color="#F59E0B")
++        threading.Thread(target=lambda: self.comm.cambiar_modo(nuevo_modo), daemon=True).start()
++
++    def _al_cambiar_estado_conexion(self, conectado, modo, info):
++        def actualizar():
++            if conectado:
++                self.badge_status.configure(text=f"● Conectado ({modo})", text_color="#10B981")
++                self.sincronizar_todo_con_esp32()
++            else:
++                self.badge_status.configure(text=f"● {info or 'Desconectado'}", text_color="#EF4444")
++        self.after(0, actualizar)
++
+     def _al_cambiar_perfil_desde_esp32(self, idx_str, nombre_perfil=""):
+         target_key = f"Perfil {idx_str}"
+         if target_key not in self.config_data.get("perfiles", {}):
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

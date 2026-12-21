@@ -1,0 +1,29 @@
+Task: 629997ef-6236-41b7-890b-550839fa4422/task-745
+Status: DONE
+Log: C:\Users\alejo\.gemini\antigravity\brain\629997ef-6236-41b7-890b-550839fa4422\.system_generated\tasks\task-745.log
+Log output:
+<truncated 113 lines>
+r: Maxime ANDRÉ <maxime.andre1986@gmail.com>
+  Maintainer: Maxime ANDRÉ <maxime.andre1986@gmail.com>
+  Sentencia: A library to connect a Bluetooth Low Energy Keyboard and/or Mouse to ESP32, nRF51 and nRF52 series boards.
+  Paragraph: Work in progress.
+  Sitio web: https://github.com/max22-/ble-keyboard-mouse-client
+  Categoría: Communication
+  Arquitectura: esp32, arm-ble
+  Tipos: Contributed
+  Versions: [0.1.0]
+  Provides includes: ble_keyboard_mouse_client.h
+  Dependencias: NimBLE-Arduino
+Nombre: "blesdlib"
+  Autor: Hacker Nowful
+  Maintainer: Hacker Nowful <nowful@hypesecinfotech.com>
+  Sentencia: Emulate a keystrok via bluetooth wirelessly
+  Paragraph: It can Emulate a keystrok via Bluetooth with an Esp32 useing an Blekeyboard.h library and it also has an sdcard support so you an save your ducky script to a .txt formet on your sdcard
+  Sitio web: https://github.com/HackerNowful/BLEHID-SD
+  Categoría: Communication
+  Arquitectura: esp32
+  Tipos: Contributed
+  Versions: [1.0.0]
+
+
+Last progress: 2s ago

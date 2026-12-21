@@ -1,0 +1,39 @@
+Command exited with code 0.
+
+Command output:
+
+Users\alejo\Desktop\App\app_restyled.py:24:            "botones": {
+Users\alejo\Desktop\App\app_restyled.py:25:                "B1": {"macro": "MUTE", "mode": "ONCE"},
+Users\alejo\Desktop\App\app_restyled.py:28:                "B4": {"macro": "F15", "mode": "ONCE"}
+Users\alejo\Desktop\App\app_restyled.py:33:            "botones": {
+Users\alejo\Desktop\App\app_restyled.py:34:                "B1": {"macro": "CTRL+C", "mode": "ONCE"},
+Users\alejo\Desktop\App\app_restyled.py:37:                "B4": {"macro": "CTRL+Z", "mode": "ONCE"}
+Users\alejo\Desktop\App\app_restyled.py:42:            "botones": {
+Users\alejo\Desktop\App\app_restyled.py:43:                "B1": {"macro": "PLAY", "mode": "ONCE"},
+Users\alejo\Desktop\App\app_restyled.py:46:                "B4": {"macro": "VOL-", "mode": "LOOP"}
+Users\alejo\Desktop\App\app_restyled.py:51:            "botones": {
+Users\alejo\Desktop\App\app_restyled.py:52:                "B1": {"macro": "F13", "mode": "ONCE"},
+Users\alejo\Desktop\App\app_restyled.py:55:                "B4": {"macro": "MUTE", "mode": "ONCE"}
+Users\alejo\Desktop\App\app_restyled.py:218:        self.entries_botones = {}
+Users\alejo\Desktop\App\app_restyled.py:239:            if p_id not in data.get("perfiles", {}) or "botones" not in 
+data["perfiles"][p_id]:
+Users\alejo\Desktop\App\app_restyled.py:395:        self.card_botones = ctk.CTkFrame(
+Users\alejo\Desktop\App\app_restyled.py:402:        self.card_botones.pack(fill="x", pady=(0, 15))
+Users\alejo\Desktop\App\app_restyled.py:405:            self.card_botones, 
+Users\alejo\Desktop\App\app_restyled.py:406:            text="?? ASIGNACI�N DE SWITCHES F�SICOS (B1 A B4)", 
+Users\alejo\Desktop\App\app_restyled.py:415:                self.card_botones, 
+Users\alejo\Desktop\App\app_restyled.py:435:            datos_guardados = 
+self.config_data["perfiles"][key_activa]["botones"][clave_btn]
+Users\alejo\Desktop\App\app_restyled.py:494:            self.entries_botones[clave_btn] = entry
+Users\alejo\Desktop\App\app_restyled.py:669:                hover_color="#B45309", 
+Users\alejo\Desktop\App\app_restyled.py:738:        for clave_btn, entry in self.entries_botones.items():
+Users\alejo\Desktop\App\app_restyled.py:739:            datos_btn = 
+self.config_data["perfiles"][key_seleccionada]["botones"][clave_btn]
+Users\alejo\Desktop\App\app_restyled.py:767:        # 1. Actualizar datos de los 4 botones f�sicos
+Users\alejo\Desktop\App\app_restyled.py:768:        for clave_btn, entry in self.entries_botones.items():
+Users\alejo\Desktop\App\app_restyled.py:774:            self.config_data["perfiles"][key_activa]["botones"][clave_btn] 
+= {
+Users\alejo\Desktop\App\app_restyled.py:797:        self.comm.enviar_perfil(key_activa, 
+self.config_data["perfiles"][key_activa]["botones"], nombre_perfil)
+
+
