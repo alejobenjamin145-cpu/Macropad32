@@ -108,6 +108,24 @@ arduino-cli compile --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSiz
    - UUID TX: `6E400003-B5A3-F393-E0A9-E50E24DCCA9E`
    - Comandos soportados: `PERFIL:<slot>:<nombre>:<b1>,<b2>,<b3>,<b4>,<b5>`, `GET_PROFILES`, `SET_PROFILE:<idx>`, `WEBLABELS:<l1>,<l2>,<l3>,<l4>`.
 
+### 4.1 Protocolo ACK / ERR
+El pad confirma las tramas criticas. Cada trama termina en `\n`.
+
+- **ACK del pad:** `ACK:<ETIQUETA>` (por ejemplo `ACK:PERFIL`). Significa que la trama llego y se aplico.
+- **ERR del pad:** `ERR:<ETIQUETA>:<detalle>` (por ejemplo `ERR:SET_PROFILE:slot invalido: 9`). Significa que la trama llego pero no se pudo aplicar.
+- **Etiquetas con ACK:** `PERFIL`, `URLS`, `WEBLABELS`, `SET_PROFILE`, `GET_PROFILES`.
+- **Sin ACK:** las tramas `SYS` y `TIME`. No se confirman para no cargar el enlace.
+- **App (`App/comm.py`):** `enviar_trama(trama, etiqueta=...)` anota la etiqueta y la hora de envio en `acks_pendientes`. `procesar_linea()` borra la etiqueta al recibir `ACK:` o `ERR:`. Un hilo (`_vigilar_acks`) avisa por `on_ack` si pasan `ACK_TIMEOUT_S = 2.0` segundos sin respuesta.
+
+### 4.2 Envio por trozos de 20 bytes (BLE)
+El ESP32 junta los trozos hasta recibir el salto de linea.
+
+- **Constante:** `TROZO_BLE_SEGURO = 20` en `App/comm.py`.
+- **Motivo:** 20 bytes caben en el MTU minimo de BLE (23). Asi la trama no se trunca, aunque el MTU negociado sea chico.
+- **Envio:** `enviar_trama()` corta la trama en trozos de 20 bytes y los escribe en orden con `WRITE_WITHOUT_RESPONSE`. Solo despues del ultimo trozo se procesa la trama completa.
+- **Firmware:** `NimBLEDevice::setMTU(247)` se llama antes de `bleKeyboard.begin()` para negociar un MTU grande. El troceo de la app no depende de este valor.
+- **USB:** no se trocea. Se escribe la trama completa en el puerto serie.
+
 ---
 
 ## 5. Lecciones Aprendidas y Bugs Resueltos (¡Muy Importante!)
