@@ -1,0 +1,43 @@
+# Carpetas y archivos temporales de compilación de Arduino
+build/
+*.bin
+*.elf
+*.map
+*.hex
+*.merged.bin
+*.partitions.bin
+boot_app0.bin
+flash_args
+build.options.json
+sdkconfig
+partitions.csv
+
+# Arduino IDE
+*.ino.bin
+*.ino.elf
+*.ino.map
+*.ino.bootloader.bin
+*.ino.merged.bin
+*.ino.partitions.bin
+
+# Temporales del sistema
+*.tmp
+*.temp
+*.log
+*.bak
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Editores
+.vscode/
+.idea/
+
+# Entorno local
+.env

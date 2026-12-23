@@ -73,14 +73,25 @@ Dispositivo MacroPad programable de 5 teclas mecánicas con interfaz gráfica en
 
 **FQBN para CLI:**
 ```powershell
-esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi
+esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB
 ```
+
+**Comando para compilar por CLI:**
+```powershell
+arduino-cli compile --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB" --build-path "<carpeta temporal vacia>" Macropad
+```
+
+### Nombres de Carpetas (Importante)
+- El repositorio se llama `Macropad32`.
+- El sketch está en `Macropad/Macropad.ino`, con un nombre distinto al del repositorio.
+- Arduino exige que la carpeta y el `.ino` tengan el mismo nombre. Si se renombra el sketch, renombrar también la carpeta.
+- La carpeta `build/`, los binarios y los temporales de compilación están en `.gitignore`. No se suben al repositorio.
 
 ---
 
 ## 4. Arquitectura de Software
 
-### Estructura del Firmware (`MacroPad32.ino`)
+### Estructura del Firmware (`Macropad/Macropad.ino`)
 1. **Librerías principales:**
    - `LovyanGFX.hpp`: Driver display JD9853.
    - `lvgl.h`: Motor de interfaz (v8.3.11).
