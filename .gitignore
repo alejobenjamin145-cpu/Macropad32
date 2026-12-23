@@ -25,6 +25,7 @@ partitions.csv
 *.temp
 *.log
 *.bak
+config.json.bak-*
 *~
 Thumbs.db
 Desktop.ini

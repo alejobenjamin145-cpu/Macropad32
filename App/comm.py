@@ -41,6 +41,17 @@ UART_RX_CHAR_UUID = "6e400002-b5a3-f393-e0a9-e50e24dcca9e"  # PC escribe al ESP3
 UART_TX_CHAR_UUID = "6e400003-b5a3-f393-e0a9-e50e24dcca9e"  # ESP32 notifica a PC
 BLE_DEVICE_NAME   = "MacroPad32-BLE"
 
+# Tamano de trozo para BLE: 20 bytes caben en cualquier MTU (23 por defecto).
+# El ESP32 junta los trozos hasta recibir el salto de linea.
+TROZO_BLE_SEGURO = 20
+
+
+def slot_perfil(perfil_id):
+    """Convierte 'p2' o 'Perfil 2' en '2'."""
+    s = str(perfil_id).strip().lower().replace("perfil", "")
+    s = s.replace("p", "").strip()
+    return s
+
 
 def set_windows_volume(percent):
     """Ajusta el volumen maestro de Windows (0 a 100)"""
@@ -114,6 +125,30 @@ class ESP32Communicator:
         # Callbacks
         self.on_profile_changed = None
         self.on_status_changed = None
+        self.on_ack = None
+
+        # ACK: etiqueta de trama -> momento del envio
+        self.acks_pendientes = {}
+        self.ACK_TIMEOUT_S = 2.0
+        threading.Thread(target=self._vigilar_acks, daemon=True).start()
+
+    def _notificar_ack(self, etiqueta, ok, detalle=""):
+        print(f"[COMM] ACK {etiqueta}: {'OK' if ok else 'FALLO ' + detalle}")
+        if self.on_ack:
+            try:
+                self.on_ack(etiqueta, ok, detalle)
+            except Exception as e:
+                print(f"[COMM] Error callback ACK: {e}")
+
+    def _vigilar_acks(self):
+        """Avisa cuando el pad no confirma una trama en ACK_TIMEOUT_S segundos."""
+        while True:
+            time.sleep(0.5)
+            ahora = time.time()
+            for etiqueta, marca in list(self.acks_pendientes.items()):
+                if ahora - marca > self.ACK_TIMEOUT_S:
+                    self.acks_pendientes.pop(etiqueta, None)
+                    self._notificar_ack(etiqueta, False, "sin respuesta del pad")
 
     @property
     def connected(self):
@@ -370,6 +405,20 @@ class ESP32Communicator:
     def procesar_linea(self, linea, origen="COMM"):
         print(f"[{origen} -> PC] {linea}")
 
+        # 0. Confirmaciones y errores del pad
+        if linea.startswith("ACK:"):
+            etiqueta = linea[4:].strip()
+            self.acks_pendientes.pop(etiqueta, None)
+            self._notificar_ack(etiqueta, True, "")
+            return
+        if linea.startswith("ERR:"):
+            partes = linea.split(":", 2)
+            etiqueta = partes[1].strip() if len(partes) > 1 else "?"
+            detalle = partes[2].strip() if len(partes) > 2 else "error"
+            self.acks_pendientes.pop(etiqueta, None)
+            self._notificar_ack(etiqueta, False, detalle)
+            return
+
         # 1. Abrir URL web
         if linea.startswith("CMD:OPEN_URL:"):
             url = linea[13:].strip()
@@ -406,17 +455,24 @@ class ESP32Communicator:
     # --------------------------------------------------------------------------
     # TRANSMISIÓN HACIA ESP32 (UNIFICADA USB / BLE)
     # --------------------------------------------------------------------------
-    def enviar_trama(self, trama):
+    def enviar_trama(self, trama, etiqueta=None):
         if not trama.endswith("\n"):
             trama += "\n"
+
+        # Se apunta la etiqueta para avisar si no llega el ACK
+        if etiqueta and self.connected:
+            self.acks_pendientes[etiqueta] = time.time()
 
         if self.mode == "BLE":
             if self.ble_connected and self.ble_loop and self.ble_rx_char:
                 try:
-                    asyncio.run_coroutine_threadsafe(
-                        self._async_ble_write(trama),
-                        self.ble_loop
-                    )
+                    # Se envia por trozos para no pasar el MTU ni truncar la trama
+                    for i in range(0, len(trama), TROZO_BLE_SEGURO):
+                        trozo = trama[i:i + TROZO_BLE_SEGURO]
+                        asyncio.run_coroutine_threadsafe(
+                            self._async_ble_write(trozo),
+                            self.ble_loop
+                        )
                     print(f"[BLE -> ESP32] {repr(trama)}")
                 except Exception as e:
                     print(f"[BLE] Error al enviar trama: {e}")
@@ -449,10 +505,10 @@ class ESP32Communicator:
         b4 = format_btn("B4")
         b5 = format_btn("B5")
 
-        slot = str(perfil_id).replace("Perfil ", "").replace("p", "").strip()
+        slot = slot_perfil(perfil_id)
         nombre = nombre_perfil.strip() if nombre_perfil else f"Perfil {slot}"
         trama = f"PERFIL:{slot}:{nombre}:{b1},{b2},{b3},{b4},{b5}"
-        self.enviar_trama(trama)
+        self.enviar_trama(trama, etiqueta="PERFIL")
 
     def enviar_todos_los_perfiles(self, perfiles_dict, perfil_activo=None):
         """Sincroniza todos los perfiles de la app con la memoria Flash del ESP32"""
@@ -460,8 +516,7 @@ class ESP32Communicator:
             self.enviar_perfil(p_key, p_val.get("botones", {}), p_val.get("nombre", ""))
             time.sleep(0.05)
         if perfil_activo:
-            slot = str(perfil_activo).replace("Perfil ", "").replace("p", "").strip()
-            self.enviar_trama(f"SET_PROFILE:{slot}")
+            self.enviar_trama(f"SET_PROFILE:{slot_perfil(perfil_activo)}", etiqueta="SET_PROFILE")
 
     def enviar_web_buttons(self, lista_web):
         urls = []
@@ -476,8 +531,8 @@ class ESP32Communicator:
             labels.append(lbl)
             urls.append(url)
 
-        self.enviar_trama(f"URLS:{','.join(urls)}")
-        self.enviar_trama(f"WEBLABELS:{','.join(labels)}")
+        self.enviar_trama(f"URLS:{','.join(urls)}", etiqueta="URLS")
+        self.enviar_trama(f"WEBLABELS:{','.join(labels)}", etiqueta="WEBLABELS")
 
     def enviar_metricas(self, cpu_percent, ram_percent, batt_per):
         trama = f"SYS:{int(cpu_percent)},{int(ram_percent)},{int(batt_per)}"

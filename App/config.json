@@ -1,7 +1,7 @@
 {
-    "perfil_activo": "Perfil 1",
+    "perfil_activo": "p1",
     "perfiles": {
-        "Perfil 1": {
+        "p1": {
             "nombre": "Trabajo",
             "botones": {
                 "B1": {
@@ -26,7 +26,7 @@
                 }
             }
         },
-        "Perfil 2": {
+        "p2": {
             "nombre": "Multimedia",
             "botones": {
                 "B1": {
@@ -38,7 +38,7 @@
                     "mode": "ONCE"
                 },
                 "B3": {
-                    "macro": "VOL",
+                    "macro": "VOL+",
                     "mode": "ONCE"
                 },
                 "B4": {
@@ -51,7 +51,7 @@
                 }
             }
         },
-        "Perfil 3": {
+        "p3": {
             "nombre": "videojuegos",
             "botones": {
                 "B1": {
@@ -63,7 +63,7 @@
                     "mode": "ONCE"
                 },
                 "B3": {
-                    "macro": "VOL",
+                    "macro": "VOL+",
                     "mode": "LOOP"
                 },
                 "B4": {
@@ -76,7 +76,7 @@
                 }
             }
         },
-        "Perfil 4": {
+        "p4": {
             "nombre": "Programacion",
             "botones": {
                 "B1": {

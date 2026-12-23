@@ -2,9 +2,12 @@ import customtkinter as ctk
 import psutil
 import json
 import os
+import copy
+import shutil
 import threading
 from datetime import datetime
-from comm import ESP32Communicator
+from tkinter import messagebox
+from comm import ESP32Communicator, slot_perfil
 
 # Configuración visual global
 ctk.set_appearance_mode("Dark")
@@ -15,6 +18,48 @@ OPCIONES_PRESETS = [
     "Personalizado", "CTRL+C", "CTRL+V", "CTRL+Z", "CTRL+S", "CTRL+X",
     "F13", "F14", "F15", "F16", "PLAY", "MUTE", "VOL+", "VOL-", "NEXT", "PREV"
 ]
+
+# Teclas que el firmware sabe ejecutar ademas de letras, numeros y F1..F24
+TECLAS_VALIDAS = {
+    "ESC", "ESCAPE", "ENTER", "RETURN", "TAB", "SPACE", "ESPACIO",
+    "BACKSPACE", "BORRAR", "DELETE", "DEL", "SUPR", "INSERT", "INS",
+    "HOME", "INICIO", "END", "FIN", "PAGEUP", "PGUP", "REPAG",
+    "PAGEDOWN", "PGDN", "AVPAG", "UP", "ARRIBA", "DOWN", "ABAJO",
+    "LEFT", "IZQUIERDA", "RIGHT", "DERECHA", "CAPSLOCK", "BLOQMAYUS",
+    "MENU", "WIN", "GUI", "SUPER", "META",
+}
+MACROS_MEDIA = {"PLAY", "PLAY_PAUSE", "MUTE", "VOL+", "VOL-", "NEXT", "PREV"}
+MODIFICADORES = {"CTRL", "CONTROL", "SHIFT", "ALT", "WIN", "GUI", "SUPER", "META"}
+
+
+def _tecla_valida(nombre):
+    if len(nombre) == 1:
+        return True
+    if nombre in TECLAS_VALIDAS:
+        return True
+    if nombre.startswith("F") and nombre[1:].isdigit():
+        return 1 <= int(nombre[1:]) <= 24
+    return False
+
+
+def validar_macro(texto):
+    """Devuelve (ok, motivo). Usa las mismas reglas que el firmware."""
+    m = sanitizar_macro(texto)
+    if not m:
+        return True, ""
+    if m in MACROS_MEDIA:
+        return True, ""
+    partes = [p for p in m.split("+") if p]
+    if len(partes) > 1:
+        for p in partes[:-1]:
+            if p not in MODIFICADORES:
+                return False, "solo una tecla final despues de los modificadores"
+        if _tecla_valida(partes[-1]):
+            return True, ""
+        return False, f"tecla desconocida: {partes[-1]}"
+    if _tecla_valida(m):
+        return True, ""
+    return False, f"tecla desconocida: {m}"
 
 default_config = {
     "perfil_activo": "p1",
@@ -82,10 +127,19 @@ def sanitizar_macro(texto):
         "VOLUME_DOWN": "VOL-",
         "VOLUME+": "VOL+",
         "VOLUME-": "VOL-",
+        "VOL_UP": "VOL+",
+        "VOL_DOWN": "VOL-",
+        "VOLUMEN": "VOL+",
+        "VOLUME": "VOL+",
+        "VOL": "VOL+",
         "MUTEMIC": "MUTE"
     }
     if t in mapeo_rapido:
         return mapeo_rapido[t]
+
+    # "VOL+" no se debe partir por el '+': el signo es parte del nombre
+    if t in ("VOL+", "VOL-", "VOLUMEN+", "VOLUMEN-", "VOLUME+", "VOLUME-"):
+        return "VOL+" if t.endswith("+") else "VOL-"
 
     partes = [p.strip() for p in t.split("+") if p.strip()]
     if not partes:
@@ -110,6 +164,8 @@ class MacroRecorderModal(ctk.CTkToplevel):
         
         self.callback = callback_resultado
         self.teclas_presionadas = set()
+        self.teclas_fisicas = set()
+        self.capturando = False
         self.macro_resultante = ""
 
         self.attributes("-topmost", True)
@@ -156,27 +212,48 @@ class MacroRecorderModal(ctk.CTkToplevel):
         self.bind("<KeyPress>", self.al_presionar)
         self.bind("<KeyRelease>", self.al_soltar)
 
+    MAPA_TECLAS = {
+        "CONTROL_L": "CTRL", "CONTROL_R": "CTRL",
+        "SHIFT_L": "SHIFT", "SHIFT_R": "SHIFT",
+        "ALT_L": "ALT", "ALT_R": "ALT",
+        "SUPER_L": "WIN", "SUPER_R": "WIN",
+        "RETURN": "ENTER", "KP_ENTER": "ENTER",
+        "ESCAPE": "ESC", "TAB": "TAB", "SPACE": "SPACE",
+        "BACKSPACE": "BACKSPACE", "DELETE": "DELETE",
+        "INSERT": "INSERT", "HOME": "HOME", "END": "END",
+        "PRIOR": "PAGEUP", "NEXT": "PAGEDOWN",
+        "UP": "UP", "DOWN": "DOWN", "LEFT": "LEFT", "RIGHT": "RIGHT",
+        "CAPS_LOCK": "CAPSLOCK", "MENU": "MENU",
+    }
+
     def al_presionar(self, event):
         nombre_tecla = self.normalizar_tecla(event)
-        if nombre_tecla:
-            self.teclas_presionadas.add(nombre_tecla)
-            self.actualizar_vista()
+        if not nombre_tecla:
+            return
+        if not self.capturando:
+            # Empezar de cero: no se arrastran teclas de la grabacion anterior
+            self.teclas_presionadas = set()
+            self.teclas_fisicas = set()
+            self.macro_resultante = ""
+            self.capturando = True
+        self.teclas_fisicas.add(nombre_tecla)
+        self.teclas_presionadas.add(nombre_tecla)
+        self.actualizar_vista()
 
     def al_soltar(self, event):
-        if self.teclas_presionadas:
-            self.btn_confirmar.configure(state="normal")
+        nombre_tecla = self.normalizar_tecla(event)
+        if nombre_tecla:
+            self.teclas_fisicas.discard(nombre_tecla)
+        if not self.teclas_fisicas:
+            # Se soltaron todas las teclas: la captura termino
+            self.capturando = False
+            if self.macro_resultante:
+                self.btn_confirmar.configure(state="normal")
 
     def normalizar_tecla(self, event):
         keysym = event.keysym.upper()
-        mapa_modificadores = {
-            "CONTROL_L": "CTRL", "CONTROL_R": "CTRL",
-            "SHIFT_L": "SHIFT", "SHIFT_R": "SHIFT",
-            "ALT_L": "ALT", "ALT_R": "ALT",
-            "SUPER_L": "WIN", "SUPER_R": "WIN",
-            "RETURN": "ENTER", "SPACE": "SPACE", "BACKSPACE": "BACKSPACE"
-        }
-        if keysym in mapa_modificadores:
-            return mapa_modificadores[keysym]
+        if keysym in self.MAPA_TECLAS:
+            return self.MAPA_TECLAS[keysym]
         if len(keysym) == 1 or (keysym.startswith("F") and keysym[1:].isdigit()):
             return keysym
         return None
@@ -203,6 +280,7 @@ class MacroPadApp(ctk.CTk):
         self.comm = ESP32Communicator(mode="USB")
         self.comm.on_status_changed = self._al_cambiar_estado_conexion
         self.comm.on_profile_changed = self._al_cambiar_perfil_desde_esp32
+        self.comm.on_ack = self._al_recibir_ack
 
         self.title("Control Center — ESP32 Liquid MacroPad")
         self.geometry("980x780")
@@ -212,6 +290,7 @@ class MacroPadApp(ctk.CTk):
         self.after(10, lambda: self.state("zoomed"))
 
         self.config_data = self.cargar_configuracion()
+        self.aviso_config = getattr(self, "aviso_config", "")
         modo_guardado = self.config_data.get("modo_conexion")
         if modo_guardado in ["USB", "BLE"]:
             self.modo_actual = modo_guardado
@@ -226,37 +305,98 @@ class MacroPadApp(ctk.CTk):
         self.editando_nombre = False
 
         self.crear_widgets()
+        if self.aviso_config:
+            self.after(300, self._mostrar_aviso_config)
         threading.Thread(target=lambda: self.comm.conectar(self.modo_actual), daemon=True).start()
         self.actualizar_metricas()
 
-    def cargar_configuracion(self):
+    def respaldar_configuracion(self, motivo=""):
+        """Copia config.json antes de sobrescribirlo, para no perder datos."""
         if not os.path.exists(CONFIG_FILE):
-            with open(CONFIG_FILE, "w") as f:
-                json.dump(default_config, f, indent=4)
-            return default_config
-        
+            return None
+        destino = f"config.json.bak-{datetime.now().strftime('%Y%m%d-%H%M%S')}"
+        try:
+            shutil.copy2(CONFIG_FILE, destino)
+            print(f"[CONFIG] Respaldo creado: {destino} ({motivo})")
+            return destino
+        except Exception as e:
+            print(f"[CONFIG] No se pudo crear el respaldo: {e}")
+            return None
+
+    def _normalizar_claves_perfiles(self, data):
+        """Renombra las claves 'Perfil 1'... a p1...p4. Devuelve (data, cambio)."""
+        perfiles = data.get("perfiles")
+        if not isinstance(perfiles, dict) or not perfiles:
+            return data, False
+
+        cambio = False
+        nuevos = {}
+        for i, (clave, valor) in enumerate(perfiles.items(), start=1):
+            clave_nueva = f"p{i}"
+            if clave != clave_nueva:
+                cambio = True
+            nuevos[clave_nueva] = valor
+        data["perfiles"] = nuevos
+
+        slot = slot_perfil(data.get("perfil_activo", "p1"))
+        clave_activa = f"p{slot}" if slot.isdigit() else "p1"
+        if clave_activa not in nuevos:
+            clave_activa = "p1"
+        if data.get("perfil_activo") != clave_activa:
+            cambio = True
+        data["perfil_activo"] = clave_activa
+        return data, cambio
+
+    def _escribir_config(self, data):
+        with open(CONFIG_FILE, "w") as f:
+            json.dump(data, f, indent=4)
+
+    def cargar_configuracion(self):
+        self.aviso_config = ""
+        if not os.path.exists(CONFIG_FILE):
+            self._escribir_config(default_config)
+            return copy.deepcopy(default_config)
+
         try:
             with open(CONFIG_FILE, "r") as f:
                 data = json.load(f)
-            
-            p_id = data.get("perfil_activo", "p1")
-            if p_id not in data.get("perfiles", {}) or "botones" not in data["perfiles"][p_id]:
-                with open(CONFIG_FILE, "w") as f:
-                    json.dump(default_config, f, indent=4)
-                return default_config
+        except Exception as e:
+            respaldo = self.respaldar_configuracion("config.json no se pudo leer")
+            self._escribir_config(default_config)
+            self.aviso_config = (
+                f"No se pudo leer config.json ({e}).\n"
+                "Se usaron los valores por defecto.\n"
+                f"Respaldo guardado en: {respaldo}"
+            )
+            return copy.deepcopy(default_config)
 
-            # Migración/compatibilidad con web_buttons
-            if "web_buttons" not in data:
-                if "urls" in data and isinstance(data["urls"], list):
-                    data["web_buttons"] = [
-                        {"label": f"W{i+1}", "url": data["urls"][i]} for i in range(min(4, len(data["urls"])))
-                    ]
-                else:
-                    data["web_buttons"] = default_config["web_buttons"]
+        data, migrado = self._normalizar_claves_perfiles(data)
+        p_id = data.get("perfil_activo", "p1")
+        botones = data.get("perfiles", {}).get(p_id, {}).get("botones")
+        if not isinstance(botones, dict):
+            respaldo = self.respaldar_configuracion("estructura de perfiles invalida")
+            self._escribir_config(default_config)
+            self.aviso_config = (
+                "config.json no tiene el perfil activo ni sus botones.\n"
+                "Se usaron los valores por defecto.\n"
+                f"Respaldo guardado en: {respaldo}"
+            )
+            return copy.deepcopy(default_config)
 
-            return data
-        except Exception:
-            return default_config
+        # Migración/compatibilidad con web_buttons
+        if "web_buttons" not in data:
+            if isinstance(data.get("urls"), list):
+                data["web_buttons"] = [
+                    {"label": f"W{i+1}", "url": data["urls"][i]} for i in range(min(4, len(data["urls"])))
+                ]
+            else:
+                data["web_buttons"] = list(default_config["web_buttons"])
+
+        if migrado:
+            self._escribir_config(data)
+            print("[CONFIG] Claves de perfil normalizadas a p1..p4.")
+
+        return data
 
     def guardar_configuracion(self):
         with open(CONFIG_FILE, "w") as f:
@@ -699,7 +839,7 @@ class MacroPadApp(ctk.CTk):
             print("[APP] Sincronizando todos los perfiles con el ESP32...")
             self.comm.enviar_todos_los_perfiles(
                 self.config_data.get("perfiles", {}),
-                self.config_data.get("perfil_activo", "Perfil 1")
+                self.config_data.get("perfil_activo", "p1")
             )
             self.comm.enviar_web_buttons(self.config_data.get("web_buttons", []))
 
@@ -720,10 +860,24 @@ class MacroPadApp(ctk.CTk):
                 self.badge_status.configure(text=f"● {info or 'Desconectado'}", text_color="#EF4444")
         self.after(0, actualizar)
 
+    def _mostrar_aviso_config(self):
+        print(f"[CONFIG] {self.aviso_config}")
+        messagebox.showwarning("Configuración respaldada", self.aviso_config)
+
+    def _al_recibir_ack(self, etiqueta, ok, detalle=""):
+        def actualizar():
+            if ok:
+                self.badge_status.configure(text=f"● Conectado ({self.modo_actual})", text_color="#10B981")
+            else:
+                self.badge_status.configure(text=f"● {etiqueta}: {detalle}", text_color="#EF4444")
+                messagebox.showwarning(
+                    "El pad no aplicó el cambio",
+                    f"Trama: {etiqueta}\nDetalle: {detalle}"
+                )
+        self.after(0, actualizar)
+
     def _al_cambiar_perfil_desde_esp32(self, idx_str, nombre_perfil=""):
-        target_key = f"Perfil {idx_str}"
-        if target_key not in self.config_data.get("perfiles", {}):
-            target_key = f"p{idx_str}"
+        target_key = f"p{idx_str}"
         if target_key in self.config_data.get("perfiles", {}):
             self.after(0, lambda k=target_key: self.cambiar_perfil_por_key(k, sync_esp=False))
 
@@ -754,8 +908,7 @@ class MacroPadApp(ctk.CTk):
             self.actualizar_aspecto_boton_modo(clave_btn)
 
         if sync_esp and self.comm.connected:
-            slot = key_seleccionada.replace("Perfil ", "").replace("p", "").strip()
-            self.comm.enviar_trama(f"SET_PROFILE:{slot}")
+            self.comm.enviar_trama(f"SET_PROFILE:{slot_perfil(key_seleccionada)}", etiqueta="SET_PROFILE")
 
     def cambiar_perfil(self, nombre_perfil_seleccionado):
         key_seleccionada = self.obtener_key_por_nombre(nombre_perfil_seleccionado)
@@ -768,17 +921,31 @@ class MacroPadApp(ctk.CTk):
         key_activa = self.config_data["perfil_activo"]
         nombre_perfil = self.config_data["perfiles"][key_activa]["nombre"]
 
-        # 1. Actualizar datos de los 5 botones físicos
+        # 1. Actualizar datos de los 5 botones físicos (con validación)
+        problemas = []
         for clave_btn, entry in self.entries_botones.items():
             comando_final = sanitizar_macro(entry.get())
             entry.delete(0, "end")
             entry.insert(0, comando_final)
             modo_final = self.btns_modo[clave_btn]["current_mode"]
-            
+
+            ok, motivo = validar_macro(comando_final)
+            if not ok:
+                problemas.append(f"{clave_btn}: '{comando_final}' -> {motivo}")
+                continue
+
             self.config_data["perfiles"][key_activa]["botones"][clave_btn] = {
                 "macro": comando_final,
                 "mode": modo_final
             }
+
+        if problemas:
+            mensaje = "Estas macros no se pueden ejecutar:\n\n" + "\n".join(problemas)
+            mensaje += "\n\nNo se envió nada al MacroPad. Corregí esas teclas y volvé a guardar."
+            print(f"[APP] {mensaje}")
+            self.badge_status.configure(text="● Macro no válida", text_color="#EF4444")
+            messagebox.showwarning("Macro no válida", mensaje)
+            return
         
         # 2. Actualizar las 4 URLs y etiquetas de 4 caracteres
         lista_web = []

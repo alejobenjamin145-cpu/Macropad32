@@ -60,6 +60,15 @@ static int porcentajeBateria = 100;
 void procesarTramaSerie(String trama);
 extern "C" void apagarMacroPad();
 
+// API que usan los archivos C de la UI (src/ui).
+// Se declara con enlace C para que coincida con las definiciones extern "C".
+extern "C" void cambiarPerfil(int delta);
+extern "C" void ajustarBrilloPad(int valor);
+extern "C" void enviarComandoPC(const char* comando, int valor);
+extern "C" void ejecutarAccionMedia(const char* comando);
+extern "C" void ejecutarAccionWeb(int index);
+extern "C" void iniciarSincronizacionBLE();
+
 class BleUartCallbacks : public NimBLECharacteristicCallbacks {
     void onWrite(NimBLECharacteristic* pCharacteristic, NimBLEConnInfo& connInfo) override {
         std::string rxData = pCharacteristic->getValue();
@@ -86,6 +95,16 @@ void enviarTramaPC(const String& trama) {
         pTxCharacteristic->setValue((uint8_t*)msg.c_str(), msg.length());
         pTxCharacteristic->notify();
     }
+}
+
+// ACK: el pad confirma que la trama llego y se proceso.
+void enviarAck(const char* etiqueta) {
+    enviarTramaPC(String("ACK:") + etiqueta);
+}
+
+// ERR: el pad avisa que la trama no se pudo aplicar.
+void enviarError(const char* etiqueta, const String& detalle) {
+    enviarTramaPC(String("ERR:") + etiqueta + ":" + detalle);
 }
 
 // =============================================================================
@@ -234,6 +253,108 @@ void hidMedia(int transporte, uint16_t codigoUSB, const MediaKeyReport& codigoBL
     }
 }
 
+// --- Resolucion de nombres de tecla a codigos HID USB ---
+uint8_t resolverTecla(const String& nombre) {
+    String t = nombre;
+    t.trim();
+    t.toUpperCase();
+    if (t.length() == 0) return 0;
+
+    if (t.startsWith("F") && t.length() >= 2 && isdigit(t[1])) {
+        int fNum = t.substring(1).toInt();
+        if (fNum >= 1 && fNum <= 12)  return KEY_F1 + (fNum - 1);
+        if (fNum >= 13 && fNum <= 24) return KEY_F13 + (fNum - 13);
+        return 0;
+    }
+
+    if (t == "ESC" || t == "ESCAPE")                   return KEY_ESC;
+    if (t == "ENTER" || t == "RETURN")                 return KEY_RETURN;
+    if (t == "TAB")                                    return KEY_TAB;
+    if (t == "SPACE" || t == "ESPACIO")                return (uint8_t)' ';
+    if (t == "BACKSPACE" || t == "BORRAR")             return KEY_BACKSPACE;
+    if (t == "DELETE" || t == "DEL" || t == "SUPR")    return KEY_DELETE;
+    if (t == "INSERT" || t == "INS")                   return KEY_INSERT;
+    if (t == "HOME" || t == "INICIO")                  return KEY_HOME;
+    if (t == "END" || t == "FIN")                      return KEY_END;
+    if (t == "PAGEUP" || t == "PGUP" || t == "REPAG")  return KEY_PAGE_UP;
+    if (t == "PAGEDOWN" || t == "PGDN" || t == "AVPAG") return KEY_PAGE_DOWN;
+    if (t == "UP" || t == "ARRIBA")                    return KEY_UP_ARROW;
+    if (t == "DOWN" || t == "ABAJO")                   return KEY_DOWN_ARROW;
+    if (t == "LEFT" || t == "IZQUIERDA")               return KEY_LEFT_ARROW;
+    if (t == "RIGHT" || t == "DERECHA")                return KEY_RIGHT_ARROW;
+    if (t == "CAPSLOCK" || t == "BLOQMAYUS")           return KEY_CAPS_LOCK;
+    if (t == "MENU" || t == "APP")                     return KEY_MENU;
+    if (t == "WIN" || t == "GUI" || t == "SUPER" || t == "META") return KEY_LEFT_GUI;
+
+    if (t.length() == 1) {
+        char c = t[0];
+        if (c >= 'A' && c <= 'Z') c = (char)tolower(c);
+        return (uint8_t)c;
+    }
+    return 0;
+}
+
+bool esModificador(const String& t) {
+    return t == "CTRL" || t == "CONTROL" || t == "SHIFT" || t == "ALT" ||
+           t == "WIN" || t == "GUI" || t == "SUPER" || t == "META";
+}
+
+uint8_t codigoModificador(const String& t) {
+    if (t == "CTRL" || t == "CONTROL") return KEY_LEFT_CTRL;
+    if (t == "SHIFT")                   return KEY_LEFT_SHIFT;
+    if (t == "ALT")                     return KEY_LEFT_ALT;
+    return KEY_LEFT_GUI; // WIN / GUI / SUPER / META
+}
+
+// Devuelve true si la macro se puede ejecutar. Si no, 'motivo' dice por que.
+bool macroValida(const char* macro, String& motivo) {
+    String m = String(macro == nullptr ? "" : macro);
+    m.trim();
+    m.toUpperCase();
+    motivo = "";
+    if (m.length() == 0) return true; // sin accion asignada
+
+    // Multimedia
+    if (m == "PLAY" || m == "PLAY_PAUSE" || m == "MUTE" || m == "VOL" ||
+        m == "VOL+" || m == "VOL-" || m == "NEXT" || m == "PREV") {
+        return true;
+    }
+
+    // Combinacion con '+'
+    if (m.indexOf('+') != -1) {
+        String partes[8];
+        int n = 0;
+        int start = 0;
+        while (n < 8) {
+            int pos = m.indexOf('+', start);
+            partes[n++] = (pos == -1) ? m.substring(start) : m.substring(start, pos);
+            if (pos == -1) break;
+            start = pos + 1;
+        }
+        if (n < 2) {
+            motivo = "combinacion incompleta";
+            return false;
+        }
+        for (int i = 0; i < n - 1; i++) {
+            if (!esModificador(partes[i])) {
+                motivo = "solo una tecla final despues de los modificadores";
+                return false;
+            }
+        }
+        if (resolverTecla(partes[n - 1]) == 0) {
+            motivo = "tecla desconocida: " + partes[n - 1];
+            return false;
+        }
+        return true;
+    }
+
+    if (resolverTecla(m) == 0) {
+        motivo = "tecla desconocida: " + m;
+        return false;
+    }
+    return true;
+}
+
 void ejecutarMacroGenerica(const char* macro) {
     if (!macro || strlen(macro) == 0) return;
 
@@ -252,7 +373,7 @@ void ejecutarMacroGenerica(const char* macro) {
         hidMedia(hid, CONSUMER_CONTROL_MUTE, KEY_MEDIA_MUTE);
         return;
     }
-    if (m == "VOL+" || m == "VOLUME_UP") {
+    if (m == "VOL+" || m == "VOL" || m == "VOLUME_UP") { // "VOL" sin signo = subir volumen
         hidMedia(hid, CONSUMER_CONTROL_VOLUME_INCREMENT, KEY_MEDIA_VOLUME_UP);
         return;
     }
@@ -283,32 +404,26 @@ void ejecutarMacroGenerica(const char* macro) {
 
     // --- 3. COMBINACIONES COMPUESTAS CON MODIFICADORES (ej: CTRL+SHIFT+A, ALT+F4) ---
     if (m.indexOf('+') != -1) {
-        if (m.indexOf("CTRL") != -1)  hidPulsar(hid, KEY_LEFT_CTRL);
-        if (m.indexOf("SHIFT") != -1) hidPulsar(hid, KEY_LEFT_SHIFT);
-        if (m.indexOf("ALT") != -1)   hidPulsar(hid, KEY_LEFT_ALT);
-        if (m.indexOf("WIN") != -1)   hidPulsar(hid, KEY_LEFT_GUI);
-
-        String finalKey = m.substring(m.lastIndexOf('+') + 1);
-        finalKey.trim();
-
-        uint8_t k = 0;
-        if (finalKey.startsWith("F") && isdigit(finalKey[1])) {
-            int fNum = finalKey.substring(1).toInt();
-            if (fNum >= 1 && fNum <= 12) k = KEY_F1 + (fNum - 1);
-            else if (fNum >= 13 && fNum <= 24) k = KEY_F13 + (fNum - 13);
-        } else if (finalKey == "ESC") k = KEY_ESC;
-        else if (finalKey == "ENTER" || finalKey == "RETURN") k = KEY_RETURN;
-        else if (finalKey == "TAB") k = KEY_TAB;
-        else if (finalKey == "SPACE") k = ' ';
-        else if (finalKey == "BACKSPACE") k = KEY_BACKSPACE;
-        else if (finalKey.length() == 1) {
-            char c = finalKey[0];
-            if (c >= 'A' && c <= 'Z') c = tolower(c);
-            k = (uint8_t)c;
+        String partes[8];
+        int n = 0;
+        int start = 0;
+        while (n < 8) {
+            int pos = m.indexOf('+', start);
+            partes[n++] = (pos == -1) ? m.substring(start) : m.substring(start, pos);
+            if (pos == -1) break;
+            start = pos + 1;
         }
 
+        // Pulsar los modificadores: todas las partes menos la ultima
+        for (int i = 0; i < n - 1; i++) {
+            if (esModificador(partes[i])) hidPulsar(hid, codigoModificador(partes[i]));
+        }
+
+        uint8_t k = resolverTecla(partes[n - 1]);
         if (k != 0) {
             hidPulsar(hid, k);
+        } else {
+            Serial.printf("[MACRO] Tecla final desconocida en '%s'\n", m.c_str());
         }
 
         delay(30);
@@ -316,20 +431,11 @@ void ejecutarMacroGenerica(const char* macro) {
     } 
     // --- 4. TECLA SIMPLE DIRECTA (ej: "A", "ENTER", "ESC") ---
     else {
-        uint8_t k = 0;
-        if (m == "ESC") k = KEY_ESC;
-        else if (m == "ENTER") k = KEY_RETURN;
-        else if (m == "TAB") k = KEY_TAB;
-        else if (m == "SPACE") k = ' ';
-        else if (m == "BACKSPACE") k = KEY_BACKSPACE;
-        else if (m.length() == 1) {
-            char c = m[0];
-            if (c >= 'A' && c <= 'Z') c = tolower(c);
-            k = (uint8_t)c;
-        }
-
+        uint8_t k = resolverTecla(m);
         if (k != 0) {
             hidEscribir(hid, k);
+        } else {
+            Serial.printf("[MACRO] Tecla desconocida: '%s'\n", m.c_str());
         }
     }
 }
@@ -732,6 +838,7 @@ void procesarTramaSerie(String trama) {
         }
         guardarPerfilesNVS();
         Serial.println("[ESP32] 4 URLs Web actualizadas y guardadas en Flash.");
+        enviarAck("URLS");
     }
     // 4. Etiquetas de Botones Web: "WEBLABELS:YOUT,GITH,TWIT,WAPP"
     else if (trama.startsWith("WEBLABELS:")) {
@@ -748,6 +855,7 @@ void procesarTramaSerie(String trama) {
         guardarPerfilesNVS();
         actualizarLabelsWebUI();
         Serial.println("[ESP32] 4 Etiquetas Web actualizadas en pantalla y Flash.");
+        enviarAck("WEBLABELS");
     }
     // 5. Sincronización de Perfiles desde Python:
     else if (trama.startsWith("PERFIL:")) {
@@ -784,21 +892,29 @@ void procesarTramaSerie(String trama) {
                     botonesStr = resto.substring(secondColon + 1);
                 }
 
+                String macrosInvalidas = "";
                 int start = 0;
                 for (int b = 0; b < 5; b++) {
                     int comma = botonesStr.indexOf(',', start);
                     String btnItem = (comma != -1) ? botonesStr.substring(start, comma) : botonesStr.substring(start);
                     
                     int colon = btnItem.indexOf(':');
-                    if (colon != -1) {
-                        String macro = btnItem.substring(0, colon);
-                        String modo = btnItem.substring(colon + 1);
+                    String macro = (colon != -1) ? btnItem.substring(0, colon) : btnItem;
+                    String modo  = (colon != -1) ? btnItem.substring(colon + 1) : String("ONCE");
+                    macro.trim();
+                    modo.trim();
+                    modo.toUpperCase();
+                    if (modo != "LOOP") modo = "ONCE";
+
+                    String motivo;
+                    if (macroValida(macro.c_str(), motivo)) {
                         strncpy(listaPerfiles[targetIdx].botones[b].macro, macro.c_str(), sizeof(listaPerfiles[targetIdx].botones[b].macro));
-                        strncpy(listaPerfiles[targetIdx].botones[b].modo, modo.c_str(), sizeof(listaPerfiles[targetIdx].botones[b].modo));
                     } else {
-                        strncpy(listaPerfiles[targetIdx].botones[b].macro, btnItem.c_str(), sizeof(listaPerfiles[targetIdx].botones[b].macro));
-                        strncpy(listaPerfiles[targetIdx].botones[b].modo, "ONCE", sizeof(listaPerfiles[targetIdx].botones[b].modo));
+                        // No se pisa la macro anterior con un valor que no se puede ejecutar
+                        macrosInvalidas += String(" B") + String(b + 1) + "='" + macro + "' (" + motivo + ")";
+                        Serial.printf("[ESP32] Macro rechazada B%d: '%s' -> %s\n", b + 1, macro.c_str(), motivo.c_str());
                     }
+                    strncpy(listaPerfiles[targetIdx].botones[b].modo, modo.c_str(), sizeof(listaPerfiles[targetIdx].botones[b].modo));
 
                     if (comma == -1) break;
                     start = comma + 1;
@@ -809,6 +925,11 @@ void procesarTramaSerie(String trama) {
                     actualizarTextoPerfilUI();
                 }
                 Serial.printf("[ESP32] Perfil %d (%s) actualizado y guardado en Flash.\n", targetIdx + 1, listaPerfiles[targetIdx].nombre);
+                if (macrosInvalidas.length() > 0) {
+                    enviarError("PERFIL", "macro no valida:" + macrosInvalidas);
+                } else {
+                    enviarAck("PERFIL");
+                }
             }
         }
     }
@@ -831,6 +952,9 @@ void procesarTramaSerie(String trama) {
             guardarPerfilesNVS();
             actualizarTextoPerfilUI();
             Serial.printf("[ESP32] Perfil activo cambiado a %d: %s\n", perfilActualIdx + 1, listaPerfiles[perfilActualIdx].nombre);
+            enviarAck("SET_PROFILE");
+        } else {
+            enviarError("SET_PROFILE", "slot invalido: " + val);
         }
     }
     // 7. Petición de Perfiles guardados en Flash hacia la PC:
@@ -849,6 +973,7 @@ void procesarTramaSerie(String trama) {
             enviarTramaPC(String(pBuf));
         }
         enviarTramaPC("ACTIVE_PROFILE:" + String(perfilActualIdx + 1));
+        enviarAck("GET_PROFILES");
     }
 }
 
@@ -954,6 +1079,8 @@ void setup() {
     USB.begin();
 
     // 6. Inicializar Bluetooth Low Energy (HID Keyboard/Consumer + Serial UART)
+    // MTU grande: una trama larga (URLS con 4 URLs) entra en un solo paquete BLE.
+    NimBLEDevice::setMTU(247);
     bleKeyboard.begin();
 
     NimBLEServer* pServer = NimBLEDevice::getServer();
