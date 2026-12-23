@@ -12,7 +12,7 @@
 #include "soc/rtc_cntl_reg.h"
 #define LGFX_USE_V1
 #include <LovyanGFX.hpp>
-#include <lvgl.h>
+#include <lvgl.h> 
 #include <Preferences.h>
 #include <Wire.h>
 #include "esp_lcd_touch_axs5106l.h"
@@ -24,7 +24,10 @@
 #include "USBHIDConsumerControl.h"
 
 // Librería Bluetooth Low Energy (NimBLE)
-#include <BleKeyboard.h>
+// USBHIDKeyboard.h ya define las constantes KEY_* y el tipo KeyReport.
+// Con esta macro la librería BLE no las repite y no hay choque de nombres.
+#define NIMBLE_KEYBOARD_SKIP_KEY_CONSTANTS
+#include <NimBleKeyboard.h>   // teclado BLE para NimBLE-Arduino 2.x (API igual a BleKeyboard)
 #include <NimBLEDevice.h>
 
 // Deep Sleep y ADC de Batería
@@ -32,7 +35,7 @@
 #include "driver/rtc_io.h"
 
 // --- Configuración Batería LiPo ---
-#define PIN_BAT_ADC      12     // GPIO 12 = BAT_ADC (divisor 100k/100k → ×2)
+#define PIN_BAT_ADC      12     // GPIO 12 = BAT_ADC (divisor 200k/100k → ×3)
 #define BAT_V_MAX_MV   4200     // 100% — 4.20V
 #define BAT_V_MIN_MV   3500     // 10%  — 3.50V (umbral de apagado)
 #define BAT_UPDATE_MS  30000    // Intervalo de actualización: 30 segundos
@@ -193,6 +196,44 @@ char titulosWeb[4][8] = {
 // =============================================================================
 // 4. INTÉRPRETE DINÁMICO UNIVERSAL DE MACROS
 // =============================================================================
+// --- Transporte HID único: USB o BLE, nunca los dos a la vez ---
+#define HID_USB 0
+#define HID_BLE 1
+
+// Elige un solo destino para las teclas:
+// 1) Si el PC abrió el puerto USB (DTR activo), usa USB.
+// 2) Si no hay USB pero sí BLE conectado, usa BLE.
+// 3) Sin ningún enlace BLE, usa USB (es la única salida posible).
+int transporteHIDActivo() {
+    if ((bool)Serial) return HID_USB;
+    if (bleKeyboard.isConnected()) return HID_BLE;
+    return HID_USB;
+}
+
+void hidEscribir(int transporte, uint8_t tecla) {
+    if (transporte == HID_BLE) bleKeyboard.write(tecla);
+    else Keyboard.write(tecla);
+}
+
+void hidPulsar(int transporte, uint8_t tecla) {
+    if (transporte == HID_BLE) bleKeyboard.press(tecla);
+    else Keyboard.press(tecla);
+}
+
+void hidSoltarTodo(int transporte) {
+    if (transporte == HID_BLE) bleKeyboard.releaseAll();
+    else Keyboard.releaseAll();
+}
+
+void hidMedia(int transporte, uint16_t codigoUSB, const MediaKeyReport& codigoBLE) {
+    if (transporte == HID_BLE) {
+        bleKeyboard.write(codigoBLE);
+    } else {
+        ConsumerControl.press(codigoUSB);
+        ConsumerControl.release();
+    }
+}
+
 void ejecutarMacroGenerica(const char* macro) {
     if (!macro || strlen(macro) == 0) return;
 
@@ -200,43 +241,31 @@ void ejecutarMacroGenerica(const char* macro) {
     m.trim();
     m.toUpperCase();
 
-    bool bleOk = bleKeyboard.isConnected();
+    const int hid = transporteHIDActivo();
 
     // --- 1. COMANDOS MULTIMEDIA NATIVOS ---
     if (m == "PLAY" || m == "PLAY_PAUSE") {
-        ConsumerControl.press(CONSUMER_CONTROL_PLAY_PAUSE);
-        ConsumerControl.release();
-        if (bleOk) bleKeyboard.write(KEY_MEDIA_PLAY_PAUSE);
+        hidMedia(hid, CONSUMER_CONTROL_PLAY_PAUSE, KEY_MEDIA_PLAY_PAUSE);
         return;
     }
     if (m == "MUTE") {
-        ConsumerControl.press(CONSUMER_CONTROL_MUTE);
-        ConsumerControl.release();
-        if (bleOk) bleKeyboard.write(KEY_MEDIA_MUTE);
+        hidMedia(hid, CONSUMER_CONTROL_MUTE, KEY_MEDIA_MUTE);
         return;
     }
     if (m == "VOL+" || m == "VOLUME_UP") {
-        ConsumerControl.press(CONSUMER_CONTROL_VOLUME_INCREMENT);
-        ConsumerControl.release();
-        if (bleOk) bleKeyboard.write(KEY_MEDIA_VOLUME_UP);
+        hidMedia(hid, CONSUMER_CONTROL_VOLUME_INCREMENT, KEY_MEDIA_VOLUME_UP);
         return;
     }
     if (m == "VOL-" || m == "VOLUME_DECREMENT") {
-        ConsumerControl.press(CONSUMER_CONTROL_VOLUME_DECREMENT);
-        ConsumerControl.release();
-        if (bleOk) bleKeyboard.write(KEY_MEDIA_VOLUME_DOWN);
+        hidMedia(hid, CONSUMER_CONTROL_VOLUME_DECREMENT, KEY_MEDIA_VOLUME_DOWN);
         return;
     }
     if (m == "NEXT") {
-        ConsumerControl.press(CONSUMER_CONTROL_SCAN_NEXT);
-        ConsumerControl.release();
-        if (bleOk) bleKeyboard.write(KEY_MEDIA_NEXT_TRACK);
+        hidMedia(hid, CONSUMER_CONTROL_SCAN_NEXT, KEY_MEDIA_NEXT_TRACK);
         return;
     }
     if (m == "PREV") {
-        ConsumerControl.press(CONSUMER_CONTROL_SCAN_PREVIOUS);
-        ConsumerControl.release();
-        if (bleOk) bleKeyboard.write(KEY_MEDIA_PREVIOUS_TRACK);
+        hidMedia(hid, CONSUMER_CONTROL_SCAN_PREVIOUS, KEY_MEDIA_PREVIOUS_TRACK);
         return;
     }
 
@@ -247,18 +276,17 @@ void ejecutarMacroGenerica(const char* macro) {
         if (fNum >= 1 && fNum <= 12) k = KEY_F1 + (fNum - 1);
         else if (fNum >= 13 && fNum <= 24) k = KEY_F13 + (fNum - 13);
         if (k != 0) {
-            Keyboard.write(k);
-            if (bleOk) bleKeyboard.write(k);
+            hidEscribir(hid, k);
             return;
         }
     }
 
     // --- 3. COMBINACIONES COMPUESTAS CON MODIFICADORES (ej: CTRL+SHIFT+A, ALT+F4) ---
     if (m.indexOf('+') != -1) {
-        if (m.indexOf("CTRL") != -1)  { Keyboard.press(KEY_LEFT_CTRL);  if (bleOk) bleKeyboard.press(KEY_LEFT_CTRL); }
-        if (m.indexOf("SHIFT") != -1) { Keyboard.press(KEY_LEFT_SHIFT); if (bleOk) bleKeyboard.press(KEY_LEFT_SHIFT); }
-        if (m.indexOf("ALT") != -1)   { Keyboard.press(KEY_LEFT_ALT);   if (bleOk) bleKeyboard.press(KEY_LEFT_ALT); }
-        if (m.indexOf("WIN") != -1)   { Keyboard.press(KEY_LEFT_GUI);   if (bleOk) bleKeyboard.press(KEY_LEFT_GUI); }
+        if (m.indexOf("CTRL") != -1)  hidPulsar(hid, KEY_LEFT_CTRL);
+        if (m.indexOf("SHIFT") != -1) hidPulsar(hid, KEY_LEFT_SHIFT);
+        if (m.indexOf("ALT") != -1)   hidPulsar(hid, KEY_LEFT_ALT);
+        if (m.indexOf("WIN") != -1)   hidPulsar(hid, KEY_LEFT_GUI);
 
         String finalKey = m.substring(m.lastIndexOf('+') + 1);
         finalKey.trim();
@@ -280,13 +308,11 @@ void ejecutarMacroGenerica(const char* macro) {
         }
 
         if (k != 0) {
-            Keyboard.press(k);
-            if (bleOk) bleKeyboard.press(k);
+            hidPulsar(hid, k);
         }
 
         delay(30);
-        Keyboard.releaseAll();
-        if (bleOk) bleKeyboard.releaseAll();
+        hidSoltarTodo(hid);
     } 
     // --- 4. TECLA SIMPLE DIRECTA (ej: "A", "ENTER", "ESC") ---
     else {
@@ -303,8 +329,7 @@ void ejecutarMacroGenerica(const char* macro) {
         }
 
         if (k != 0) {
-            Keyboard.write(k);
-            if (bleOk) bleKeyboard.write(k);
+            hidEscribir(hid, k);
         }
     }
 }
@@ -587,6 +612,18 @@ extern "C" void apagarMacroPad() {
 // =============================================================================
 // 8. LECTURA Y EJECUCIÓN DE SWITCHES FÍSICOS
 // =============================================================================
+// --- Estado del modo LOOP: repetir la macro mientras el switch siga presionado ---
+bool loopActivo[5] = {false, false, false, false, false};
+unsigned long proximoLoop[5] = {0, 0, 0, 0, 0};
+const unsigned long LOOP_RETARDO_MS   = 500; // Espera antes del primer repetido
+const unsigned long LOOP_INTERVALO_MS = 120; // Tiempo entre repetidos
+
+// Recibe el texto del modo y no la estructura: Arduino genera los prototipos
+// de las funciones al inicio del archivo, donde BotonConfig aún no existe.
+bool macroEnModoLoop(const char* modo) {
+    return String(modo).equalsIgnoreCase("LOOP");
+}
+
 void ejecutarAccionSwitch(int switchIdx) {
     if (switchIdx < 0 || switchIdx >= 5) return;
     const BotonConfig& btn = listaPerfiles[perfilActualIdx].botones[switchIdx];
@@ -595,6 +632,12 @@ void ejecutarAccionSwitch(int switchIdx) {
                   switchIdx + 1, listaPerfiles[perfilActualIdx].nombre, btn.macro, btn.modo);
 
     ejecutarMacroGenerica(btn.macro);
+
+    // En modo LOOP se agenda el primer repetido; se detiene al soltar el switch
+    if (macroEnModoLoop(btn.modo)) {
+        loopActivo[switchIdx] = true;
+        proximoLoop[switchIdx] = millis() + LOOP_RETARDO_MS;
+    }
 }
 
 const uint8_t PINES_SWITCHES[5] = {PIN_SW1, PIN_SW2, PIN_SW3, PIN_SW4, PIN_SW5};
@@ -620,6 +663,25 @@ void verificarSwitchesFisicos() {
             }
         }
         estadoBotonPrevio[i] = lectura;
+    }
+}
+
+// Repite las macros en modo LOOP. Se llama en cada vuelta del loop().
+// No usa delay(): la UI y el resto de tareas siguen respondiendo.
+void procesarLoops() {
+    for (int i = 0; i < 5; i++) {
+        if (!loopActivo[i]) continue;
+
+        if (digitalRead(PINES_SWITCHES[i]) == HIGH) { // Switch soltado
+            loopActivo[i] = false;
+            continue;
+        }
+
+        if ((long)(millis() - proximoLoop[i]) >= 0) {
+            const BotonConfig& btn = listaPerfiles[perfilActualIdx].botones[i];
+            ejecutarMacroGenerica(btn.macro);
+            proximoLoop[i] = millis() + LOOP_INTERVALO_MS;
+        }
     }
 }
 
@@ -790,10 +852,23 @@ void procesarTramaSerie(String trama) {
     }
 }
 
+// Lectura serie sin bloquear: guarda bytes y procesa al llegar '\n' o '\r'
+static String bufferSerial = "";
+const unsigned int MAX_TRAMA_SERIAL = 512;
+
 void escucharSerialPC() {
     while (Serial.available() > 0) {
-        String linea = Serial.readStringUntil('\n');
-        procesarTramaSerie(linea);
+        char c = (char)Serial.read();
+        if (c == '\n' || c == '\r') {
+            if (bufferSerial.length() > 0) {
+                procesarTramaSerie(bufferSerial);
+                bufferSerial = "";
+            }
+        } else if (bufferSerial.length() < MAX_TRAMA_SERIAL) {
+            bufferSerial += c;
+        } else {
+            bufferSerial = ""; // Trama demasiado larga: se descarta
+        }
     }
 }
 
@@ -908,6 +983,7 @@ void setup() {
 void loop() {
     lv_timer_handler();
     verificarSwitchesFisicos();
+    procesarLoops();
     actualizarBateriaUI();
     escucharSerialPC();
     delay(5);
