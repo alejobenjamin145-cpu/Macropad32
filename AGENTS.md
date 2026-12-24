@@ -123,7 +123,7 @@ El ESP32 junta los trozos hasta recibir el salto de linea.
 - **Constante:** `TROZO_BLE_SEGURO = 20` en `App/comm.py`.
 - **Motivo:** 20 bytes caben en el MTU minimo de BLE (23). Asi la trama no se trunca, aunque el MTU negociado sea chico.
 - **Envio:** `enviar_trama()` corta la trama en trozos de 20 bytes y los escribe en orden con `WRITE_WITHOUT_RESPONSE`. Solo despues del ultimo trozo se procesa la trama completa.
-- **Firmware:** `NimBLEDevice::setMTU(247)` se llama antes de `bleKeyboard.begin()` para negociar un MTU grande. El troceo de la app no depende de este valor.
+- **Firmware:** `NimBLEDevice::setMTU(247)` se llama **despues** de `bleKeyboard.begin()` para negociar un MTU grande. Si se llama antes, el host NimBLE todavia no esta inicializado, el mutex del host no existe y el ESP reinicia en bucle. El troceo de la app no depende de este valor.
 - **USB:** no se trocea. Se escribe la trama completa en el puerto serie.
 
 ---

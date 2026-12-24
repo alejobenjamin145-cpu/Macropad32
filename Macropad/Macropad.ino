@@ -1079,9 +1079,11 @@ void setup() {
     USB.begin();
 
     // 6. Inicializar Bluetooth Low Energy (HID Keyboard/Consumer + Serial UART)
-    // MTU grande: una trama larga (URLS con 4 URLs) entra en un solo paquete BLE.
-    NimBLEDevice::setMTU(247);
     bleKeyboard.begin();
+    // MTU grande: una trama larga (URLS con 4 URLs) entra en un solo paquete BLE.
+    // Importante: va DESPUES de begin(). Antes, el host NimBLE no esta inicializado
+    // y setMTU() falla en el mutex del host (assert) y reinicia el ESP.
+    NimBLEDevice::setMTU(247);
 
     NimBLEServer* pServer = NimBLEDevice::getServer();
     if (pServer) {
