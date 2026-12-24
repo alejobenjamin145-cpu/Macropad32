@@ -28,6 +28,24 @@ try:
 except Exception:
     HAS_PYCAW = False
 
+
+_com_estado = threading.local()
+
+
+def _asegurar_com():
+    """Inicializa COM en el hilo actual. pycaw y WMI lo necesitan."""
+    if getattr(_com_estado, "iniciado", False):
+        return
+    try:
+        import comtypes
+        comtypes.CoInitialize()
+    except Exception:
+        try:
+            ctypes.windll.ole32.CoInitialize(None)
+        except Exception:
+            return
+    _com_estado.iniciado = True
+
 try:
     import screen_brightness_control as sbc
     HAS_SBC = True
@@ -57,6 +75,7 @@ def set_windows_volume(percent):
     """Ajusta el volumen maestro de Windows (0 a 100)"""
     if not HAS_PYCAW:
         return
+    _asegurar_com()
     try:
         scalar = max(0.0, min(1.0, float(percent) / 100.0))
         devices = AudioUtilities.GetSpeakers()
@@ -75,6 +94,7 @@ def set_pc_brightness(percent):
     """Ajusta el brillo de la pantalla de Windows (0 a 100)"""
     if not HAS_SBC:
         return
+    _asegurar_com()
     try:
         sbc.set_brightness(int(percent))
         print(f"[PC] Brillo establecido al {percent}%")

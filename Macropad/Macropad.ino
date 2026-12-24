@@ -110,11 +110,11 @@ void enviarError(const char* etiqueta, const String& detalle) {
 // =============================================================================
 // 1. CONFIGURACIÓN DE PINES (Fácilmente modificables)
 // =============================================================================
-#define PIN_SW1  1
-#define PIN_SW2  2
-#define PIN_SW3  3
-#define PIN_SW4  4
-#define PIN_SW5  6  // Pin asignado al switch 5 (modificable según tu cableado)
+#define PIN_SW1  6
+#define PIN_SW2  4
+#define PIN_SW3  2
+#define PIN_SW4  1
+#define PIN_SW5  3  // Pin asignado al switch 5 (modificable según tu cableado)
 
 // Pines I2C del Táctil AXS5106L
 #define TOUCH_I2C_SDA  42
@@ -593,10 +593,13 @@ extern "C" void enviarComandoPC(const char* comando, int valor) {
 }
 
 extern "C" void ejecutarAccionMedia(const char* comando) {
+    // Un solo envio: la tecla multimedia sale por HID (USB o BLE).
+    // Antes tambien se mandaba "CMD:MEDIA:<comando>" a la app, y la app
+    // emulaba la misma tecla en el PC: la tecla se ejecutaba DOS veces.
+    // En PLAY/MUTE (que alternan) el doble envio se anulaba y parecia que
+    // no andaba; en NEXT/PREV saltaba dos pistas. La app no duplica.
     ejecutarMacroGenerica(comando);
-    char buf[64];
-    snprintf(buf, sizeof(buf), "CMD:MEDIA:%s", comando);
-    enviarTramaPC(String(buf));
+    Serial.printf("[MEDIA] %s\n", comando);
 }
 
 extern "C" void ejecutarAccionWeb(int index) {

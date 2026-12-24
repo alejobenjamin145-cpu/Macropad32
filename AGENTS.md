@@ -147,10 +147,17 @@ El ESP32 junta los trozos hasta recibir el salto de linea.
    - Constante de wakeup: `ESP_EXT1_WAKEUP_ANY_LOW`.
 4. **Desconexión USB Serial en Boot:**
    - El USB CDC del ESP32-S3 requiere ~2 a 2.5 segundos tras el arranque para re-enumerar en el host PC. Se añadió un delay de espera para no perder logs de boot (`esp_reset_reason()`).
+5. **Teclas multimedia de la pantalla duplicadas o saltadas:**
+   - **Causa:** `ejecutarAccionMedia()` mandaba la tecla por HID y ademas enviaba `CMD:MEDIA:<accion>` a la app. La app repetia la tecla (play/pausa se anulaba y next/prev saltaba dos pistas).
+   - **Solucion:** `ejecutarAccionMedia()` solo manda la tecla por HID y deja un log serie (`[MEDIA] ...`). La app no repite las teclas del pad; `CMD:MEDIA:` queda solo para macros que lo usen.
+6. **Error `No se ha llamado a CoInitialize` al cambiar el volumen:**
+   - **Causa:** `pycaw` usa COM. El hilo que lee el puerto serie no inicializa COM.
+   - **Solucion:** `App/comm.py` llama a `_asegurar_com()` (que ejecuta `comtypes.CoInitialize()` una vez por hilo) dentro de `set_windows_volume()` y `set_pc_brightness()`.
+   - **Dependencias (Python 3.12 y 3.14):** `pyserial`, `pycaw`, `comtypes`, `screen-brightness-control`, y los paquetes `winrt-*` para BLE.
 
 ---
 
 ## 6. App de Escritorio (Python)
-- **Archivos:** `app_restyled.py` (aplicación principal con CustomTkinter) y `comm.py` (capa de enlace serie/BLE).
+- **Archivos:** `App/Appad.py` (aplicación principal con CustomTkinter), `App/comm.py` (capa de enlace serie/BLE) y `App/config.json`.
 - Configuración guardada en `config.json`.
 - Maneja 4 perfiles con soporte completo de 5 botones (`B1` a `B5`).
