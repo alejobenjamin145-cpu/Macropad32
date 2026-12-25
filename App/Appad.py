@@ -1,23 +1,57 @@
-import customtkinter as ctk
-import psutil
+# -*- coding: utf-8 -*-
 import json
 import os
 import copy
+import random
 import shutil
 import threading
+import tkinter as tk
+from collections import deque
 from datetime import datetime
 from tkinter import messagebox
+
+from PIL import ImageTk
+import psutil
+
+import aero
 from comm import ESP32Communicator, slot_perfil
 
-# Configuración visual global
-ctk.set_appearance_mode("Dark")
-
 CONFIG_FILE = "config.json"
+
+ANCHO, ALTO = 1000, 690
+MARGEN = 12
+FUENTE = "Segoe UI"
+TEXTO = aero.TEXTO
+TEXTO_SUAVE = aero.TEXTO_SUAVE
+FONDO_CAMPO = "#FAFEFF"
 
 OPCIONES_PRESETS = [
     "Personalizado", "CTRL+C", "CTRL+V", "CTRL+Z", "CTRL+S", "CTRL+X",
     "F13", "F14", "F15", "F16", "PLAY", "MUTE", "VOL+", "VOL-", "NEXT", "PREV"
 ]
+
+# Plantillas: llenan los 5 switches de una vez. Cada fila es (macro, modo).
+PLANTILLAS = {
+    "Gaming": [("MUTE", "ONCE"), ("F13", "ONCE"), ("F14", "ONCE"),
+               ("F15", "ONCE"), ("F16", "ONCE")],
+    "OBS Studio": [("F13", "ONCE"), ("F14", "ONCE"), ("F15", "ONCE"),
+                   ("MUTE", "ONCE"), ("CTRL+SHIFT+S", "ONCE")],
+    "VS Code": [("CTRL+SHIFT+P", "ONCE"), ("CTRL+S", "ONCE"),
+                ("CTRL+SHIFT+F", "ONCE"), ("F5", "ONCE"), ("CTRL+B", "ONCE")],
+    "Photoshop": [("CTRL+Z", "ONCE"), ("CTRL+ALT+Z", "ONCE"), ("F7", "ONCE"),
+                  ("CTRL+J", "ONCE"), ("CTRL+T", "ONCE")],
+    "Excel": [("F2", "ONCE"), ("F4", "ONCE"), ("CTRL+C", "ONCE"),
+              ("CTRL+V", "ONCE"), ("CTRL+Z", "ONCE")],
+    "Navegador": [("CTRL+T", "ONCE"), ("CTRL+W", "ONCE"),
+                  ("CTRL+SHIFT+T", "ONCE"), ("CTRL+L", "ONCE"), ("F5", "ONCE")],
+    "Media": [("PLAY", "ONCE"), ("MUTE", "ONCE"), ("VOL+", "LOOP"),
+              ("VOL-", "LOOP"), ("NEXT", "ONCE")],
+}
+OPCIONES_PLANTILLAS = ["Personalizado"] + list(PLANTILLAS.keys())
+
+NOMBRE_MAX = 19  # el firmware guarda el nombre en char[20]
+MACRO_MAX = 63   # el firmware guarda la macro en char[64]
+PREFIJO_SECUENCIA = "SEC:"  # SEC:CTRL+C|CTRL+V = pulsar una combinacion despues de otra
 
 # Teclas que el firmware sabe ejecutar ademas de letras, numeros y F1..F24
 TECLAS_VALIDAS = {
@@ -46,6 +80,17 @@ def validar_macro(texto):
     """Devuelve (ok, motivo). Usa las mismas reglas que el firmware."""
     m = sanitizar_macro(texto)
     if not m:
+        return True, ""
+    if len(m) > MACRO_MAX:
+        return False, f"macro demasiado larga (maximo {MACRO_MAX} caracteres)"
+    if m.startswith(PREFIJO_SECUENCIA):
+        pasos = [p for p in m[len(PREFIJO_SECUENCIA):].split("|") if p]
+        if not pasos:
+            return False, "secuencia vacia"
+        for i, paso in enumerate(pasos, start=1):
+            ok, motivo = validar_macro(paso)
+            if not ok:
+                return False, f"paso {i} ({paso}): {motivo}"
         return True, ""
     if m in MACROS_MEDIA:
         return True, ""
@@ -119,7 +164,15 @@ def sanitizar_macro(texto):
     t = texto.strip().upper()
     if not t:
         return ""
-    
+
+    # Secuencia: se limpia cada paso por separado y se vuelve a unir con '|'
+    if t.startswith(PREFIJO_SECUENCIA):
+        pasos = [sanitizar_macro(p) for p in t[len(PREFIJO_SECUENCIA):].split("|")]
+        pasos = [p for p in pasos if p]
+        if not pasos:
+            return ""
+        return PREFIJO_SECUENCIA + "|".join(pasos)
+
     mapeo_rapido = {
         "PLAY/PAUSE": "PLAY",
         "PLAY_PAUSE": "PLAY",
@@ -144,74 +197,225 @@ def sanitizar_macro(texto):
     partes = [p.strip() for p in t.split("+") if p.strip()]
     if not partes:
         return ""
- 
+
     mods_orden = ["CTRL", "SHIFT", "ALT", "WIN"]
     mods_presentes = [m for m in mods_orden if m in partes]
     teclas_base = [p for p in partes if p not in mods_orden]
-    
+
     resultado = mods_presentes + teclas_base
     return "+".join(resultado)
 
 
-class MacroRecorderModal(ctk.CTkToplevel):
+# ---------------------------------------------------------------------------
+# CONTROLES GLOSSY SOBRE CANVAS
+# ---------------------------------------------------------------------------
+
+class BotonLiquido:
+    """Boton pildora con imagenes Pillow (normal, hover, activo, gris)."""
+
+    def __init__(self, canvas, x, y, w, h, texto, comando=None, tono="azul",
+                 tam_fuente=11, radio=None, estado="normal"):
+        self.canvas = canvas
+        self.x, self.y, self.w, self.h = x, y, w, h
+        self.comando = comando
+        self.tono = tono
+        self.tam_fuente = tam_fuente
+        self.radio = radio if radio is not None else (h // 2 if h <= 36 else 14)
+        self._estado = estado
+        self._visible = True
+        self._imgs = {}
+        self._tag = f"btn{id(self)}"
+        self.item_img = canvas.create_image(x, y, anchor="nw", tags=(self._tag,))
+        self.item_txt = canvas.create_text(
+            x + w / 2, y + h / 2, text=texto,
+            font=(FUENTE, tam_fuente, "bold"), fill=self._color_texto(), tags=(self._tag,))
+        self._pintar(self._estado)
+        canvas.tag_bind(self._tag, "<Enter>", self._hover)
+        canvas.tag_bind(self._tag, "<Leave>", self._salir)
+        canvas.tag_bind(self._tag, "<ButtonPress-1>", self._presionar)
+        canvas.tag_bind(self._tag, "<ButtonRelease-1>", self._soltar)
+
+    def _color_texto(self):
+        return aero.TONOS.get(self.tono, aero.TONOS["azul"])[2]
+
+    def _imagen(self, estado):
+        clave = (self.tono, estado)
+        if clave not in self._imgs:
+            self._imgs[clave] = ImageTk.PhotoImage(
+                aero.boton(self.w, self.h, self.tono, estado, radio=self.radio))
+        return self._imgs[clave]
+
+    def _pintar(self, estado):
+        self._estado = estado
+        self.canvas.itemconfigure(self.item_img, image=self._imagen(estado))
+        self.canvas.itemconfigure(self.item_txt, fill=self._color_texto())
+        self.canvas.config(cursor="hand2" if estado != "disabled" and self._visible else "")
+
+    def _hover(self, _e=None):
+        if self._visible and self._estado == "normal":
+            self._pintar("hover")
+
+    def _salir(self, _e=None):
+        if self._visible and self._estado in ("hover", "activo"):
+            self._pintar("normal")
+
+    def _presionar(self, _e=None):
+        if self._visible and self._estado in ("normal", "hover"):
+            self._pintar("activo")
+            self.canvas.move(self.item_txt, 0, 1)
+
+    def _soltar(self, _e=None):
+        if not self._visible or self._estado not in ("normal", "hover", "activo"):
+            return
+        self.canvas.move(self.item_txt, 0, -1)
+        self._pintar("hover")
+        if self.comando:
+            try:
+                self.comando()
+            except Exception as e:
+                print(f"[UI] Error en boton: {e}")
+
+    def configurar(self, texto=None, tono=None, estado=None):
+        if tono is not None:
+            self.tono = tono
+        if estado is not None:
+            self._estado = estado
+        if texto is not None:
+            self.canvas.itemconfigure(self.item_txt, text=texto)
+        self._pintar(self._estado)
+
+    configure = configurar
+
+    def mostrar(self, visible):
+        self._visible = visible
+        est = "normal" if visible else "hidden"
+        self.canvas.itemconfigure(self.item_img, state=est)
+        self.canvas.itemconfigure(self.item_txt, state=est)
+        self.canvas.config(cursor="" if not visible else "hand2")
+
+
+class EtiquetaEstado:
+    """Pastilla clara con punto luminoso y texto de estado."""
+
+    def __init__(self, canvas, x, y, w, h, texto, color="#B45309"):
+        self.canvas = canvas
+        self.img, pad = aero.campo(w, h)
+        self.img = ImageTk.PhotoImage(self.img)
+        self.item_img = canvas.create_image(x - pad, y - pad, anchor="nw", image=self.img)
+        self._puntos = {}
+        self.item_punto = canvas.create_image(x + 17, y + h / 2, anchor="center",
+                                              image=self._punto(color))
+        self.item_txt = canvas.create_text(x + 30, y + h / 2, anchor="w", text=texto,
+                                           font=(FUENTE, 10, "bold"), fill=color)
+        self._eje = (x, y, w, h)
+
+    def _punto(self, color):
+        if color not in self._puntos:
+            self._puntos[color] = ImageTk.PhotoImage(aero.punto(color, 9))
+        return self._puntos[color]
+
+    def configure(self, text=None, text_color=None):
+        if text is not None:
+            self.canvas.itemconfigure(self.item_txt, text=text)
+        if text_color is not None:
+            self.canvas.itemconfigure(self.item_txt, fill=text_color)
+            self.canvas.itemconfigure(self.item_punto, image=self._punto(text_color))
+
+
+class Desplegable:
+    """Selector con aspecto de boton claro y lista desplegable."""
+
+    def __init__(self, canvas, x, y, w, h, valores, comando=None, valor=None, tam_fuente=10):
+        self.canvas = canvas
+        self.valores = list(valores)
+        self.comando = comando
+        self.valor = valor if valor is not None else (self.valores[0] if self.valores else "")
+        self._popup = None
+        self.boton = BotonLiquido(canvas, x, y, w, h, self._etiqueta(), comando=self.abrir,
+                                  tono="claro", tam_fuente=tam_fuente)
+
+    def _etiqueta(self):
+        return f"{self.valor}  ▾"
+
+    def set(self, valor):
+        self.valor = valor
+        if valor not in self.valores:
+            self.valores.append(valor)
+        self.boton.configurar(texto=self._etiqueta())
+
+    def get(self):
+        return self.valor
+
+    def configure(self, values=None, text=None):
+        if values is not None:
+            self.valores = list(values)
+            if self.valor not in self.valores and self.valores:
+                self.valor = self.valores[0]
+            self.boton.configurar(texto=self._etiqueta())
+
+    def mostrar(self, visible):
+        if not visible and self._popup is not None:
+            self._cerrar()
+        self.boton.mostrar(visible)
+
+    def opciones(self):
+        return self.valores
+
+    def abrir(self):
+        if self._popup is not None:
+            self._cerrar()
+            return
+        c = self.canvas
+        px = c.winfo_rootx() + self.boton.x
+        py = c.winfo_rooty() + self.boton.y + self.boton.h + 2
+        top = tk.Toplevel(c)
+        top.overrideredirect(True)
+        top.attributes("-topmost", True)
+        top.configure(bg="#48BCEE", padx=2, pady=2)
+        alto = min(10, max(1, len(self.valores))) * 24 + 6
+        top.geometry(f"{self.boton.w + 4}x{alto}+{px}+{py}")
+        lista = tk.Listbox(top, bg="#F7FDFF", fg=TEXTO, selectbackground="#0C94E0",
+                           selectforeground="#FFFFFF", font=(FUENTE, 10), relief="flat",
+                           highlightthickness=0, activestyle="none", bd=0)
+        for v in self.valores:
+            lista.insert("end", v)
+        lista.pack(fill="both", expand=True)
+        if self.valor in self.valores:
+            i = self.valores.index(self.valor)
+            lista.selection_set(i)
+            lista.see(i)
+
+        def elegir(_e=None):
+            sel = lista.curselection()
+            if sel:
+                self.set(self.valores[sel[0]])
+                cb, valor = self.comando, self.valor
+                self._cerrar()
+                if cb:
+                    cb(valor)
+
+        lista.bind("<ButtonRelease-1>", elegir)
+        lista.bind("<Return>", elegir)
+        lista.bind("<Escape>", lambda e: self._cerrar())
+        top.after(120, lambda: lista.bind("<FocusOut>", lambda e: self._cerrar()))
+        top.after(40, lista.focus_set)
+        self._popup = top
+
+    def _cerrar(self):
+        if self._popup is not None:
+            try:
+                self._popup.destroy()
+            except Exception:
+                pass
+            self._popup = None
+
+
+# ---------------------------------------------------------------------------
+# GRABADOR DE MACROS
+# ---------------------------------------------------------------------------
+
+class MacroRecorderModal(tk.Toplevel):
     """Modal flotante para captura de comandos de teclado."""
-    def __init__(self, parent, callback_resultado):
-        super().__init__(parent)
-        self.title("Grabador de Macro")
-        self.geometry("400x220")
-        self.configure(fg_color="#0F172A")
-        self.resizable(False, False)
-        
-        self.callback = callback_resultado
-        self.teclas_presionadas = set()
-        self.teclas_fisicas = set()
-        self.capturando = False
-        self.macro_resultante = ""
-
-        self.attributes("-topmost", True)
-        self.grab_set()
-
-        self.card = ctk.CTkFrame(
-            self, 
-            fg_color="#1E293B", 
-            border_color="#334155", 
-            border_width=1, 
-            corner_radius=16
-        )
-        self.card.pack(fill="both", expand=True, padx=15, pady=15)
-
-        self.label_instruccion = ctk.CTkLabel(
-            self.card, 
-            text="Presiona la combinación en tu teclado...", 
-            font=("Segoe UI", 13),
-            text_color="#94A3B8"
-        )
-        self.label_instruccion.pack(pady=(20, 5))
-
-        self.label_macro = ctk.CTkLabel(
-            self.card, 
-            text="[ Esperando teclas... ]", 
-            font=("Segoe UI", 16, "bold"), 
-            text_color="#38BDF8"
-        )
-        self.label_macro.pack(pady=15)
-
-        self.btn_confirmar = ctk.CTkButton(
-            self.card, 
-            text="Confirmar Macro", 
-            state="disabled", 
-            font=("Segoe UI", 12, "bold"),
-            fg_color="#2563EB",
-            hover_color="#1D4ED8",
-            corner_radius=10,
-            height=36,
-            command=self.confirmar
-        )
-        self.btn_confirmar.pack(pady=10)
-
-        self.bind("<KeyPress>", self.al_presionar)
-        self.bind("<KeyRelease>", self.al_soltar)
-
     MAPA_TECLAS = {
         "CONTROL_L": "CTRL", "CONTROL_R": "CTRL",
         "SHIFT_L": "SHIFT", "SHIFT_R": "SHIFT",
@@ -225,6 +429,50 @@ class MacroRecorderModal(ctk.CTkToplevel):
         "UP": "UP", "DOWN": "DOWN", "LEFT": "LEFT", "RIGHT": "RIGHT",
         "CAPS_LOCK": "CAPSLOCK", "MENU": "MENU",
     }
+
+    def __init__(self, parent, callback_resultado):
+        super().__init__(parent)
+        self.title("Grabador de Macro")
+        self.resizable(False, False)
+        self.configure(bg="#8FDDF6")
+
+        self.callback = callback_resultado
+        self.teclas_presionadas = set()
+        self.teclas_fisicas = set()
+        self.capturando = False
+        self.macro_resultante = ""
+        self._refs = []
+
+        ancho, alto = 400, 230
+        self.update_idletasks()
+        px = parent.winfo_rootx() + (parent.winfo_width() - ancho) // 2
+        py = parent.winfo_rooty() + (parent.winfo_height() - alto) // 3
+        self.geometry(f"{ancho}x{alto}+{max(0, px)}+{max(0, py)}")
+        self.attributes("-topmost", True)
+        self.grab_set()
+
+        self.canvas = tk.Canvas(self, width=ancho, height=alto, highlightthickness=0, bd=0)
+        self.canvas.pack(fill="both", expand=True)
+        fondo = aero.fondo_atmosfera(ancho, alto)
+        self._img_fondo = ImageTk.PhotoImage(fondo)
+        self._refs.append(self._img_fondo)
+        self.canvas.create_image(0, 0, anchor="nw", image=self._img_fondo)
+
+        panel, pad = aero.panel_glass(fondo, 12, 12, ancho - 24, alto - 24, radio=16)
+        self._panel_ref = ImageTk.PhotoImage(panel)
+        self._refs.append(self._panel_ref)
+        self.canvas.create_image(12 - pad, 12 - pad, anchor="nw", image=self._panel_ref)
+
+        self.canvas.create_text(ancho / 2, 52, text="Presiona la combinación en tu teclado...",
+                                font=(FUENTE, 11), fill=TEXTO_SUAVE)
+        self.item_macro = self.canvas.create_text(ancho / 2, 100, text="[ Esperando teclas... ]",
+                                                  font=(FUENTE, 16, "bold"), fill=TEXTO)
+        self.btn_confirmar = BotonLiquido(self.canvas, 110, 150, 180, 44,
+                                          "Confirmar macro", comando=self.confirmar,
+                                          tono="lima", estado="disabled", tam_fuente=12)
+
+        self.bind("<KeyPress>", self.al_presionar)
+        self.bind("<KeyRelease>", self.al_soltar)
 
     def al_presionar(self, event):
         nombre_tecla = self.normalizar_tecla(event)
@@ -248,7 +496,7 @@ class MacroRecorderModal(ctk.CTkToplevel):
             # Se soltaron todas las teclas: la captura termino
             self.capturando = False
             if self.macro_resultante:
-                self.btn_confirmar.configure(state="normal")
+                self.btn_confirmar.configurar(estado="normal")
 
     def normalizar_tecla(self, event):
         keysym = event.keysym.upper()
@@ -265,7 +513,7 @@ class MacroRecorderModal(ctk.CTkToplevel):
         combinacion = mods + resto
         if combinacion:
             self.macro_resultante = "+".join(combinacion)
-            self.label_macro.configure(text=self.macro_resultante)
+            self.canvas.itemconfigure(self.item_macro, text=self.macro_resultante)
 
     def confirmar(self):
         self.grab_release()
@@ -273,7 +521,56 @@ class MacroRecorderModal(ctk.CTkToplevel):
         self.destroy()
 
 
-class MacroPadApp(ctk.CTk):
+# ---------------------------------------------------------------------------
+# VENTANA PRINCIPAL
+# ---------------------------------------------------------------------------
+
+class MonitorPad(tk.Toplevel):
+    """Ventana de actividad: muestra lo que el pad manda por serie o BLE."""
+
+    def __init__(self, parent, lineas=()):
+        super().__init__(parent)
+        self.title("Actividad del MacroPad")
+        self.configure(bg="#DDF5FE")
+        ancho, alto = 640, 380
+        self.geometry(f"{ancho}x{alto}+{parent.winfo_rootx() + 80}+{parent.winfo_rooty() + 60}")
+
+        self.texto = tk.Text(self, bg="#FAFEFF", fg=TEXTO, font=("Consolas", 9),
+                             relief="flat", bd=0, wrap="word", state="disabled",
+                             padx=8, pady=6)
+        self.texto.pack(fill="both", expand=True, padx=12, pady=(10, 6))
+
+        barra = tk.Frame(self, bg="#DDF5FE")
+        barra.pack(fill="x", padx=12, pady=(0, 10))
+        self.contador = tk.Label(barra, text="0 líneas", bg="#DDF5FE", fg=TEXTO_SUAVE,
+                                 font=(FUENTE, 9))
+        self.contador.pack(side="left")
+        tk.Button(barra, text="Limpiar", command=self.limpiar, relief="flat",
+                  bg="#0C94E0", fg="#FFFFFF", activebackground="#52D0FF",
+                  activeforeground="#FFFFFF", font=(FUENTE, 9, "bold"),
+                  cursor="hand2", padx=12).pack(side="right")
+
+        self._n = 0
+        for linea in lineas:
+            self.agregar(linea)
+
+    def agregar(self, texto):
+        self._n += 1
+        self.texto.configure(state="normal")
+        self.texto.insert("end", f"{datetime.now().strftime('%H:%M:%S')}  {texto}\n")
+        self.texto.see("end")
+        self.texto.configure(state="disabled")
+        self.contador.configure(text=f"{self._n} líneas")
+
+    def limpiar(self):
+        self.texto.configure(state="normal")
+        self.texto.delete("1.0", "end")
+        self.texto.configure(state="disabled")
+        self._n = 0
+        self.contador.configure(text="0 líneas")
+
+
+class MacroPadApp(tk.Tk):
     def __init__(self):
         super().__init__()
 
@@ -281,13 +578,13 @@ class MacroPadApp(ctk.CTk):
         self.comm.on_status_changed = self._al_cambiar_estado_conexion
         self.comm.on_profile_changed = self._al_cambiar_perfil_desde_esp32
         self.comm.on_ack = self._al_recibir_ack
+        self.comm.on_perfiles_recibidos = self._al_recibir_perfiles_del_pad
+        self.comm.on_battery = self._al_recibir_bateria_pad
+        self.comm.on_log = self._al_recibir_linea
 
         self.title("Control Center — ESP32 Liquid MacroPad")
-        self.geometry("980x780")
-        self.configure(fg_color="#090D16")
-
-        # Iniciar maximizada
-        self.after(10, lambda: self.state("zoomed"))
+        self.resizable(False, False)
+        self.configure(bg="#8FDDF6")
 
         self.config_data = self.cargar_configuracion()
         self.aviso_config = getattr(self, "aviso_config", "")
@@ -303,13 +600,31 @@ class MacroPadApp(ctk.CTk):
         self.btns_modo = {}
         self.web_inputs = []  # Lista de dicts: {'entry_label': ..., 'entry_url': ...}
         self.editando_nombre = False
+        self._refs = []
+        self._burbujas = []
+        self._tn = {}
+        self._comparando_pad = False
+        self._monitor = None
+        self._log_pad = deque(maxlen=200)
+        self._ultima_hora_enviada = None
 
         self.crear_widgets()
+        self._centrar()
         if self.aviso_config:
             self.after(300, self._mostrar_aviso_config)
         threading.Thread(target=lambda: self.comm.conectar(self.modo_actual), daemon=True).start()
         self.actualizar_metricas()
 
+    def _centrar(self):
+        self.update_idletasks()
+        ancho, alto = ANCHO + 2 * MARGEN, ALTO + 2 * MARGEN
+        x = (self.winfo_screenwidth() - ancho) // 2
+        y = max(0, (self.winfo_screenheight() - alto) // 2 - 20)
+        self.geometry(f"{ancho}x{alto}+{x}+{y}")
+
+    # ------------------------------------------------------------------
+    # CONFIGURACION (logica sin cambios)
+    # ------------------------------------------------------------------
     def respaldar_configuracion(self, motivo=""):
         """Copia config.json antes de sobrescribirlo, para no perder datos."""
         if not os.path.exists(CONFIG_FILE):
@@ -412,379 +727,256 @@ class MacroPadApp(ctk.CTk):
                 return key
         return self.config_data["perfil_activo"]
 
+    # ------------------------------------------------------------------
+    # AYUDAS DE DIBUJO
+    # ------------------------------------------------------------------
+    def _tk(self, img):
+        foto = ImageTk.PhotoImage(img)
+        self._refs.append(foto)
+        return foto
+
+    def _panel(self, x, y, w, h, radio=16):
+        img, pad = aero.panel_glass(self._fondo, x, y, w, h, radio=radio)
+        return self.canvas.create_image(x - pad, y - pad, anchor="nw", image=self._tk(img))
+
+    def _pildora_clara(self, x, y, w, h, texto, tam_fuente=9, color_texto=None, negrita=True):
+        img, pad = aero.campo(w, h, radio=8)
+        self.canvas.create_image(x - pad, y - pad, anchor="nw", image=self._tk(img))
+        fuente = (FUENTE, tam_fuente, "bold") if negrita else (FUENTE, tam_fuente)
+        return self.canvas.create_text(x + w / 2, y + h / 2, text=texto, font=fuente,
+                                       fill=color_texto or TEXTO)
+
+    def _campo(self, x, y, w, h, valor="", tam_fuente=10, negrita=False,
+               alinear="left", color_texto=None):
+        img_n, pad = aero.campo(w, h, radio=8)
+        img_f, _ = aero.campo(w, h, radio=8, enfocado=True)
+        img_n, img_f = self._tk(img_n), self._tk(img_f)
+        item_img = self.canvas.create_image(x - pad, y - pad, anchor="nw", image=img_n)
+        entry = tk.Entry(
+            self.canvas, bg=FONDO_CAMPO, fg=color_texto or TEXTO, relief="flat", bd=0,
+            highlightthickness=0, insertbackground="#0C94E0",
+            font=(FUENTE, tam_fuente, "bold") if negrita else (FUENTE, tam_fuente),
+            justify=alinear)
+        if valor:
+            entry.insert(0, valor)
+        item_win = self.canvas.create_window(x + 9, y + (h - 22) / 2, anchor="nw",
+                                             window=entry, width=w - 18, height=22)
+        entry.bind("<FocusIn>", lambda ev, it=item_img, f=img_f: self.canvas.itemconfigure(it, image=f))
+        entry.bind("<FocusOut>", lambda ev, it=item_img, n=img_n: self.canvas.itemconfigure(it, image=n))
+        entry._aero = (item_img, item_win, img_n, img_f)
+        return entry
+
+    def _mostrar_campo(self, entry, visible):
+        item_img, item_win, _, _ = entry._aero
+        estado = "normal" if visible else "hidden"
+        self.canvas.itemconfigure(item_img, state=estado)
+        self.canvas.itemconfigure(item_win, state=estado)
+
+    def _crear_burbujas(self):
+        rnd = random.Random(5)
+        for _ in range(10):
+            d = rnd.choice([12, 16, 20, 24, 28, 34])
+            img = self._tk(aero.burbuja(d, rnd.randint(120, 190)))
+            x = rnd.uniform(30, 960)
+            y = rnd.uniform(20, 92)
+            item = self.canvas.create_image(x, y, anchor="center", image=img)
+            self._burbujas.append({"item": item, "x": x, "y": y,
+                                   "vx": rnd.uniform(-0.12, 0.12),
+                                   "vy": rnd.uniform(0.18, 0.45)})
+        self._animar_burbujas()
+
+    def _animar_burbujas(self):
+        try:
+            for b in self._burbujas:
+                b["y"] -= b["vy"]
+                b["x"] += b["vx"]
+                if b["y"] < 14 or b["x"] < 24 or b["x"] > 976:
+                    b["y"] = 94
+                    b["x"] = random.uniform(30, 960)
+                self.canvas.coords(b["item"], b["x"], b["y"])
+            self.after(60, self._animar_burbujas)
+        except tk.TclError:
+            pass
+
+    # ------------------------------------------------------------------
+    # CONSTRUCCION DE LA INTERFAZ
+    # ------------------------------------------------------------------
     def crear_widgets(self):
-        self.main_container = ctk.CTkScrollableFrame(self, fg_color="transparent")
-        self.main_container.pack(fill="both", expand=True, padx=35, pady=20)
+        ancho_win, alto_win = ANCHO + 2 * MARGEN, ALTO + 2 * MARGEN
+        self.canvas = tk.Canvas(self, width=ANCHO, height=ALTO, highlightthickness=0, bd=0, bg="#9CE8FF")
+        self.canvas.place(x=MARGEN, y=MARGEN)
 
-        # --- HEADER LIQUID GLASS ---
-        self.frame_header = ctk.CTkFrame(
-            self.main_container, 
-            fg_color="#131B2E", 
-            border_color="#1E293B", 
-            border_width=1, 
-            corner_radius=16
-        )
-        self.frame_header.pack(fill="x", pady=(0, 15))
+        self._fondo = aero.fondo_atmosfera(ANCHO, ALTO)
+        self._img_fondo = ImageTk.PhotoImage(self._fondo)
+        self.canvas.create_image(0, 0, anchor="nw", image=self._img_fondo)
 
-        self.label_titulo = ctk.CTkLabel(
-            self.frame_header, 
-            text="✨ MacroPad Control Center", 
-            font=("Segoe UI", 22, "bold"),
-            text_color="#F8FAFC"
-        )
-        self.label_titulo.pack(side="left", padx=(25, 12), pady=16)
+        # --- HEADER ---
+        self._panel(20, 14, 960, 84, radio=16)
+        self._crear_burbujas()
+        self.canvas.create_text(48, 38, anchor="nw", text="MacroPad Control Center",
+                                font=(FUENTE, 15, "bold"), fill=TEXTO)
+        self.canvas.create_text(48, 68, anchor="nw", text="ESP32-S3  ·  Liquid Glass  ·  Control Center",
+                                font=(FUENTE, 9), fill=TEXTO_SUAVE)
 
-        # Selector de Modo de Conexión (USB / Bluetooth BLE)
-        self.frame_conn = ctk.CTkFrame(self.frame_header, fg_color="transparent")
-        self.frame_conn.pack(side="left", padx=10, pady=16)
+        self.btn_usb = BotonLiquido(self.canvas, 330, 40, 88, 30, "USB",
+                                    comando=lambda: self._cambiar_modo_conexion("USB"),
+                                    tono="azul" if self.modo_actual == "USB" else "claro",
+                                    tam_fuente=10)
+        self.btn_ble = BotonLiquido(self.canvas, 426, 40, 110, 30, "Bluetooth",
+                                    comando=lambda: self._cambiar_modo_conexion("BLE"),
+                                    tono="azul" if self.modo_actual == "BLE" else "claro",
+                                    tam_fuente=10)
 
-        self.seg_modo = ctk.CTkSegmentedButton(
-            self.frame_conn,
-            values=["🔌 USB", "📡 Bluetooth"],
-            command=self._cambiar_modo_conexion,
-            selected_color="#2563EB",
-            selected_hover_color="#1D4ED8",
-            unselected_color="#1E293B",
-            unselected_hover_color="#334155",
-            text_color="#F8FAFC",
-            font=("Segoe UI", 11, "bold"),
-            corner_radius=8,
-            height=34
-        )
-        self.seg_modo.set("📡 Bluetooth" if self.modo_actual == "BLE" else "🔌 USB")
-        self.seg_modo.pack(side="left", padx=(0, 10))
+        self.badge_status = EtiquetaEstado(self.canvas, 544, 40, 158, 30,
+                                           "Conectando...", "#B45309")
 
-        self.badge_status = ctk.CTkLabel(
-            self.frame_conn,
-            text="● Conectando...",
-            font=("Segoe UI", 11, "bold"),
-            text_color="#F59E0B",
-            fg_color="#0F172A",
-            corner_radius=8,
-            padx=10,
-            pady=4
-        )
-        self.badge_status.pack(side="left")
-
-        # Zona Derecha del Header: Selector + Botón Lápiz
-        self.frame_perfil_ctrl = ctk.CTkFrame(self.frame_header, fg_color="transparent")
-        self.frame_perfil_ctrl.pack(side="right", padx=20, pady=14)
-
-        lbl_prof_tag = ctk.CTkLabel(
-            self.frame_perfil_ctrl, 
-            text="Perfil:", 
-            font=("Segoe UI", 12, "bold"), 
-            text_color="#64748B"
-        )
-        lbl_prof_tag.pack(side="left", padx=(0, 8))
-
+        self.canvas.create_text(742, 55, anchor="e", text="Perfil:", font=(FUENTE, 10, "bold"),
+                                fill=TEXTO_SUAVE)
         nombres_perfiles = self.obtener_lista_nombres_perfiles()
         key_activa = self.config_data["perfil_activo"]
         nombre_activo = self.config_data["perfiles"][key_activa]["nombre"]
+        self.combo_perfiles = Desplegable(self.canvas, 750, 40, 140, 30, nombres_perfiles,
+                                          comando=self.cambiar_perfil, valor=nombre_activo)
+        self.btn_editar_nombre = BotonLiquido(self.canvas, 898, 40, 34, 30, "✎",
+                                              comando=self.toggle_edicion_nombre, tono="claro",
+                                              tam_fuente=12)
+        self.entry_edit_nombre = self._campo(750, 40, 140, 30, tam_fuente=11, negrita=True)
+        self.entry_edit_nombre.configure(validate="key",
+                                         validatecommand=(self.register(self._limitar_nombre), "%P"))
+        self._mostrar_campo(self.entry_edit_nombre, False)
 
-        self.combo_perfiles = ctk.CTkOptionMenu(
-            self.frame_perfil_ctrl, 
-            values=nombres_perfiles,
-            command=self.cambiar_perfil,
-            fg_color="#1E293B",
-            button_color="#334155",
-            button_hover_color="#475569",
-            dropdown_fg_color="#0F172A",
-            text_color="#38BDF8",
-            font=("Segoe UI", 13, "bold"),
-            corner_radius=10,
-            width=160,
-            height=38
-        )
-        self.combo_perfiles.set(nombre_activo)
-        self.combo_perfiles.pack(side="left", padx=(0, 6))
+        # --- TARJETAS DE METRICAS ---
+        for x, clave, titulo in [(20, "cpu", "USO CPU"),
+                                 (352, "ram", "MEMORIA RAM"),
+                                 (684, "batt", "BATERÍA PC")]:
+            self._panel(x, 110, 296, 68, radio=14)
+            self.canvas.create_text(x + 18, 124, anchor="nw", text=titulo,
+                                    font=(FUENTE, 9, "bold"), fill=TEXTO_SUAVE)
+            item = self.canvas.create_text(x + 18, 166, anchor="sw", text="0%",
+                                           font=(FUENTE, 19, "bold"), fill=TEXTO)
+            self._tn[clave] = item
+            if clave == "batt":
+                self._tn_bat_pad = self.canvas.create_text(
+                    x + 278, 124, anchor="ne", text="PAD —",
+                    font=(FUENTE, 9, "bold"), fill=TEXTO_SUAVE)
 
-        self.entry_edit_nombre = ctk.CTkEntry(
-            self.frame_perfil_ctrl,
-            fg_color="#090D16",
-            border_color="#38BDF8",
-            text_color="#F8FAFC",
-            corner_radius=10,
-            width=160,
-            height=38,
-            font=("Segoe UI", 12, "bold")
-        )
-
-        self.btn_editar_nombre = ctk.CTkButton(
-            self.frame_perfil_ctrl,
-            text="✏️",
-            width=38,
-            height=38,
-            fg_color="#1E293B",
-            hover_color="#334155",
-            corner_radius=10,
-            font=("Segoe UI", 14),
-            command=self.toggle_edicion_nombre
-        )
-        self.btn_editar_nombre.pack(side="left")
-
-        # --- DASHBOARD METRICS CARDS ---
-        self.frame_metrics = ctk.CTkFrame(self.main_container, fg_color="transparent")
-        self.frame_metrics.pack(fill="x", pady=(0, 15))
-
-        self.card_cpu = self.crear_glass_card(self.frame_metrics, "USO CPU", "0%")
-        self.card_ram = self.crear_glass_card(self.frame_metrics, "MEMORIA RAM", "0%")
-        self.card_batt = self.crear_glass_card(self.frame_metrics, "BATERÍA PC", "0%")
-
-        self.card_cpu.pack(side="left", fill="x", expand=True, padx=(0, 8))
-        self.card_ram.pack(side="left", fill="x", expand=True, padx=4)
-        self.card_batt.pack(side="left", fill="x", expand=True, padx=(8, 0))
-
-        # --- PANEL DE TECLAS FÍSICAS ---
-        self.card_botones = ctk.CTkFrame(
-            self.main_container, 
-            fg_color="#131B2E", 
-            border_color="#1E293B", 
-            border_width=1, 
-            corner_radius=20
-        )
-        self.card_botones.pack(fill="x", pady=(0, 15))
-
-        lbl_section = ctk.CTkLabel(
-            self.card_botones, 
-            text="🔘 ASIGNACIÓN DE SWITCHES FÍSICOS (B1 A B5)", 
-            font=("Segoe UI", 11, "bold"),
-            text_color="#64748B"
-        )
-        lbl_section.pack(anchor="w", padx=25, pady=(15, 10))
+        # --- PANEL DE TECLAS FISICAS ---
+        self._panel(20, 190, 960, 262, radio=18)
+        self.canvas.create_text(44, 202, anchor="nw",
+                                text="ASIGNACIÓN DE SWITCHES FÍSICOS  (B1 A B5)",
+                                font=(FUENTE, 10, "bold"), fill="#1C6C86")
+        self.canvas.create_text(692, 207, anchor="e", text="PLANTILLA:",
+                                font=(FUENTE, 9, "bold"), fill="#1C6C86")
+        self.combo_plantillas = Desplegable(self.canvas, 706, 194, 254, 26,
+                                            OPCIONES_PLANTILLAS,
+                                            comando=self.aplicar_plantilla,
+                                            valor="Personalizado", tam_fuente=9)
 
         for i in range(1, 6):
             clave_btn = f"B{i}"
-            row = ctk.CTkFrame(
-                self.card_botones, 
-                fg_color="#0F172A", 
-                border_color="#1E293B", 
-                border_width=1, 
-                corner_radius=12
-            )
-            row.pack(fill="x", pady=6, padx=20)
+            ry = 222 + (i - 1) * 44
+            rx, rw, rh = 36, 928, 38
+            self._pildora_clara(rx, ry, rw, rh, "", negrita=False)
+            self._pildora_clara(rx + 12, ry + 6, 46, 26, f"SW{i}", tam_fuente=9,
+                                color_texto="#0C6FA8")
 
-            lbl_badge = ctk.CTkLabel(
-                row, 
-                text=f"SW{i}", 
-                width=45, 
-                height=40,
-                corner_radius=10,
-                fg_color="#1E293B",
-                text_color="#38BDF8",
-                font=("Segoe UI", 13, "bold")
-            )
-            lbl_badge.pack(side="left", padx=10, pady=8)
-
-            datos_guardados = self.config_data["perfiles"][key_activa]["botones"].get(clave_btn, {"macro": "", "mode": "ONCE"})
+            datos_guardados = self.config_data["perfiles"][key_activa]["botones"].get(
+                clave_btn, {"macro": "", "mode": "ONCE"})
             macro_val = datos_guardados.get("macro", "")
             modo_val = datos_guardados.get("mode", "ONCE")
 
-            entry = ctk.CTkEntry(
-                row, 
-                placeholder_text="Comando o combinación...",
-                fg_color="#090D16",
-                border_color="#334155",
-                text_color="#F8FAFC",
-                corner_radius=10,
-                height=40,
-                font=("Segoe UI", 13)
-            )
-            entry.insert(0, macro_val)
-
+            entry = self._campo(rx + 68, ry + 5, 430, 28, valor=macro_val, tam_fuente=10)
             preset_inicial = macro_val if macro_val in OPCIONES_PRESETS else "Personalizado"
-            combo = ctk.CTkOptionMenu(
-                row, 
-                values=OPCIONES_PRESETS,
-                width=130,
-                height=40,
-                fg_color="#1E293B",
-                button_color="#334155",
-                button_hover_color="#475569",
-                dropdown_fg_color="#0F172A",
-                text_color="#94A3B8",
-                corner_radius=10,
-                font=("Segoe UI", 12),
-                command=lambda val, e=entry: self.seleccionar_preset(val, e)
-            )
-            combo.set(preset_inicial)
+            combo = Desplegable(self.canvas, rx + 510, ry + 5, 170, 28, OPCIONES_PRESETS,
+                                comando=lambda val, e=entry: self.seleccionar_preset(val, e),
+                                valor=preset_inicial, tam_fuente=10)
 
-            btn_mode = ctk.CTkButton(
-                row,
-                width=42,
-                height=40,
-                font=("Segoe UI", 15, "bold"),
-                corner_radius=10,
-                command=lambda b_k=clave_btn: self.toggle_mode(b_k)
-            )
-
-            btn_record = ctk.CTkButton(
-                row, 
-                text="🎙️ Grabar", 
-                width=90,
-                height=40,
-                fg_color="#DC2626",
-                hover_color="#B91C1C",
-                corner_radius=10,
-                font=("Segoe UI", 12, "bold"),
-                command=lambda e=entry, c=combo: self.abrir_grabadora(e, c)
-            )
-
-            btn_record.pack(side="right", padx=(4, 10))
-            combo.pack(side="right", padx=4)
-            btn_mode.pack(side="right", padx=4)
-            entry.pack(side="right", fill="x", expand=True, padx=4)
+            btn_mode = BotonLiquido(self.canvas, rx + 692, ry + 5, 40, 28, "→",
+                                    comando=lambda b_k=clave_btn: self.toggle_mode(b_k),
+                                    tono="claro", tam_fuente=13)
+            btn_record = BotonLiquido(self.canvas, rx + 786, ry + 5, 128, 28, "Grabar",
+                                      comando=lambda e=entry, c=combo: self.abrir_grabadora(e, c),
+                                      tono="turquesa", tam_fuente=10)
 
             self.entries_botones[clave_btn] = entry
             self.combos_presets[clave_btn] = combo
             self.btns_modo[clave_btn] = {"widget": btn_mode, "current_mode": modo_val}
             self.actualizar_aspecto_boton_modo(clave_btn)
 
-        # --- PANEL DE ACCESOS RÁPIDOS WEB (SCREEN WEB) CON ETIQUETAS DE 4 CARACTERES ---
-        self.card_urls = ctk.CTkFrame(
-            self.main_container, 
-            fg_color="#131B2E", 
-            border_color="#1E293B", 
-            border_width=1, 
-            corner_radius=20
-        )
-        self.card_urls.pack(fill="x", pady=(0, 20))
-
-        lbl_urls_section = ctk.CTkLabel(
-            self.card_urls, 
-            text="🌐 ACCESOS RÁPIDOS WEB (PANTALLA TÁCTIL — ETIQUETA [MÁX 4 CHARS] + URL)", 
-            font=("Segoe UI", 11, "bold"),
-            text_color="#64748B"
-        )
-        lbl_urls_section.pack(anchor="w", padx=25, pady=(15, 10))
+        # --- PANEL DE ACCESOS WEB ---
+        self._panel(20, 462, 960, 134, radio=18)
+        self.canvas.create_text(44, 475, anchor="nw",
+                                text="ACCESOS RÁPIDOS WEB  (PANTALLA TÁCTIL · ETIQUETA MÁX. 4 CARACTERES + URL)",
+                                font=(FUENTE, 10, "bold"), fill="#1C6C86")
+        self.btn_monitor = BotonLiquido(self.canvas, 790, 470, 167, 26,
+                                        "VER ACTIVIDAD DEL PAD",
+                                        comando=self.abrir_monitor, tono="claro",
+                                        tam_fuente=9)
 
         web_saved = self.config_data.get("web_buttons", default_config["web_buttons"])
-
-        grid_urls = ctk.CTkFrame(self.card_urls, fg_color="transparent")
-        grid_urls.pack(fill="x", padx=20, pady=(0, 15))
-        grid_urls.columnconfigure((0, 1), weight=1)
-
         self.web_inputs = []
         for u_idx in range(4):
-            url_row = ctk.CTkFrame(
-                grid_urls, 
-                fg_color="#0F172A", 
-                border_color="#1E293B", 
-                border_width=1, 
-                corner_radius=12
-            )
-            r = u_idx // 2
-            c = u_idx % 2
-            url_row.grid(row=r, column=c, padx=6, pady=6, sticky="ew")
+            col = u_idx % 2
+            fila = u_idx // 2
+            ux = 36 + col * 472
+            uy = 498 + fila * 46
+            self._pildora_clara(ux, uy, 456, 40, "", negrita=False)
 
             item_data = web_saved[u_idx] if u_idx < len(web_saved) else {"label": f"W{u_idx+1}", "url": "https://"}
             label_val = item_data.get("label", f"W{u_idx+1}")
             url_val = item_data.get("url", "https://")
 
-            lbl_badge = ctk.CTkLabel(
-                url_row, 
-                text=f"BTN {u_idx + 1}", 
-                width=50, 
-                height=38,
-                corner_radius=10,
-                fg_color="#1E293B",
-                text_color="#38BDF8",
-                font=("Segoe UI", 11, "bold")
-            )
-            lbl_badge.pack(side="left", padx=(10, 5), pady=6)
-
-            # Entrada de 4 caracteres para el texto del botón en pantalla
-            entry_lbl = ctk.CTkEntry(
-                url_row, 
-                placeholder_text="TAG",
-                fg_color="#090D16",
-                border_color="#38BDF8",
-                text_color="#38BDF8",
-                corner_radius=8,
-                width=65,
-                height=38,
-                font=("Segoe UI", 12, "bold")
-            )
-            entry_lbl.insert(0, label_val[:4].upper())
-            entry_lbl.pack(side="left", padx=(0, 6))
-
-            # Entrada de la URL completa
-            entry_u = ctk.CTkEntry(
-                url_row, 
-                placeholder_text="https://ejemplo.com",
-                fg_color="#090D16",
-                border_color="#334155",
-                text_color="#F8FAFC",
-                corner_radius=8,
-                height=38,
-                font=("Segoe UI", 12)
-            )
-            entry_u.insert(0, url_val)
-            entry_u.pack(side="left", fill="x", expand=True, padx=(0, 10))
-
+            self._pildora_clara(ux + 10, uy + 7, 50, 26, f"BTN {u_idx + 1}", tam_fuente=8,
+                                color_texto="#0C6FA8")
+            entry_lbl = self._campo(ux + 68, uy + 7, 60, 26, valor=label_val[:4].upper(),
+                                    tam_fuente=10, negrita=True, alinear="center",
+                                    color_texto="#0C6FA8")
+            entry_u = self._campo(ux + 136, uy + 7, 310, 26, valor=url_val, tam_fuente=10)
             self.web_inputs.append({"entry_label": entry_lbl, "entry_url": entry_u})
 
-        # --- BOTÓN DE GUARDADO ---
-        self.btn_guardar = ctk.CTkButton(
-            self.main_container, 
-            text="💾  GUARDAR Y APLICAR CAMBIOS EN MACROPAD", 
-            font=("Segoe UI", 15, "bold"), 
-            fg_color="#10B981",
-            hover_color="#059669",
-            height=54,
-            corner_radius=14,
-            command=self.aplicar_cambios
-        )
-        self.btn_guardar.pack(fill="x", pady=(0, 15))
+        # --- BOTON DE GUARDADO ---
+        self.btn_guardar = BotonLiquido(self.canvas, 20, 608, 960, 44,
+                                        "GUARDAR Y APLICAR CAMBIOS EN MACROPAD",
+                                        comando=self.aplicar_cambios, tono="lima",
+                                        tam_fuente=12, radio=22)
+        self.canvas.create_text(500, 672, anchor="center",
+                                text="MacroPad32  ·  Frutiger Aero  ·  Segoe UI",
+                                font=(FUENTE, 8), fill=TEXTO_SUAVE)
 
-    def crear_glass_card(self, parent, titulo, valor_inicial):
-        card = ctk.CTkFrame(
-            parent, 
-            fg_color="#131B2E", 
-            border_color="#1E293B", 
-            border_width=1, 
-            corner_radius=14, 
-            height=75
-        )
-        card.pack_propagate(False)
-
-        lbl_title = ctk.CTkLabel(card, text=titulo, font=("Segoe UI", 10, "bold"), text_color="#64748B")
-        lbl_title.pack(anchor="w", padx=16, pady=(10, 0))
-
-        lbl_val = ctk.CTkLabel(card, text=valor_inicial, font=("Segoe UI", 18, "bold"), text_color="#38BDF8")
-        lbl_val.pack(anchor="w", padx=16, pady=(0, 8))
-        
-        card.lbl_val = lbl_val
-        return card
+    # ------------------------------------------------------------------
+    # ACCIONES DE LA INTERFAZ
+    # ------------------------------------------------------------------
+    def _limitar_nombre(self, texto):
+        return len(texto) <= NOMBRE_MAX
 
     def toggle_edicion_nombre(self):
         key_activa = self.config_data["perfil_activo"]
-        
+
         if not self.editando_nombre:
             self.editando_nombre = True
             nombre_actual = self.config_data["perfiles"][key_activa]["nombre"]
-            
-            self.combo_perfiles.pack_forget()
-            self.entry_edit_nombre.pack(side="left", padx=(0, 6), before=self.btn_editar_nombre)
+
+            self.combo_perfiles.mostrar(False)
+            self._mostrar_campo(self.entry_edit_nombre, True)
             self.entry_edit_nombre.delete(0, "end")
             self.entry_edit_nombre.insert(0, nombre_actual)
-            self.entry_edit_nombre.focus()
-            
-            self.btn_editar_nombre.configure(text="✅", fg_color="#10B981", hover_color="#059669")
+            self.entry_edit_nombre.focus_set()
+
+            self.btn_editar_nombre.configurar(texto="✓", tono="lima")
         else:
-            nuevo_nombre = self.entry_edit_nombre.get().strip()
+            nuevo_nombre = self.entry_edit_nombre.get().strip()[:NOMBRE_MAX]
             if nuevo_nombre:
                 self.config_data["perfiles"][key_activa]["nombre"] = nuevo_nombre
-            
+
             self.editando_nombre = False
-            self.entry_edit_nombre.pack_forget()
-            
+            self._mostrar_campo(self.entry_edit_nombre, False)
+
             nombres_actualizados = self.obtener_lista_nombres_perfiles()
             self.combo_perfiles.configure(values=nombres_actualizados)
             self.combo_perfiles.set(self.config_data["perfiles"][key_activa]["nombre"])
-            self.combo_perfiles.pack(side="left", padx=(0, 6), before=self.btn_editar_nombre)
-            
-            self.btn_editar_nombre.configure(text="✏️", fg_color="#1E293B", hover_color="#334155")
+            self.combo_perfiles.mostrar(True)
+
+            self.btn_editar_nombre.configurar(texto="✎", tono="claro")
 
     def toggle_mode(self, clave_btn):
         estado_actual = self.btns_modo[clave_btn]["current_mode"]
@@ -798,23 +990,33 @@ class MacroPadApp(ctk.CTk):
         widget = btn_data["widget"]
 
         if modo == "ONCE":
-            widget.configure(
-                text="➔", 
-                fg_color="#1E293B", 
-                hover_color="#334155", 
-                text_color="#F8FAFC",
-                border_color="#334155",
-                border_width=1
-            )
+            widget.configurar(texto="→", tono="claro")
         else:
-            widget.configure(
-                text="🔁", 
-                fg_color="#D97706", 
-                hover_color="#B45309", 
-                text_color="#FFFFFF",
-                border_color="#F59E0B",
-                border_width=1
-            )
+            widget.configurar(texto="↻", tono="ambar")
+
+    def aplicar_plantilla(self, nombre_plantilla):
+        """Llena los 5 switches con la plantilla elegida. No guarda sola."""
+        filas = PLANTILLAS.get(nombre_plantilla)
+        if not filas:
+            return
+        for i, (macro, modo) in enumerate(filas, start=1):
+            clave_btn = f"B{i}"
+            entry = self.entries_botones[clave_btn]
+            entry.delete(0, "end")
+            entry.insert(0, macro)
+            self.combos_presets[clave_btn].set(
+                macro if macro in OPCIONES_PRESETS else "Personalizado")
+            self.btns_modo[clave_btn]["current_mode"] = modo
+            self.actualizar_aspecto_boton_modo(clave_btn)
+        self.badge_status.configure(text=f"Plantilla {nombre_plantilla}",
+                                    text_color="#0B7A5A")
+
+    def abrir_monitor(self):
+        if self._monitor is not None and self._monitor.winfo_exists():
+            self._monitor.lift()
+            self._monitor.focus_set()
+            return
+        self._monitor = MonitorPad(self, list(self._log_pad))
 
     def seleccionar_preset(self, valor_seleccionado, entry_asociado):
         if valor_seleccionado != "Personalizado":
@@ -843,22 +1045,117 @@ class MacroPadApp(ctk.CTk):
             )
             self.comm.enviar_web_buttons(self.config_data.get("web_buttons", []))
 
-    def _cambiar_modo_conexion(self, seleccion):
-        nuevo_modo = "BLE" if "Bluetooth" in seleccion else "USB"
+    def _cambiar_modo_conexion(self, nuevo_modo):
+        if nuevo_modo == self.modo_actual and self.comm.connected:
+            return
         self.modo_actual = nuevo_modo
         self.config_data["modo_conexion"] = nuevo_modo
         self.guardar_configuracion()
-        self.badge_status.configure(text=f"● Conectando a {nuevo_modo}...", text_color="#F59E0B")
+        self._pintar_selectores_modo()
+        self.badge_status.configure(text=f"Conectando a {nuevo_modo}...", text_color="#B45309")
         threading.Thread(target=lambda: self.comm.cambiar_modo(nuevo_modo), daemon=True).start()
+
+    def _pintar_selectores_modo(self):
+        self.btn_usb.configurar(tono="azul" if self.modo_actual == "USB" else "claro")
+        self.btn_ble.configurar(tono="azul" if self.modo_actual == "BLE" else "claro")
 
     def _al_cambiar_estado_conexion(self, conectado, modo, info):
         def actualizar():
             if conectado:
-                self.badge_status.configure(text=f"● Conectado ({modo})", text_color="#10B981")
-                self.sincronizar_todo_con_esp32()
+                self.badge_status.configure(text=f"Conectado ({modo})", text_color="#0B7A5A")
+                # Primero se lee el pad. Si no contesta en 3 s, se envia lo de la app.
+                self._comparando_pad = False
+                self.comm.pedir_perfiles()
+                self.after(3000, self._sincronizar_si_no_hubo_respuesta)
             else:
-                self.badge_status.configure(text=f"● {info or 'Desconectado'}", text_color="#EF4444")
+                self.badge_status.configure(text=f"{info or 'Desconectado'}", text_color="#C0392B")
         self.after(0, actualizar)
+
+    def _sincronizar_si_no_hubo_respuesta(self):
+        if self._comparando_pad or not self.comm.connected:
+            return
+        print("[APP] El pad no envió sus perfiles. Se envian los de la app.")
+        self.sincronizar_todo_con_esp32()
+
+    def _al_recibir_perfiles_del_pad(self, perfiles, perfil_activo):
+        """Compara lo que tiene el pad con config.json y deja elegir."""
+        def revisar():
+            if self._comparando_pad or not perfiles:
+                return
+            self._comparando_pad = True
+            if not self._perfiles_distintos(perfiles):
+                print("[APP] El pad y config.json tienen los mismos perfiles.")
+                return
+            usar_pad = messagebox.askyesno(
+                "El pad tiene otros perfiles",
+                "Los perfiles guardados en el MacroPad no son iguales a los de esta app.\n\n"
+                "Sí = cargar los perfiles del pad en la app.\n"
+                "No = enviar los perfiles de la app al pad."
+            )
+            if usar_pad:
+                self._adoptar_perfiles_del_pad(perfiles, perfil_activo)
+            else:
+                self.sincronizar_todo_con_esp32()
+        self.after(0, revisar)
+
+    def _perfiles_distintos(self, perfiles):
+        actuales = self.config_data.get("perfiles", {})
+        for p in perfiles:
+            referencia = actuales.get(f"p{p['slot']}")
+            if not referencia:
+                return True
+            if referencia.get("nombre", "") != p["nombre"]:
+                return True
+            for i in range(1, 6):
+                clave = f"B{i}"
+                mio = referencia.get("botones", {}).get(clave, {})
+                suyo = p["botones"][clave]
+                if sanitizar_macro(mio.get("macro", "")) != sanitizar_macro(suyo["macro"]):
+                    return True
+                if mio.get("mode", "ONCE").upper() != suyo["mode"]:
+                    return True
+        return False
+
+    def _adoptar_perfiles_del_pad(self, perfiles, perfil_activo):
+        """Copia los perfiles del pad en config.json (con respaldo previo)."""
+        nuevos = {f"p{p['slot']}": {"nombre": p["nombre"], "botones": p["botones"]}
+                  for p in perfiles}
+        if not nuevos:
+            return
+        self.respaldar_configuracion("perfiles traidos del pad")
+        self.config_data["perfiles"] = nuevos
+        key = f"p{perfil_activo}" if f"p{perfil_activo}" in nuevos else "p1"
+        self.config_data["perfil_activo"] = key
+        self.guardar_configuracion()
+
+        if self.editando_nombre:
+            self.editando_nombre = False
+            self._mostrar_campo(self.entry_edit_nombre, False)
+            self.combo_perfiles.mostrar(True)
+            self.btn_editar_nombre.configurar(texto="✎", tono="claro")
+        self.combo_perfiles.configure(values=self.obtener_lista_nombres_perfiles())
+        self.cambiar_perfil_por_key(key, sync_esp=False)
+        self.badge_status.configure(text="Perfiles del pad cargados", text_color="#0B7A5A")
+        print("[APP] Perfiles del pad copiados a config.json.")
+
+    def _al_recibir_bateria_pad(self, porcentaje, milivoltios=None):
+        if porcentaje is None or not hasattr(self, "_tn_bat_pad"):
+            return
+
+        def actualizar():
+            color = "#0B7A5A" if porcentaje > 30 else "#C0392B"
+            self.canvas.itemconfigure(self._tn_bat_pad, text=f"PAD {porcentaje}%", fill=color)
+        self.after(0, actualizar)
+
+    def _al_recibir_linea(self, linea, origen="PAD"):
+        self._log_pad.append(linea)
+        monitor = self._monitor
+        if monitor is not None:
+            try:
+                if monitor.winfo_exists():
+                    self.after(0, lambda t=linea: monitor.agregar(t))
+            except tk.TclError:
+                self._monitor = None
 
     def _mostrar_aviso_config(self):
         print(f"[CONFIG] {self.aviso_config}")
@@ -867,9 +1164,9 @@ class MacroPadApp(ctk.CTk):
     def _al_recibir_ack(self, etiqueta, ok, detalle=""):
         def actualizar():
             if ok:
-                self.badge_status.configure(text=f"● Conectado ({self.modo_actual})", text_color="#10B981")
+                self.badge_status.configure(text=f"Conectado ({self.modo_actual})", text_color="#0B7A5A")
             else:
-                self.badge_status.configure(text=f"● {etiqueta}: {detalle}", text_color="#EF4444")
+                self.badge_status.configure(text=f"{etiqueta}: {detalle}", text_color="#C0392B")
                 messagebox.showwarning(
                     "El pad no aplicó el cambio",
                     f"Trama: {etiqueta}\nDetalle: {detalle}"
@@ -894,10 +1191,11 @@ class MacroPadApp(ctk.CTk):
             self.entry_edit_nombre.insert(0, nombre_display)
 
         for clave_btn, entry in self.entries_botones.items():
-            datos_btn = self.config_data["perfiles"][key_seleccionada]["botones"].get(clave_btn, {"macro": "", "mode": "ONCE"})
+            datos_btn = self.config_data["perfiles"][key_seleccionada]["botones"].get(
+                clave_btn, {"macro": "", "mode": "ONCE"})
             valor = datos_btn.get("macro", "")
             modo = datos_btn.get("mode", "ONCE")
-            
+
             entry.delete(0, "end")
             entry.insert(0, valor)
 
@@ -943,10 +1241,10 @@ class MacroPadApp(ctk.CTk):
             mensaje = "Estas macros no se pueden ejecutar:\n\n" + "\n".join(problemas)
             mensaje += "\n\nNo se envió nada al MacroPad. Corregí esas teclas y volvé a guardar."
             print(f"[APP] {mensaje}")
-            self.badge_status.configure(text="● Macro no válida", text_color="#EF4444")
+            self.badge_status.configure(text="Macro no válida", text_color="#C0392B")
             messagebox.showwarning("Macro no válida", mensaje)
             return
-        
+
         # 2. Actualizar las 4 URLs y etiquetas de 4 caracteres
         lista_web = []
         for item in self.web_inputs:
@@ -955,7 +1253,7 @@ class MacroPadApp(ctk.CTk):
                 lbl_text = "WEB"
             item["entry_label"].delete(0, "end")
             item["entry_label"].insert(0, lbl_text)
-            
+
             url_text = item["entry_url"].get().strip()
             lista_web.append({"label": lbl_text, "url": url_text})
 
@@ -974,14 +1272,17 @@ class MacroPadApp(ctk.CTk):
         batt = psutil.sensors_battery()
         batt_per = batt.percent if batt else 0
 
-        self.card_cpu.lbl_val.configure(text=f"{cpu_usage}%")
-        self.card_ram.lbl_val.configure(text=f"{ram_usage}%")
-        self.card_batt.lbl_val.configure(text=f"{batt_per}%")
+        self.canvas.itemconfigure(self._tn["cpu"], text=f"{cpu_usage}%")
+        self.canvas.itemconfigure(self._tn["ram"], text=f"{ram_usage}%")
+        self.canvas.itemconfigure(self._tn["batt"], text=f"{batt_per}%")
 
         self.comm.enviar_metricas(cpu_usage, ram_usage, batt_per)
-        
+
+        # La hora se manda sola cuando cambia el minuto (sin botón)
         hora_actual = datetime.now().strftime("%H:%M")
-        self.comm.enviar_hora(hora_actual)
+        if hora_actual != self._ultima_hora_enviada:
+            self._ultima_hora_enviada = hora_actual
+            self.comm.enviar_hora(hora_actual)
 
         self.after(1000, self.actualizar_metricas)
 

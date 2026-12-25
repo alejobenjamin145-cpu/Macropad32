@@ -1,4 +1,5 @@
 import time
+import re
 import webbrowser
 import threading
 import ctypes
@@ -146,6 +147,13 @@ class ESP32Communicator:
         self.on_profile_changed = None
         self.on_status_changed = None
         self.on_ack = None
+        self.on_perfiles_recibidos = None   # (perfiles, perfil_activo)
+        self.on_battery = None              # (porcentaje, milivoltios o None)
+        self.on_log = None                  # (linea, origen) de todo lo que llega
+
+        # Respuesta a GET_PROFILES
+        self.pad_perfiles = []
+        self.pad_perfil_activo = None
 
         # ACK: etiqueta de trama -> momento del envio
         self.acks_pendientes = {}
@@ -175,6 +183,12 @@ class ESP32Communicator:
         if self.mode == "BLE":
             return self.ble_connected
         return self.serial_connected and self.ser is not None and self.ser.is_open
+
+    def pedir_perfiles(self):
+        """Pide al pad sus perfiles y URLs para compararlos con config.json."""
+        self.pad_perfiles = []
+        self.pad_perfil_activo = None
+        self.enviar_trama("GET_PROFILES", etiqueta="GET_PROFILES")
 
     def notificar_estado(self, info=""):
         if self.on_status_changed:
@@ -424,6 +438,11 @@ class ESP32Communicator:
     # --------------------------------------------------------------------------
     def procesar_linea(self, linea, origen="COMM"):
         print(f"[{origen} -> PC] {linea}")
+        if self.on_log:
+            try:
+                self.on_log(linea, origen)
+            except Exception as e:
+                print(f"[COMM] Error callback log: {e}")
 
         # 0. Confirmaciones y errores del pad
         if linea.startswith("ACK:"):
@@ -466,7 +485,48 @@ class ESP32Communicator:
             cmd = linea[10:].strip()
             send_media_key(cmd)
 
-        # 5. Cambio de perfil desde la pantalla física
+        # 5a. Perfiles guardados en el pad (respuesta a GET_PROFILES)
+        elif linea.startswith("PROFILE_DATA:"):
+            partes = linea.split(":", 3)
+            if len(partes) == 4:
+                try:
+                    slot = int(partes[1])
+                except ValueError:
+                    return
+                botones = {}
+                for i, item in enumerate(partes[3].split(",")[:5], start=1):
+                    macro, _, modo = item.partition(":")
+                    botones[f"B{i}"] = {"macro": macro.strip(),
+                                        "mode": (modo.strip() or "ONCE").upper()}
+                for i in range(len(botones) + 1, 6):
+                    botones[f"B{i}"] = {"macro": "", "mode": "ONCE"}
+                self.pad_perfiles.append({"slot": slot,
+                                          "nombre": partes[2].strip(),
+                                          "botones": botones})
+
+        elif linea.startswith("ACTIVE_PROFILE:"):
+            try:
+                self.pad_perfil_activo = int(linea.split(":", 1)[1])
+            except ValueError:
+                self.pad_perfil_activo = None
+            if self.on_perfiles_recibidos:
+                try:
+                    self.on_perfiles_recibidos(list(self.pad_perfiles), self.pad_perfil_activo)
+                except Exception as e:
+                    print(f"[COMM] Error callback perfiles: {e}")
+
+        # 5b. Batería del pad: "[BAT] Nivel: 82%" y "[BAT] ADC raw: 1200 mV -> real: 3600 mV"
+        elif linea.startswith("[BAT]"):
+            pct = re.search(r"Nivel:\s*(\d+)\s*%", linea)
+            mv = re.search(r"real:\s*(\d+)\s*mV", linea)
+            if (pct or mv) and self.on_battery:
+                try:
+                    self.on_battery(int(pct.group(1)) if pct else None,
+                                    int(mv.group(1)) if mv else None)
+                except Exception as e:
+                    print(f"[COMM] Error callback bateria: {e}")
+
+        # 6. Cambio de perfil desde la pantalla física
         elif linea.startswith("CMD:PROFILE_CHANGED:"):
             parts = linea.split(":")
             if len(parts) >= 3 and self.on_profile_changed:
@@ -515,7 +575,8 @@ class ESP32Communicator:
         """
         def format_btn(btn_key):
             btn_data = mapeo_botones.get(btn_key, {"macro": "", "mode": "ONCE"})
-            macro = btn_data.get("macro", "").strip().upper()
+            # El firmware guarda la macro en char[64]: se corta a 63 caracteres
+            macro = btn_data.get("macro", "").strip().upper()[:63]
             mode = btn_data.get("mode", "ONCE").strip().upper()
             return f"{macro}:{mode}"
 
@@ -526,7 +587,8 @@ class ESP32Communicator:
         b5 = format_btn("B5")
 
         slot = slot_perfil(perfil_id)
-        nombre = nombre_perfil.strip() if nombre_perfil else f"Perfil {slot}"
+        # El firmware guarda el nombre en char[20]: 19 caracteres + fin de cadena
+        nombre = (nombre_perfil.strip() if nombre_perfil else f"Perfil {slot}")[:19]
         trama = f"PERFIL:{slot}:{nombre}:{b1},{b2},{b3},{b4},{b5}"
         self.enviar_trama(trama, etiqueta="PERFIL")
 

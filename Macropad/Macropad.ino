@@ -40,6 +40,11 @@
 #define BAT_V_MIN_MV   3500     // 10%  — 3.50V (umbral de apagado)
 #define BAT_UPDATE_MS  30000    // Intervalo de actualización: 30 segundos
 
+// --- Apagado automatico de pantalla por inactividad ---
+#define BRILLO_DEFECTO        100      // 0 a 100
+#define PANTALLA_TIMEOUT_MS   60000UL  // 60 s sin actividad
+// El tiempo vive en 'timeoutPantallaMs' para que un slider lo pueda cambiar despues.
+
 USBHIDKeyboard Keyboard;
 USBHIDConsumerControl ConsumerControl;
 BleKeyboard bleKeyboard("MacroPad32-BLE", "Waveshare", 100);
@@ -56,6 +61,14 @@ String bleRxBuffer = "";
 // Variables de batería
 static unsigned long ultimaLecturaBat = 0;
 static int porcentajeBateria = 100;
+
+// Variables de pantalla y brillo
+static int brilloPad = BRILLO_DEFECTO;
+static unsigned long timeoutPantallaMs = PANTALLA_TIMEOUT_MS;
+static unsigned long ultimaActividadPantalla = 0;
+static bool pantallaApagada = false;
+static bool brilloGuardarPendiente = false;
+static unsigned long brilloGuardarMs = 0;
 
 void procesarTramaSerie(String trama);
 extern "C" void apagarMacroPad();
@@ -183,7 +196,7 @@ LGFX lcd;
 // 3. ESTRUCTURAS DE DATOS PARA PERFILES Y BOTONES
 // =============================================================================
 struct BotonConfig {
-    char macro[32];   // Combinación (ej: "CTRL+C", "F13", "MUTE", "VOL+", etc.)
+    char macro[64];   // Combinación o secuencia (ej: "CTRL+C", "SEC:CTRL+C|CTRL+V", "MUTE")
     char modo[8];     // "ONCE" o "LOOP"
 };
 
@@ -253,6 +266,9 @@ void hidMedia(int transporte, uint16_t codigoUSB, const MediaKeyReport& codigoBL
     }
 }
 
+// Pausa entre los pasos de una secuencia "SEC:..."
+#define SEC_PAUSA_MS 120
+
 // --- Resolucion de nombres de tecla a codigos HID USB ---
 uint8_t resolverTecla(const String& nombre) {
     String t = nombre;
@@ -314,6 +330,35 @@ bool macroValida(const char* macro, String& motivo) {
     motivo = "";
     if (m.length() == 0) return true; // sin accion asignada
 
+    // Secuencia: "SEC:CTRL+C|CTRL+V" = una accion despues de otra
+    if (m.startsWith("SEC:")) {
+        String resto = m.substring(4);
+        if (resto.length() == 0) {
+            motivo = "secuencia vacia";
+            return false;
+        }
+        int inicio = 0;
+        int paso = 0;
+        while (true) {
+            int barra = resto.indexOf('|', inicio);
+            String parte = (barra == -1) ? resto.substring(inicio) : resto.substring(inicio, barra);
+            parte.trim();
+            paso++;
+            if (parte.length() == 0) {
+                motivo = "paso vacio";
+                return false;
+            }
+            String motivoPaso;
+            if (!macroValida(parte.c_str(), motivoPaso)) {
+                motivo = "paso " + String(paso) + " (" + parte + "): " + motivoPaso;
+                return false;
+            }
+            if (barra == -1) break;
+            inicio = barra + 1;
+        }
+        return true;
+    }
+
     // Multimedia
     if (m == "PLAY" || m == "PLAY_PAUSE" || m == "MUTE" || m == "VOL" ||
         m == "VOL+" || m == "VOL-" || m == "NEXT" || m == "PREV") {
@@ -361,6 +406,24 @@ void ejecutarMacroGenerica(const char* macro) {
     String m = String(macro);
     m.trim();
     m.toUpperCase();
+
+    // --- 0. SECUENCIA: "SEC:CTRL+C|CTRL+V" ---
+    if (m.startsWith("SEC:")) {
+        String resto = m.substring(4);
+        int inicio = 0;
+        while (true) {
+            int barra = resto.indexOf('|', inicio);
+            String parte = (barra == -1) ? resto.substring(inicio) : resto.substring(inicio, barra);
+            parte.trim();
+            if (parte.length() > 0) {
+                ejecutarMacroGenerica(parte.c_str());
+                delay(SEC_PAUSA_MS);
+            }
+            if (barra == -1) break;
+            inicio = barra + 1;
+        }
+        return;
+    }
 
     const int hid = transporteHIDActivo();
 
@@ -533,6 +596,13 @@ void my_touchpad_read(lv_indev_drv_t *indev_driver, lv_indev_data_t *data) {
    bool touched = bsp_touch_get_coordinates(&touch_data);
 
     if (touched && touch_data.touch_num > 0) {
+        // Tocar despierta la pantalla, pero ese primer toque no activa un boton
+        if (pantallaApagada) {
+            despertarPantalla();
+            data->state = LV_INDEV_STATE_REL;
+            return;
+        }
+        ultimaActividadPantalla = millis();
         data->point.x = touch_data.coords[0].x;
         data->point.y = touch_data.coords[0].y;
         data->state = LV_INDEV_STATE_PR;
@@ -579,8 +649,57 @@ extern "C" void cambiarPerfil(int delta) {
     enviarTramaPC(String(buf));
 }
 
+// Guarda el brillo en NVS (una escritura, no en cada movimiento del slider)
+void guardarBrilloNVS() {
+    prefs.begin("macropad", false);
+    prefs.putInt("brillo", brilloPad);
+    prefs.end();
+    brilloGuardarPendiente = false;
+    Serial.printf("[NVS] Brillo %d%% guardado.\n", brilloPad);
+}
+
+int cargarBrilloNVS() {
+    prefs.begin("macropad", true);
+    int valor = prefs.getInt("brillo", BRILLO_DEFECTO);
+    prefs.end();
+    return constrain(valor, 0, 100);
+}
+
+// Espera 1.5 s sin cambios antes de escribir la Flash
+void procesarGuardadoBrillo() {
+    if (!brilloGuardarPendiente) return;
+    if (millis() - brilloGuardarMs < 1500) return;
+    guardarBrilloNVS();
+}
+
+void marcarActividadPantalla() {
+    ultimaActividadPantalla = millis();
+}
+
+void despertarPantalla() {
+    if (!pantallaApagada) return;
+    pantallaApagada = false;
+    lcd.setBrightness(map(brilloPad, 0, 100, 0, 255));
+    ultimaActividadPantalla = millis();
+    Serial.println("[PWR] Pantalla encendida.");
+}
+
+// Apaga la retroiluminacion tras 'timeoutPantallaMs' sin actividad
+void actualizarApagadoPantalla() {
+    if (pantallaApagada || timeoutPantallaMs == 0) return;
+    if (millis() - ultimaActividadPantalla < timeoutPantallaMs) return;
+    pantallaApagada = true;
+    lcd.setBrightness(0);
+    Serial.println("[PWR] Pantalla apagada por inactividad. Tocar o pulsar SW1-SW5 para encender.");
+}
+
 extern "C" void ajustarBrilloPad(int valor) {
     valor = constrain(valor, 0, 100);
+    brilloPad = valor;
+    brilloGuardarPendiente = true;
+    brilloGuardarMs = millis();
+    pantallaApagada = false;
+    ultimaActividadPantalla = millis();
     int brilloPWM = map(valor, 0, 100, 0, 255);
     lcd.setBrightness(brilloPWM);
     Serial.printf("CMD:PAD_BRIGHTNESS:%d\n", valor);
@@ -767,6 +886,8 @@ void verificarSwitchesFisicos() {
             if (lectura != estadoConfirmado[i]) {
                 estadoConfirmado[i] = lectura;
                 if (estadoConfirmado[i] == LOW) {
+                    despertarPantalla();
+                    marcarActividadPantalla();
                     ejecutarAccionSwitch(i);
                 }
             }
@@ -963,7 +1084,7 @@ void procesarTramaSerie(String trama) {
     // 7. Petición de Perfiles guardados en Flash hacia la PC:
     else if (trama == "GET_PROFILES" || trama == "CMD:GET_PROFILES") {
         for (int i = 0; i < totalPerfiles; i++) {
-            char pBuf[320];
+            char pBuf[512];
             snprintf(pBuf, sizeof(pBuf), "PROFILE_DATA:%d:%s:%s:%s,%s:%s,%s:%s,%s:%s,%s:%s",
                 i + 1,
                 listaPerfiles[i].nombre,
@@ -1067,6 +1188,15 @@ void setup() {
     actualizarTextoPerfilUI();
     actualizarLabelsWebUI();
 
+    // Brillo guardado en NVS: se aplica al arrancar y se refleja en el slider
+    brilloPad = cargarBrilloNVS();
+    lcd.setBrightness(map(brilloPad, 0, 100, 0, 255));
+    if (uic_SliderBrilloPad != NULL) {
+        lv_slider_set_value(uic_SliderBrilloPad, brilloPad, LV_ANIM_OFF);
+    }
+    Serial.printf("[PWR] Brillo inicial: %d%%\n", brilloPad);
+    ultimaActividadPantalla = millis();
+
     // 4. Configurar Switches Físicos
     for (int i = 0; i < 5; i++) {
         pinMode(PINES_SWITCHES[i], INPUT_PULLUP);
@@ -1118,5 +1248,7 @@ void loop() {
     procesarLoops();
     actualizarBateriaUI();
     escucharSerialPC();
+    actualizarApagadoPantalla();
+    procesarGuardadoBrillo();
     delay(5);
 }

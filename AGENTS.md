@@ -158,6 +158,26 @@ El ESP32 junta los trozos hasta recibir el salto de linea.
 ---
 
 ## 6. App de Escritorio (Python)
-- **Archivos:** `App/Appad.py` (aplicación principal con CustomTkinter), `App/comm.py` (capa de enlace serie/BLE) y `App/config.json`.
+- **Archivos:** `App/Appad.py` (aplicación principal), `App/aero.py` (dibujo Frutiger Aero con Pillow), `App/comm.py` (capa de enlace serie/BLE) y `App/config.json`.
+- **Interfaz:** Tkinter con un Canvas de 1000x690. Los paneles de vidrio, botones gel, campos y burbujas se dibujan con Pillow a 2x y se reducen con LANCZOS. Depende de `pillow`, `psutil` y `pyserial`.
+- **Ventana:** tamano fijo de 1026x746 centrado (la pantalla de desarrollo es de 1366x768).
 - Configuración guardada en `config.json`.
 - Maneja 4 perfiles con soporte completo de 5 botones (`B1` a `B5`).
+- **Al conectar** la app pide `GET_PROFILES`. Si el pad y `config.json` no coinciden, pregunta si se usan los perfiles del pad (se respalda `config.json` antes de pisarlo) o si se envian los de la app. Si el pad no contesta en 3 s, se envian los de la app.
+- **Bateria del pad:** la app lee las lineas `[BAT] Nivel: N%` y muestra `PAD N%` arriba a la derecha de la tarjeta de bateria del PC.
+- **Plantillas:** el selector `PLANTILLA` del panel de switches llena los 5 botones de una vez (Gaming, OBS Studio, VS Code, Photoshop, Excel, Navegador, Media). No guarda sola; falta pulsar Guardar.
+- **Monitor:** el boton `VER ACTIVIDAD DEL PAD` abre una ventana con las lineas que manda el pad (teclas, bateria, ACK/ERR).
+- **Reloj:** `TIME` se envia solo cuando cambia el minuto.
+- **Nombre de perfil:** maximo 19 caracteres (el firmware usa `char nombre[20]`). La app lo valida y `enviar_perfil()` lo corta igual.
+- **Macro:** maximo 63 caracteres (el firmware usa `char macro[64]`). `enviar_perfil()` corta igual.
+- **Secuencias:** una macro puede ser `SEC:CTRL+C|CTRL+V`. El pad ejecuta cada paso con una pausa de `SEC_PAUSA_MS = 120` ms. Cada paso se valida como una macro normal, en la app (`validar_macro`) y en el firmware (`macroValida`). La app limpia cada paso con `sanitizar_macro` (prefijo `SEC:`).
+
+### 6.0 Ideas anotadas para despues (no implementadas)
+- **Toque corto / doble toque / mantener en cada switch:** daria 3 macros por switch (15 en total). Cuesta temporizadores y campos nuevos en `BotonConfig`, y cambiar el protocolo `PERFIL:`.
+- **Soporte de teclado en Windows para el grabador:** el grabador actual captura combinaciones simultaneas (CTRL+C) pero no secuencias. Las secuencias (`SEC:`) se escriben a mano por ahora.
+
+### 6.1 Pantalla del pad: brillo y apagado automatico
+- **Brillo en NVS:** `ajustarBrilloPad()` guarda el valor en la clave `brillo` de NVS 1.5 s despues del ultimo cambio (para no gastar Flash con cada movimiento del slider). `setup()` lo lee con `cargarBrilloNVS()`, lo aplica y mueve `uic_SliderBrilloPad`.
+- **Apagado por inactividad:** `PANTALLA_TIMEOUT_MS = 60000` (60 s) en `Macropad.ino`. El valor real vive en `timeoutPantallaMs`, para que un slider lo pueda cambiar despues.
+- **Despertar:** tocar la pantalla (el primer toque no activa ningun boton) o pulsar SW1-SW5 (`despertarPantalla()`).
+- **No confundir** con el apagado total: `apagarMacroPad()` sigue siendo Deep Sleep por boton o bateria critica.
