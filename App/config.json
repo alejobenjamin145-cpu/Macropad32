@@ -1,5 +1,5 @@
 {
-    "perfil_activo": "p1",
+    "perfil_activo": "p3",
     "perfiles": {
         "p1": {
             "nombre": "Trabajo",
@@ -59,7 +59,7 @@
                     "mode": "ONCE"
                 },
                 "B2": {
-                    "macro": "F14",
+                    "macro": "WIN+TAB",
                     "mode": "ONCE"
                 },
                 "B3": {
@@ -71,7 +71,7 @@
                     "mode": "LOOP"
                 },
                 "B5": {
-                    "macro": "PLAY",
+                    "macro": "WIN+S",
                     "mode": "ONCE"
                 }
             }
@@ -123,7 +123,7 @@
         },
         {
             "label": "WSP",
-            "url": "https://web.whatsapp.com"
+            "url": "https://web.whatsapp.com/"
         }
     ],
     "modo_conexion": "USB"
