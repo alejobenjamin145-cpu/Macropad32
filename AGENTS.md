@@ -81,6 +81,9 @@ esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M,PartitionScheme=app3M_
 arduino-cli compile --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB" --build-path "<carpeta temporal vacia>" Macropad
 ```
 
+### Revisar e instalar el entorno
+`verificar_entorno.bat` (doble clic) revisa los paquetes de Python de la app y el entorno de Arduino: `arduino-cli`, el core `esp32:esp32` y las librerias del firmware. Si falta algo, ofrece instalarlo. Acepta `--solo-ver` para revisar sin tocar nada y `--instalar` para instalar sin preguntar. Versiones fijadas en `verificar_entorno.py`: lvgl 8.3.11, LovyanGFX 1.2.32, NimBLE-Arduino 2.6.1, ESP32 NIMBLE Keyboard 2.0.1 y core esp32 3.3.12.
+
 ### Nombres de Carpetas (Importante)
 - El repositorio se llama `Macropad32`.
 - El sketch está en `Macropad/Macropad.ino`, con un nombre distinto al del repositorio.
