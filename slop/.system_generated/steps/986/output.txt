@@ -1,6 +1,0 @@
-
-The command exited with code 0.
-Output:
-Intentando conectar directamente por direccion A4:CB:8F:DA:E9:31...
-Error al conectar: Device with address A4:CB:8F:DA:E9:31 was not found.
-

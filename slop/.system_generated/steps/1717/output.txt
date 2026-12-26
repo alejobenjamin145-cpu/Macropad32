@@ -1,1 +1,0 @@
-Made 1 replacement in C:\Users\alejo\Documents\Arduino\MacroPad32\MacroPad32.ino starting at line 526 (+32/-15 lines).

@@ -1,8 +1,0 @@
-
-The command exited with code 0.
-Output:
-
-C:\Users\alejo\Documents\Arduino\libraries\NimBLE-Arduino\src\NimBLEDevice.h:178:    static NimBLEServer* getServer();
-
-
-

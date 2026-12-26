@@ -1,4 +1,0 @@
-Command exited with code 1.
-
-Command output:
-No es posible abrir el sketch: main file missing from sketch: C:\Users\alejo\.gemini\antigravity\brain\629997ef-6236-41b7-890b-550839fa4422\scratch\scratch.ino

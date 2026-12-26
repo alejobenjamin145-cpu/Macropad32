@@ -1,9 +1,0 @@
-Command exited with code 0.
-
-Command output:
-
-CommandLine                                                                                                            
------------                                                                                                            
-"C:\Users\alejo\AppData\Local\Microsoft\WindowsApps\python.exe" -c "import serial, time...                             
-
-

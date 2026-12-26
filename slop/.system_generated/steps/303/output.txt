@@ -1,5 +1,0 @@
-
-The command exited with code 1.
-Output:
-INFORMACI�N: no se pudo encontrar ning�n archivo para los patrones dados.
-

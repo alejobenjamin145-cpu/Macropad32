@@ -1,2 +1,0 @@
-Created file file:///C:/Users/alejo/Documents/Arduino/MacroPad32/MacroPad32_rev0.1/MacroPad32_rev0.1.ino with requested content.
-If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.

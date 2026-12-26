@@ -1,3 +1,0 @@
-A1: No aparecen esos mensajes, despues del mensaje [PWR] Iniciando Deep Sleep... la conexion usb se pierde y luego se reanuda
-A2: (Recommended) Sí, cada switch va entre GPIO y GND
-A3: Es como si el esp se reiniciara, pero nunca ví los mensajes de boot

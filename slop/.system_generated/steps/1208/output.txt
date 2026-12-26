@@ -1,4 +1,0 @@
-Command exited with code 0.
-
-Command output:
-COM7 Dispositivo serie USB (COM7) USB VID:PID=303A:1001 SER=A4:CB:8F:DA:E9:30

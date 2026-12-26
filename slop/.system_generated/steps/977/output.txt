@@ -1,8 +1,0 @@
-
-The command exited with code 1.
-Output:
-  File "<string>", line 1
-    import asyncio; from bleak import BleakScanner; async def main(): print('Escaneando BLE...'); devs = await BleakScanner.discover(timeout=3.0); [print(f'-> {d.name} [{d.address}]') for d in devs if d.name]; asyncio.run(main())
-                                                    ^^^^^
-SyntaxError: invalid syntax
-

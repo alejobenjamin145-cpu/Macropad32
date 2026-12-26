@@ -1,7 +1,0 @@
-Title: Live Content
-
-OG Description: Fetched live
-
-The full content of the article at https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.47 has been saved to: C:\Users\alejo\.gemini\antigravity\brain\629997ef-6236-41b7-890b-550839fa4422\.system_generated\steps\336\content.md
-
-You can use the view_file tool to read specific sections if needed.

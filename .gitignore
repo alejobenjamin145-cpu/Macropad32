@@ -42,3 +42,6 @@ __pycache__/
 
 # Entorno local
 .env
+
+# Registros del agente
+slop/

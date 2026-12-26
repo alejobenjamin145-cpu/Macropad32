@@ -1,2 +1,0 @@
-Created file file:///C:/Users/alejo/.gemini/antigravity/brain/629997ef-6236-41b7-890b-550839fa4422/scratch/test_ble.py with requested content.
-If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.

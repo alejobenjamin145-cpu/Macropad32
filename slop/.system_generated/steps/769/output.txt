@@ -1,5 +1,0 @@
-
-The command exited with code 0.
-Output:
-git version 2.51.0.windows.1
-

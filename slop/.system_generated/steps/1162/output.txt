@@ -1,4 +1,0 @@
-Command exited with code 1.
-
-Command output:
-C:\Users\alejo\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\python.exe: No module named esptool

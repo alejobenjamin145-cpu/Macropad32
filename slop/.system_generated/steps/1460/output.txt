@@ -1,1 +1,0 @@
-Made 1 replacement in c:\Users\alejo\Desktop\App\app_restyled.py starting at line 742 (+2/-2 lines).
